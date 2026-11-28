@@ -7,7 +7,7 @@ import {
   CheckCircle2,
   Layers,
   UserCheck,
-  AlertCircle,
+  Target,
   Wrench,
   Trophy,
   Link2,
@@ -200,7 +200,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 <ScrollReveal delay={0.16}>
                   <section className="p-5 bg-slate-50/70 border border-slate-200/80 rounded-xl">
                     <h2 className="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
-                      <AlertCircle className="w-5 h-5 text-amber-600" />
+                      <Target className="w-5 h-5 text-blue-600" />
                       Problem
                     </h2>
                     <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
