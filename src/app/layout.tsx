@@ -63,7 +63,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="min-h-screen flex flex-col bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-700">
+      <body className="min-h-screen flex flex-col bg-white text-slate-900 antialiased">
         {children}
       </body>
     </html>

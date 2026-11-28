@@ -16,7 +16,7 @@ export default function Home() {
   const availableCertificates = getAvailableCertificates(CERTIFICATES);
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col selection:bg-blue-100 selection:text-blue-700">
+    <div className="min-h-screen bg-white text-slate-900 flex flex-col">
       <Navbar />
       <main className="flex-1">
         <Hero />
