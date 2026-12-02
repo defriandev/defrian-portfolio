@@ -91,3 +91,19 @@ export interface ContactInfo {
   githubHandle: string;
   linkedinUrl: string;
 }
+
+export interface RecommendationItem {
+  name: string;
+  role: string;
+  company: string;
+  quote: string;
+}
+
+export interface ClientWorkItem {
+  name: string;
+  industry: string;
+  scope: string;
+  result: string;
+  link?: string;
+  permissionToShow: boolean;
+}

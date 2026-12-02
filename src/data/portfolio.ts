@@ -4,6 +4,8 @@ import {
   TimelineItem,
   CertificateItem,
   ContactInfo,
+  RecommendationItem,
+  ClientWorkItem,
 } from "@/types";
 
 export const CONTACT_INFO: ContactInfo = {
@@ -481,6 +483,15 @@ export const CERTIFICATES: CertificateItem[] = [
     width: 1120,
     height: 790,
   },
+];
+
+export const RECOMMENDATIONS: RecommendationItem[] = [
+  // TODO: Add verified recommendation(s): { name, role, company, quote }
+];
+
+export const CLIENT_WORK: ClientWorkItem[] = [
+  // TODO: Add verified client work with permissionToShow: true:
+  // { name, industry, scope, result, link, permissionToShow }
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {

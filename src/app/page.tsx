@@ -4,6 +4,7 @@ import { About } from "@/components/sections/About";
 import { Skills } from "@/components/sections/Skills";
 import { Projects } from "@/components/sections/Projects";
 import { Experience } from "@/components/sections/Experience";
+import { Recommendations, ClientWork } from "@/components/sections/OptionalSections";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/layout/Footer";
 import { PROJECTS, CERTIFICATES } from "@/data/portfolio";
@@ -24,6 +25,8 @@ export default function Home() {
         <Skills />
         <Projects primaryImages={primaryImages} />
         <Experience certificates={availableCertificates} />
+        <ClientWork />
+        <Recommendations />
         <Contact />
       </main>
       <Footer />
