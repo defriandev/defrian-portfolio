@@ -52,7 +52,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           alt={imageAlt}
           width={imageWidth}
           height={imageHeight}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 640px"
+          quality={80}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 512px"
           className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </Link>

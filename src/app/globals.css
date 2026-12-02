@@ -70,10 +70,22 @@ nextjs-portal,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-hero-item,
-  .animate-hero-lcp {
+  .animate-hero-lcp,
+  .animate-ping,
+  .animate-pulse {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }
