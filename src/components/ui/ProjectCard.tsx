@@ -154,7 +154,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`GitHub repository for ${project.title}`}
-              className="p-1.5 text-slate-600 hover:text-slate-900 transition-all rounded-md hover:bg-slate-200/60 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="p-1.5 text-slate-600 hover:text-slate-900 transition-all rounded-md hover:bg-slate-200/60 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               <GithubIcon className="w-4 h-4" />
             </a>

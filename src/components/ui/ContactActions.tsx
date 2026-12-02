@@ -32,7 +32,7 @@ export const EmailActions: React.FC = () => {
         textArea.remove();
       }
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      setTimeout(() => setCopied(false), 1500);
     } catch {
       setCopied(false);
     }
@@ -48,20 +48,22 @@ export const EmailActions: React.FC = () => {
       <button
         type="button"
         onClick={handleCopyEmail}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition-all active:scale-95 cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition-all active:scale-[0.98] cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         aria-label="Copy email address"
       >
-        {copied ? (
-          <span className="inline-flex items-center gap-1.5">
-            <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
-            <span className="text-emerald-700 font-semibold">Copied!</span>
-          </span>
-        ) : (
-          <span className="inline-flex items-center gap-1.5">
-            <Copy className="w-3.5 h-3.5 text-slate-600" aria-hidden="true" />
-            <span>Copy</span>
-          </span>
-        )}
+        <span aria-live="polite" className="inline-flex items-center gap-1.5">
+          {copied ? (
+            <>
+              <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+              <span className="text-emerald-700 font-semibold">Copied</span>
+            </>
+          ) : (
+            <>
+              <Copy className="w-3.5 h-3.5 text-slate-600" aria-hidden="true" />
+              <span>Copy</span>
+            </>
+          )}
+        </span>
       </button>
 
       <button
