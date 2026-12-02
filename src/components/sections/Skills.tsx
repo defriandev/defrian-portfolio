@@ -49,24 +49,23 @@ export const Skills: React.FC = () => {
                   {group.description}
                 </p>
 
-                {/* Skills List with Modern Editorial Badges */}
-                <div className="flex-1 space-y-2.5">
+                {/* Skills List with Staggered Fade-in per group & subtle hover lift */}
+                <Stagger className="flex-1 space-y-2.5" staggerDelay={0.06}>
                   {group.skills.map((skill) => (
-                    <div
-                      key={skill.name}
-                      className="p-3 bg-white border border-slate-200/80 rounded-xl hover:border-blue-300 hover:shadow-xs hover:translate-x-1 transition-all duration-200 group cursor-default"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
-                          {skill.name}
-                        </span>
+                    <StaggerItem key={skill.name} yOffset={10}>
+                      <div className="p-3 bg-white border border-slate-200/80 rounded-xl hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-xs transition-all duration-200 group cursor-default">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
+                            {skill.name}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-600 mt-0.5 leading-normal">
+                          {skill.description}
+                        </p>
                       </div>
-                      <p className="text-xs text-slate-600 mt-0.5 leading-normal">
-                        {skill.description}
-                      </p>
-                    </div>
+                    </StaggerItem>
                   ))}
-                </div>
+                </Stagger>
               </div>
             </StaggerItem>
           ))}
