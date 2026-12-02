@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
+import { CONTACT_INFO } from "@/data/portfolio";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,27 +21,19 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://defrian.dev"),
+  metadataBase: new URL(SITE_URL),
   title: "Defrian Bagus Dewanta Putra | Frontend Developer",
   description:
     "Personal portfolio of Defrian Bagus Dewanta Putra, a Frontend Developer and Informatics student open for internship.",
-  keywords: [
-    "Defrian Bagus Dewanta Putra",
-    "Frontend Developer",
-    "Frontend Intern",
-    "Web Developer Indonesia",
-    "React Developer",
-    "Next.js Developer",
-  ],
   authors: [{ name: "Defrian Bagus Dewanta Putra" }],
   creator: "Defrian Bagus Dewanta Putra",
   alternates: {
-    canonical: "/",
+    canonical: SITE_URL,
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://defrian.dev",
+    url: SITE_URL,
     title: "Defrian Bagus Dewanta Putra | Frontend Developer",
     description:
       "Frontend Developer and Informatics student building web applications with React, Next.js, and TypeScript. Open for Internship.",
@@ -61,9 +55,22 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Defrian Bagus Dewanta Putra",
+    jobTitle: "Frontend Developer",
+    url: SITE_URL,
+    sameAs: [CONTACT_INFO.githubUrl, CONTACT_INFO.linkedinUrl],
+  };
+
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="min-h-screen flex flex-col bg-white text-slate-900 antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {children}
       </body>
     </html>
