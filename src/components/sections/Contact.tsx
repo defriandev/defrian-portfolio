@@ -2,14 +2,11 @@ import React from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Mail, ArrowUpRight, MessageSquare } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
-import { Button } from "@/components/ui/Button";
-import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
+import { EmailActions, WhatsAppActionButton } from "@/components/ui/ContactActions";
 import { CONTACT_INFO } from "@/data/portfolio";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/ScrollReveal";
 
 export const Contact: React.FC = () => {
-  const email = CONTACT_INFO.email;
-
   return (
     <section id="contact" className="py-20 md:py-28 bg-slate-50/60 border-t border-slate-200/80">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -17,7 +14,7 @@ export const Contact: React.FC = () => {
           <SectionHeading
             badge="Contact"
             title="Let's Build Something Together."
-            description="Whether you have an upcoming project, an engineering opening, or just want to connect, feel free to reach out."
+            description="Whether you have an upcoming project, an internship opening, or just want to connect, feel free to reach out."
           />
         </ScrollReveal>
 
@@ -34,50 +31,34 @@ export const Contact: React.FC = () => {
                 Direct Communication
               </h3>
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-                I am actively seeking a Frontend Developer internship for next semester. 
+                I am actively seeking a Frontend Developer internship in Indonesia for next semester.
                 The fastest way to reach me is via email,{" "}
-                <a
-                  href={CONTACT_INFO.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline font-medium"
-                >
-                  WhatsApp
-                </a>
+                <WhatsAppActionButton
+                  label="WhatsApp"
+                  className="text-blue-600 hover:underline font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
+                />
                 , or LinkedIn.
               </p>
 
-              {/* Email Box with One-Click Copy */}
+              {/* Email Box (raw email assembled client-side on interaction) */}
               <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 transition-colors hover:border-blue-200">
                 <div className="flex items-center gap-3">
                   <div className="p-2 rounded-lg bg-white border border-slate-200 text-blue-600 shadow-2xs">
-                    <Mail className="w-5 h-5" />
+                    <Mail className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500 font-medium block">Email Address</span>
-                    <span className="text-sm sm:text-base font-semibold text-slate-900 font-mono">
-                      {email}
+                    <span className="text-xs text-slate-600 font-medium block">Direct Email</span>
+                    <span className="text-sm font-semibold text-slate-900">
+                      Protected against scrapers
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <CopyEmailButton email={email} />
-
-                  <Button
-                    href={`mailto:${email}?subject=Inquiry%20from%20Portfolio`}
-                    variant="primary"
-                    size="sm"
-                    icon={<ArrowUpRight className="w-3.5 h-3.5" />}
-                    iconPosition="right"
-                  >
-                    Send Email
-                  </Button>
-                </div>
+                <EmailActions />
               </div>
 
-              <p className="text-xs text-slate-500">
-                ⚡ Typical response time: Within 24 hours on business days.
+              <p className="text-xs text-slate-600">
+                Typical response time: Within 24 hours on business days.
               </p>
             </div>
           </StaggerItem>
@@ -89,7 +70,7 @@ export const Contact: React.FC = () => {
               href={CONTACT_INFO.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between p-5 bg-white border border-slate-200/80 rounded-xl hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group active:scale-[0.99]"
+              className="flex items-center justify-between p-5 bg-white border border-slate-200/80 rounded-xl hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               <div className="flex items-center gap-3.5">
                 <div className="p-2.5 rounded-xl bg-slate-900 text-white group-hover:scale-105 transition-transform duration-200 shadow-xs">
@@ -102,7 +83,7 @@ export const Contact: React.FC = () => {
                   <p className="text-xs text-slate-600">{CONTACT_INFO.githubHandle} • Code repositories &amp; contributions</p>
                 </div>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-slate-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-slate-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
             </a>
 
             {/* LinkedIn Card */}
@@ -110,7 +91,7 @@ export const Contact: React.FC = () => {
               href={CONTACT_INFO.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between p-5 bg-white border border-slate-200/80 rounded-xl hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group active:scale-[0.99]"
+              className="flex items-center justify-between p-5 bg-white border border-slate-200/80 rounded-xl hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               <div className="flex items-center gap-3.5">
                 <div className="p-2.5 rounded-xl bg-[#0A66C2] text-white group-hover:scale-105 transition-transform duration-200 shadow-xs">
@@ -123,27 +104,20 @@ export const Contact: React.FC = () => {
                   <p className="text-xs text-slate-600">Professional profile &amp; background</p>
                 </div>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
             </a>
 
             {/* Quick Consultation / Chat Note */}
             <div className="p-5 bg-blue-50/70 border border-blue-200/60 rounded-xl hover:border-blue-300 transition-colors">
               <div className="flex items-start gap-3">
-                <MessageSquare className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+                <MessageSquare className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <h3 className="text-xs font-bold text-blue-900 uppercase tracking-wide">
                     Internship Inquiries &amp; WhatsApp
                   </h3>
-                  <p className="text-xs text-blue-800/80 mt-1 leading-relaxed">
-                    Looking for a Frontend Developer intern next semester? Reach out via email or message me directly on{" "}
-                    <a
-                      href={CONTACT_INFO.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold underline hover:text-blue-950"
-                    >
-                      WhatsApp ({CONTACT_INFO.whatsappDisplay})
-                    </a>
+                  <p className="text-xs text-blue-900/90 mt-1 leading-relaxed">
+                    Looking for a Frontend Developer intern next semester? Reach out via email or{" "}
+                    <WhatsAppActionButton label="message me on WhatsApp" />
                     .
                   </p>
                 </div>
