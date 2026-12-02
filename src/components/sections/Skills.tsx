@@ -1,7 +1,7 @@
 import React from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SKILL_GROUPS } from "@/data/portfolio";
-import { Code, Wrench, Layers } from "lucide-react";
+import { Code, Wrench, Database } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/ScrollReveal";
 
 export const Skills: React.FC = () => {
@@ -9,10 +9,10 @@ export const Skills: React.FC = () => {
     switch (category) {
       case "Frontend":
         return <Code className="w-5 h-5 text-blue-600" />;
-      case "Tools":
-        return <Wrench className="w-5 h-5 text-blue-600" />;
+      case "Backend & Data":
+        return <Database className="w-5 h-5 text-blue-600" />;
       default:
-        return <Layers className="w-5 h-5 text-blue-600" />;
+        return <Wrench className="w-5 h-5 text-blue-600" />;
     }
   };
 
@@ -45,7 +45,7 @@ export const Skills: React.FC = () => {
                 </div>
 
                 {/* Category Description */}
-                <p className="text-xs sm:text-sm text-slate-500 mb-6 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
                   {group.description}
                 </p>
 
@@ -61,7 +61,7 @@ export const Skills: React.FC = () => {
                           {skill.name}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-500 mt-0.5 leading-normal">
+                      <p className="text-xs text-slate-600 mt-0.5 leading-normal">
                         {skill.description}
                       </p>
                     </div>
@@ -71,6 +71,14 @@ export const Skills: React.FC = () => {
             </StaggerItem>
           ))}
         </StaggerContainer>
+
+        {/* Working Style line */}
+        <ScrollReveal delay={0.2}>
+          <div className="mt-8 p-4 bg-slate-50/70 border border-slate-200/80 rounded-xl text-xs sm:text-sm text-slate-600">
+            <span className="font-semibold text-slate-900">Working Style:</span>{" "}
+            Team leadership, cross-team coordination with backend/QA/PM, and cross-layer bug investigation.
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

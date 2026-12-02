@@ -343,7 +343,7 @@ export const PROJECTS: Project[] = [
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: "Frontend",
-    description: "Core technologies used across internship work and personal web projects.",
+    description: "Core UI, routing, validation, and animation technologies used across my projects and internship.",
     skills: [
       { name: "TypeScript", description: "Type-safe frontend and full-stack Next.js development" },
       { name: "React", description: "Component architecture used in LMS internship and web projects" },
@@ -351,27 +351,33 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: "Tailwind CSS", description: "Responsive utility-first layouts and component styling" },
       { name: "JavaScript", description: "ES6+ syntax, async API handling, and browser APIs" },
       { name: "HTML5 & CSS3", description: "Semantic markup, Flexbox, Grid, and responsive design" },
+      { name: "Zustand", description: "Lightweight client state management for POS cart workflows" },
+      { name: "Framer Motion", description: "Layout and transition animations in React interfaces" },
+      { name: "React Router", description: "Client-side routing for multi-template React SPAs" },
+    ],
+  },
+  {
+    category: "Backend & Data",
+    description: "APIs, schema validation, authentication, and persistence layers integrated with frontend UIs.",
+    skills: [
+      { name: "REST API", description: "Integrating React interfaces with Go and Node.js backend endpoints" },
+      { name: "Go (Fiber)", description: "Decoupled REST API backend for tour search and authentication" },
+      { name: "PostgreSQL & Prisma", description: "Relational schema querying and ORM integration in web apps" },
+      { name: "Supabase", description: "Hosted database and backend integration for web prototypes" },
+      { name: "Dexie.js", description: "IndexedDB wrapper for offline-first local browser persistence" },
+      { name: "Zod", description: "Runtime schema validation for booking forms and API payloads" },
+      { name: "JWT", description: "Token-based user authentication and session handling" },
     ],
   },
   {
     category: "Tools",
-    description: "Version control, editor, and deployment tools used in daily development.",
+    description: "Build, version control, editor, and deployment tools used in daily development.",
     skills: [
       { name: "Git", description: "Branching, pull requests, and bug-fix tracking" },
       { name: "GitHub", description: "Repository hosting and collaborative pull request workflows" },
+      { name: "Vite", description: "Fast development server and bundling for React SPA projects" },
       { name: "VS Code", description: "Primary code editor with TypeScript and ESLint integration" },
       { name: "Vercel", description: "Frontend hosting and preview deployments" },
-    ],
-  },
-  {
-    category: "Additional",
-    description: "Backend integration, data persistence, and organizational soft skills.",
-    skills: [
-      { name: "REST API", description: "Integrating React interfaces with Go and Node.js backend endpoints" },
-      { name: "PostgreSQL & Prisma", description: "Relational schema querying and ORM integration in web apps" },
-      { name: "Team Leadership", description: "Led an 8-member PSDM division and 135-student onboarding" },
-      { name: "Event & Cross-Team Coordination", description: "Coordinated orientation committees and 7-person dev workflows" },
-      { name: "Bug Investigation", description: "Tracing and reporting cross-layer issues with QA and backend teams" },
     ],
   },
 ];

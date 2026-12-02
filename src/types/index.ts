@@ -36,7 +36,7 @@ export interface Project {
   featured: boolean;
 }
 
-export type SkillCategory = "Frontend" | "Tools" | "Additional";
+export type SkillCategory = "Frontend" | "Backend & Data" | "Tools";
 
 export interface SkillItem {
   name: string;
