@@ -407,6 +407,20 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     technologies: ["React", "Go (API Integration)", "REST API", "Git"],
   },
   {
+    id: "pkm-kc-2026",
+    title: "PKM Team Leader (Ketua Tim PKM-KC)",
+    organization: "Program Kreativitas Mahasiswa, Universitas Airlangga",
+    location: "Surabaya, Indonesia",
+    period: "2026",
+    type: "organization",
+    description: [
+      "Led a 5-member student team in preparing the PKM-KC 2026 proposal titled NutriFocus on student attention and learning concentration at SMAN 17 Surabaya.",
+      "Coordinated primary data collection through interviews, observations, and Likert-scale questionnaires with 13 Grade XI students.",
+      "Compiled descriptive and inferential analysis across 14 impact indicators to evaluate correlations with learning readiness.",
+    ],
+    technologies: ["Team Leadership", "Research Coordination", "Data Analysis"],
+  },
+  {
     id: "org-psdm-himti",
     title: "Head of Human Resource Development (Kepala PSDM)",
     organization: "HIMTI Universitas Airlangga",
