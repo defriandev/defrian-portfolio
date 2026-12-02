@@ -113,39 +113,40 @@ export const Experience: React.FC<ExperienceProps> = ({ certificates = [] }) => 
           ))}
         </StaggerContainer>
 
-        {/* Certificates Section (only rendered when image files exist in public/images/certs/) */}
+        {/* Certificates Compact Row (only rendered when image files exist in public/images/certs/) */}
         {certificates.length > 0 && (
           <ScrollReveal delay={0.15}>
-            <div className="mt-16 pt-12 border-t border-slate-200/80">
-              <div className="flex items-center gap-2 mb-6">
-                <Award className="w-5 h-5 text-blue-600" />
-                <h3 className="text-xl font-bold text-slate-900">
+            <div className="mt-10 pt-8 border-t border-slate-200/70">
+              <div className="flex items-center gap-2 mb-4">
+                <Award className="w-4 h-4 text-slate-500" />
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600">
                   Certificates &amp; Training
                 </h3>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {certificates.map((cert) => (
                   <figure
                     key={cert.id}
-                    className="bg-slate-50/70 border border-slate-200/80 rounded-xl overflow-hidden hover:border-blue-200 hover:shadow-md transition-all duration-300"
+                    className="flex items-center gap-3 p-3 bg-slate-50/50 border border-slate-200/70 rounded-lg"
                   >
-                    <div className="relative bg-white border-b border-slate-200/80 p-3">
+                    <div className="w-16 h-11 shrink-0 rounded border border-slate-200 bg-white overflow-hidden">
                       <Image
                         src={cert.image}
                         alt={cert.alt}
                         width={cert.width}
                         height={cert.height}
-                        sizes="(max-width: 768px) 100vw, 480px"
+                        sizes="64px"
                         loading="lazy"
-                        className="w-full h-auto rounded-lg object-contain"
+                        className="w-full h-full object-contain"
                       />
                     </div>
-                    <figcaption className="p-4">
-                      <p className="text-sm font-bold text-slate-900">{cert.name}</p>
-                      <p className="text-xs text-slate-600 mt-1">
+                    <figcaption className="min-w-0">
+                      <p className="text-xs sm:text-sm font-semibold text-slate-800 truncate">
+                        {cert.name}
+                      </p>
+                      <p className="text-xs text-slate-600 mt-0.5">
                         {cert.issuer} • {cert.issuedDate}
-                        {cert.credentialId ? ` • ID: ${cert.credentialId}` : ""}
                       </p>
                     </figcaption>
                   </figure>
