@@ -41,14 +41,12 @@ export const Hero: React.FC = () => {
             with React &amp; Next.js.
           </h1>
 
-          {/* Description */}
+          {/* Description: one-line internship achievement */}
           <p
             className="max-w-2xl text-lg sm:text-xl text-slate-600 leading-relaxed font-normal mb-8 animate-hero-item"
             style={{ animationDelay: "120ms" }}
           >
-            D4 Teknik Informatika student at Universitas Airlangga (GPA 3.03/4.00) with
-            internship experience building 8+ LMS features in React and shipping web
-            projects with TypeScript and Next.js.
+            Built 8+ LMS features in React integrated with Go APIs during my frontend internship.
           </p>
 
           {/* Quick Context Chips */}
