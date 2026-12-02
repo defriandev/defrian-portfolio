@@ -2,7 +2,7 @@ import React from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SKILL_GROUPS } from "@/data/portfolio";
 import { Code, Wrench, Database } from "lucide-react";
-import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/ScrollReveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Primitives";
 
 export const Skills: React.FC = () => {
   const getCategoryIcon = (category: string) => {
@@ -19,15 +19,15 @@ export const Skills: React.FC = () => {
   return (
     <section id="skills" className="py-20 md:py-28 bg-white border-t border-slate-200/80">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal>
+        <Reveal>
           <SectionHeading
             badge="Technical Skills"
             title="Tools & Technologies."
             description="A curated overview of my frontend specializations, developer tooling, and complementary software engineering capabilities."
           />
-        </ScrollReveal>
+        </Reveal>
 
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch" staggerDelay={0.12}>
+        <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch" staggerDelay={0.07}>
           {SKILL_GROUPS.map((group) => (
             <StaggerItem key={group.category} className="flex">
               <div className="w-full flex flex-col bg-slate-50/70 border border-slate-200/90 rounded-2xl p-6 sm:p-7 hover:border-slate-300 hover:shadow-sm transition-all duration-300 group/card">
@@ -70,15 +70,15 @@ export const Skills: React.FC = () => {
               </div>
             </StaggerItem>
           ))}
-        </StaggerContainer>
+        </Stagger>
 
         {/* Working Style line */}
-        <ScrollReveal delay={0.2}>
+        <Reveal delay={0.1}>
           <div className="mt-8 p-4 bg-slate-50/70 border border-slate-200/80 rounded-xl text-xs sm:text-sm text-slate-600">
             <span className="font-semibold text-slate-900">Working Style:</span>{" "}
             Team leadership, cross-team coordination with backend/QA/PM, and cross-layer bug investigation.
           </div>
-        </ScrollReveal>
+        </Reveal>
       </div>
     </section>
   );

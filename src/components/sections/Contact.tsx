@@ -4,21 +4,21 @@ import { Mail, ArrowUpRight, MessageSquare } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { EmailActions, WhatsAppActionButton } from "@/components/ui/ContactActions";
 import { CONTACT_INFO } from "@/data/portfolio";
-import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/ScrollReveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Primitives";
 
 export const Contact: React.FC = () => {
   return (
     <section id="contact" className="py-20 md:py-28 bg-slate-50/60 border-t border-slate-200/80">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal>
+        <Reveal>
           <SectionHeading
             badge="Contact"
             title="Let's Build Something Together."
             description="Whether you have an upcoming project, an internship opening, or just want to connect, feel free to reach out."
           />
-        </ScrollReveal>
+        </Reveal>
 
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start" staggerDelay={0.12}>
+        <Stagger className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start" staggerDelay={0.07}>
           {/* Main Contact Card */}
           <StaggerItem className="md:col-span-7">
             <div className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-xs hover:border-slate-300 hover:shadow-md transition-all duration-300">
@@ -124,7 +124,7 @@ export const Contact: React.FC = () => {
               </div>
             </div>
           </StaggerItem>
-        </StaggerContainer>
+        </Stagger>
       </div>
     </section>
   );

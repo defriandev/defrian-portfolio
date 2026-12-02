@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Code2, Compass, Layout, Sparkles, ArrowUpRight } from "lucide-react";
-import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/ScrollReveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Primitives";
 
 interface FocusPrinciple {
   icon: React.ReactNode;
@@ -61,17 +61,17 @@ export const About: React.FC = () => {
   return (
     <section id="about" className="py-20 md:py-28 bg-slate-50/60 border-t border-slate-200/80">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal>
+        <Reveal>
           <SectionHeading
             badge="About Me"
             title="Focus & How I Work."
             description="How I approach frontend engineering, collaboration, and problem-solving."
           />
-        </ScrollReveal>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Narrative Column (Focus + How I Work without duplicating Hero/Experience) */}
-          <ScrollReveal delay={0.1} className="lg:col-span-7 space-y-5 text-slate-600 leading-relaxed text-base sm:text-lg">
+          <Reveal delay={0.08} className="lg:col-span-7 space-y-5 text-slate-600 leading-relaxed text-base sm:text-lg">
             <p>
               My focus is building clear, reliable web interfaces using{" "}
               <span className="text-blue-600 font-medium">React, Next.js, TypeScript, and Tailwind CSS</span>.
@@ -90,10 +90,10 @@ export const About: React.FC = () => {
               Currently seeking a Frontend Developer internship in Indonesia for next semester to contribute
               to production features and learn from an experienced engineering team.
             </p>
-          </ScrollReveal>
+          </Reveal>
 
           {/* Core Focus Areas Column with optional Proof link */}
-          <StaggerContainer className="lg:col-span-5 grid grid-cols-1 gap-4" staggerDelay={0.1}>
+          <Stagger className="lg:col-span-5 grid grid-cols-1 gap-4" staggerDelay={0.07}>
             {principles.map((item, idx) => (
               <StaggerItem key={idx}>
                 <div className="p-5 bg-white border border-slate-200/80 rounded-xl shadow-xs hover:border-blue-200 hover:shadow-md transition-all duration-200 group">
@@ -122,7 +122,7 @@ export const About: React.FC = () => {
                 </div>
               </StaggerItem>
             ))}
-          </StaggerContainer>
+          </Stagger>
         </div>
       </div>
     </section>
