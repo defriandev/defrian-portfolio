@@ -9,6 +9,11 @@ export const Hero: React.FC = () => {
       id="home"
       className="relative pt-32 pb-20 md:pt-40 md:pb-28 lg:pt-44 lg:pb-32 overflow-hidden"
     >
+      {/* Subtle CSS-only background gradient drift */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 right-0 w-[420px] h-[420px] rounded-full bg-gradient-to-br from-blue-100/50 via-sky-50/40 to-transparent blur-3xl opacity-60 animate-hero-blob -z-10"
+      />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start">
           {/* Status Badge */}
@@ -25,15 +30,15 @@ export const Hero: React.FC = () => {
           {/* Subheading / Name Identity */}
           <div
             className="flex items-center gap-2 text-sm md:text-base font-medium text-blue-600 mb-4 tracking-tight animate-hero-item"
-            style={{ animationDelay: "60ms" }}
+            style={{ animationDelay: "50ms" }}
           >
             <span>Defrian Bagus Dewanta Putra</span>
             <span className="text-slate-300">•</span>
             <span className="text-slate-600">Frontend Developer</span>
           </div>
 
-          {/* Main Editorial Headline (LCP element - paints immediately) */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-6 animate-hero-lcp">
+          {/* Main Editorial Headline (LCP element - immediately visible) */}
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-6">
             Frontend Developer Building{" "}
             <span className="text-blue-600 underline decoration-blue-200 decoration-wavy decoration-2 underline-offset-8">
               Web Applications
@@ -44,7 +49,7 @@ export const Hero: React.FC = () => {
           {/* Description: one-line internship achievement */}
           <p
             className="max-w-2xl text-lg sm:text-xl text-slate-600 leading-relaxed font-normal mb-8 animate-hero-item"
-            style={{ animationDelay: "120ms" }}
+            style={{ animationDelay: "100ms" }}
           >
             Built 8+ LMS features in React integrated with Go APIs during my frontend internship.
           </p>
@@ -52,7 +57,7 @@ export const Hero: React.FC = () => {
           {/* Quick Context Chips */}
           <div
             className="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs sm:text-sm text-slate-500 mb-10 animate-hero-item"
-            style={{ animationDelay: "180ms" }}
+            style={{ animationDelay: "140ms" }}
           >
             <div className="flex items-center gap-1.5">
               <GraduationCap className="w-4 h-4 text-slate-400" />
@@ -68,7 +73,7 @@ export const Hero: React.FC = () => {
           {/* Action CTAs */}
           <div
             className="flex flex-wrap items-center gap-3.5 mb-12 animate-hero-item"
-            style={{ animationDelay: "220ms" }}
+            style={{ animationDelay: "180ms" }}
           >
             <Button
               href="/#projects"
@@ -104,7 +109,7 @@ export const Hero: React.FC = () => {
                 href="https://github.com/defriandev"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-50 hover:bg-slate-100 hover:text-slate-900 border border-slate-200 rounded-lg transition-all duration-150 hover:scale-[1.03] active:scale-95"
+                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-50 hover:bg-slate-100 hover:text-slate-900 border border-slate-200 rounded-lg transition-all duration-150 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 aria-label="GitHub Profile"
               >
                 <GithubIcon className="w-3.5 h-3.5" />
@@ -114,7 +119,7 @@ export const Hero: React.FC = () => {
                 href="https://linkedin.com/in/defrian"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-50 hover:bg-slate-100 hover:text-blue-600 border border-slate-200 rounded-lg transition-all duration-150 hover:scale-[1.03] active:scale-95"
+                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-50 hover:bg-slate-100 hover:text-blue-600 border border-slate-200 rounded-lg transition-all duration-150 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 aria-label="LinkedIn Profile"
               >
                 <LinkedinIcon className="w-3.5 h-3.5 text-blue-600" />

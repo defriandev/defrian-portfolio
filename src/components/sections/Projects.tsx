@@ -2,7 +2,7 @@ import React from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { PROJECTS, CONTACT_INFO } from "@/data/portfolio";
-import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/ScrollReveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Primitives";
 
 interface PrimaryImageMap {
   [slug: string]: {
@@ -21,16 +21,16 @@ export const Projects: React.FC<ProjectsProps> = ({ primaryImages }) => {
   return (
     <section id="projects" className="py-20 md:py-28 bg-slate-50/60 border-t border-slate-200/80">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal>
+        <Reveal>
           <SectionHeading
             badge="Projects"
             title="Selected Projects."
             description="Web applications built with React, Next.js, TypeScript, and Go/PostgreSQL integrations."
           />
-        </ScrollReveal>
+        </Reveal>
 
         {/* Project Grid with Staggered Entrance */}
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch" staggerDelay={0.12}>
+        <Stagger className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch" staggerDelay={0.07}>
           {PROJECTS.map((project) => (
             <StaggerItem key={project.slug} className="flex">
               <ProjectCard
@@ -40,10 +40,10 @@ export const Projects: React.FC<ProjectsProps> = ({ primaryImages }) => {
               />
             </StaggerItem>
           ))}
-        </StaggerContainer>
+        </Stagger>
 
         {/* Repository & Live Demo note */}
-        <ScrollReveal delay={0.2}>
+        <Reveal delay={0.1}>
           <div className="mt-12 p-4 bg-white border border-slate-200/80 rounded-xl text-xs sm:text-sm text-slate-600 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0" />
@@ -60,7 +60,7 @@ export const Projects: React.FC<ProjectsProps> = ({ primaryImages }) => {
               Explore all repositories on GitHub &rarr;
             </a>
           </div>
-        </ScrollReveal>
+        </Reveal>
       </div>
     </section>
   );

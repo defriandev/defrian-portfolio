@@ -4,7 +4,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TIMELINE_ITEMS } from "@/data/portfolio";
 import { CertificateItem } from "@/types";
 import { GraduationCap, Briefcase, Users, Calendar, MapPin, Award } from "lucide-react";
-import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/ScrollReveal";
+import { Reveal } from "@/components/motion/Primitives";
+import { TimelineTrack, TimelineDot } from "@/components/motion/TimelineMotion";
 
 interface ExperienceProps {
   certificates?: CertificateItem[];
@@ -40,21 +41,19 @@ export const Experience: React.FC<ExperienceProps> = ({ certificates = [] }) => 
   return (
     <section id="experience" className="py-20 md:py-28 bg-white border-t border-slate-200/80">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal>
+        <Reveal>
           <SectionHeading
             badge="Experience & Education"
             title="Background & Milestones."
             description="Academic foundation, practical internship experience (PKL), and collaborative organizational activities in informatics and software development."
           />
-        </ScrollReveal>
+        </Reveal>
 
-        <StaggerContainer className="relative border-l border-slate-200 ml-3 sm:ml-4 pl-6 sm:pl-8 space-y-10" staggerDelay={0.15}>
-          {TIMELINE_ITEMS.map((item) => (
-            <StaggerItem key={item.id} className="relative group">
+        <TimelineTrack>
+          {TIMELINE_ITEMS.map((item, idx) => (
+            <Reveal key={item.id} delay={idx * 0.05} className="relative group">
               {/* Timeline marker node */}
-              <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-6 h-6 rounded-full bg-white border-2 border-slate-300 group-hover:border-blue-600 flex items-center justify-center transition-all duration-300 group-hover:scale-110 shadow-xs">
-                <span className="w-2 h-2 rounded-full bg-slate-400 group-hover:bg-blue-600 transition-colors" />
-              </div>
+              <TimelineDot />
 
               {/* Card Container */}
               <div className="bg-slate-50/70 border border-slate-200/80 rounded-xl p-5 sm:p-6 transition-all duration-300 hover:border-blue-200 hover:bg-white hover:shadow-md">
@@ -109,13 +108,13 @@ export const Experience: React.FC<ExperienceProps> = ({ certificates = [] }) => 
                   </div>
                 )}
               </div>
-            </StaggerItem>
+            </Reveal>
           ))}
-        </StaggerContainer>
+        </TimelineTrack>
 
         {/* Certificates Compact Row (only rendered when image files exist in public/images/certs/) */}
         {certificates.length > 0 && (
-          <ScrollReveal delay={0.15}>
+          <Reveal delay={0.1}>
             <div className="mt-10 pt-8 border-t border-slate-200/70">
               <div className="flex items-center gap-2 mb-4">
                 <Award className="w-4 h-4 text-slate-500" />
@@ -153,7 +152,7 @@ export const Experience: React.FC<ExperienceProps> = ({ certificates = [] }) => 
                 ))}
               </div>
             </div>
-          </ScrollReveal>
+          </Reveal>
         )}
       </div>
     </section>
