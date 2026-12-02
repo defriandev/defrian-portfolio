@@ -52,8 +52,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           alt={imageAlt}
           width={imageWidth}
           height={imageHeight}
-          quality={80}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 512px"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 640px"
           className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03] group-focus-within:scale-[1.03]"
         />
       </Link>
@@ -77,8 +76,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 project.status === "Completed"
                   ? "bg-emerald-500"
                   : project.status === "In Progress"
-                  ? "bg-amber-500 animate-pulse"
-                  : "bg-slate-400"
+                    ? "bg-amber-500 animate-pulse"
+                    : "bg-slate-400"
               )}
             />
             {project.status}
