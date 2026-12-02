@@ -133,9 +133,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 {project.tagline}
               </p>
 
-              {/* Actions Bar: Live Demo (only if present) + GitHub */}
+              {/* Actions Bar: Live Demo (or Demo coming soon badge) + GitHub */}
               <div className="flex flex-wrap items-center gap-3.5 mt-6">
-                {project.liveUrl && (
+                {project.demoStatus === "live" && project.liveUrl ? (
                   <Button
                     href={project.liveUrl}
                     variant="primary"
@@ -147,6 +147,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                   >
                     Live Demo
                   </Button>
+                ) : (
+                  <span className="inline-flex items-center px-3.5 py-2 text-xs font-medium text-slate-600 bg-slate-100 border border-slate-200/80 rounded-lg">
+                    Demo coming soon
+                  </span>
                 )}
 
                 {project.repoUrl && (
@@ -174,6 +178,28 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               projectTitle={project.title}
             />
           </ScrollReveal>
+
+          {/* Optional Lazy-Loaded Preview Video */}
+          {project.previewVideo?.src && (
+            <ScrollReveal delay={0.13}>
+              <div className="mb-12 rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm bg-slate-950">
+                <video
+                  controls
+                  muted
+                  playsInline
+                  preload="none"
+                  poster={project.previewVideo.poster}
+                  className="w-full h-auto max-h-[480px]"
+                  aria-label={`${project.title} preview video`}
+                >
+                  <source
+                    src={project.previewVideo.src}
+                    type={project.previewVideo.type ?? "video/mp4"}
+                  />
+                </video>
+              </div>
+            </ScrollReveal>
+          )}
 
           {/* Project Details Content Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -334,7 +360,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                         Links
                       </span>
                       <div className="flex flex-col gap-2">
-                        {project.liveUrl && (
+                        {project.demoStatus === "live" && project.liveUrl ? (
                           <a
                             href={project.liveUrl}
                             target="_blank"
@@ -344,6 +370,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                             <span>Live Demo</span>
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
+                        ) : (
+                          <span className="inline-flex items-center px-3 py-2 text-xs font-medium text-slate-600 bg-slate-100 border border-slate-200/80 rounded-lg">
+                            Demo coming soon
+                          </span>
                         )}
                         {project.repoUrl && (
                           <a

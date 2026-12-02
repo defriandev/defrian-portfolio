@@ -4,6 +4,7 @@ export interface NavItem {
 }
 
 export type ProjectStatus = "Completed" | "In Progress" | "Planned";
+export type DemoStatus = "live" | "coming-soon";
 
 export interface ProjectScreenshot {
   src: string;
@@ -14,6 +15,12 @@ export interface ProjectScreenshot {
   height: number;
 }
 
+export interface ProjectPreviewVideo {
+  src: string;
+  poster?: string;
+  type?: "video/mp4" | "video/webm";
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -21,16 +28,18 @@ export interface Project {
   description: string;
   longDescription?: string;
   status: ProjectStatus;
+  demoStatus: DemoStatus;
   role: string;
   techStack: string[];
   keyFeatures: string[];
-  /** Case study structured sections (optional; renders TODO if omitted) */
+  /** Case study structured sections (optional; renders nothing if omitted) */
   problem?: string;
   keyFrontendDecisions?: string[];
   challenges?: string;
   result?: string;
   liveUrl?: string;
   repoUrl?: string;
+  previewVideo?: ProjectPreviewVideo;
   screenshots: ProjectScreenshot[];
   fallbackImage: string;
   featured: boolean;

@@ -130,7 +130,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         </Link>
 
         <div className="flex items-center gap-2">
-          {project.liveUrl && (
+          {project.demoStatus === "live" && project.liveUrl ? (
             <a
               href={project.liveUrl}
               target="_blank"
@@ -141,6 +141,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               <span>Live Demo</span>
               <ExternalLink className="w-3 h-3" />
             </a>
+          ) : (
+            <span className="inline-flex items-center px-2.5 py-1 text-[11px] font-medium text-slate-600 bg-slate-100 border border-slate-200/80 rounded-md">
+              Demo coming soon
+            </span>
           )}
           {project.repoUrl && (
             <a

@@ -25,7 +25,8 @@ export const PROJECTS: Project[] = [
     longDescription:
       "POS-KOPIKU is a demonstration POS workspace for a cafe workflow. It features a cashier terminal with category filters and dine-in/take-away order carts, menu item creation with stock and variant options, QR table management, a 4-digit Owner PIN lock, and an owner analytics view showing revenue, COGS (HPP), and gross profit charts.",
     status: "Completed",
-    role: "Frontend & Full-Stack Developer",
+    demoStatus: "coming-soon",
+    role: "Frontend Developer",
     problem:
       "Small cafés need a cashier screen that records orders quickly, including menu categories and variants, while keeping revenue, cost (COGS), and gross profit reports away from regular cashier staff.",
     keyFrontendDecisions: [
@@ -100,7 +101,8 @@ export const PROJECTS: Project[] = [
     longDescription:
       "Built with Next.js App Router, TypeScript, Prisma, and PostgreSQL, AestheticCRM demonstrates a three-part clinic workflow: a public treatment showcase, a 4-step self-service booking flow that prevents overlapping appointments through availability checks, and an internal admin portal for reservation status tracking, service/therapist management, and pre-filled WhatsApp follow-up links.",
     status: "Completed",
-    role: "Frontend & Full-Stack Developer",
+    demoStatus: "coming-soon",
+    role: "Frontend Developer",
     problem:
       "Clients often hesitate to book when forced to create an account first, while the clinic needs to avoid overlapping therapist schedules and track booking status easily.",
     keyFrontendDecisions: [
@@ -183,7 +185,8 @@ export const PROJECTS: Project[] = [
     longDescription:
       "Jelajah Trip is a concept tour booking web application built with a decoupled Go Fiber REST API, PostgreSQL database, and React frontend. It presents curated Indonesian destination cards, search filters by destination, departure date, and group size, along with account login and order lookup flows using sample tour data.",
     status: "Completed",
-    role: "Frontend & Full-Stack Developer",
+    demoStatus: "coming-soon",
+    role: "Frontend Developer",
     problem:
       "Travelers looking for open-trip packages across Indonesia need a clear catalog and a quick way to filter destinations by place, departure date, and group size.",
     keyFrontendDecisions: [
@@ -266,6 +269,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       "Studio Web Showcase is a concept/demo catalog built with React, TypeScript, Tailwind CSS, and Framer Motion. It demonstrates four distinct visual directions—Kala Roastery (Cafe), Fort Worth (Barbershop), NEXA_SYS (Company), and Wonder Tour (Travel)—accessible through a unified demo switcher and filterable catalog.",
     status: "Completed",
+    demoStatus: "live",
     role: "Frontend Developer",
     problem:
       "Business owners find it hard to imagine a website from a verbal description, so they need interactive examples that show how design differs by industry.",
@@ -293,6 +297,7 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: "https://demo-project-lovat-beta.vercel.app/",
     repoUrl: "https://github.com/defriandev/demo-project",
+    // TODO: Optional previewVideo ({ src: "/videos/studio-web-showcase.mp4", type: "video/mp4" })
     fallbackImage: "/images/projects/studio-web-showcase.svg",
     screenshots: [
       {
