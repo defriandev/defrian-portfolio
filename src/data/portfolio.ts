@@ -345,6 +345,87 @@ export const PROJECTS: Project[] = [
     ],
     featured: true,
   },
+  {
+    slug: "kalts-chrome",
+    title: "KALT.CHROME",
+    tagline: "Streetwear Catalog & Lookbook Concept",
+    description:
+      "A monochrome editorial streetwear catalog and lookbook web application built with sample product data, featuring category filtering, live SKU search, a Quick View drawer, and a localStorage shopping cart with pre-filled WhatsApp checkout links.",
+    longDescription:
+      "KALT.CHROME is a static client-side catalog and lookbook concept for an independent streetwear drop. Built with Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4, and Framer Motion, it pairs high-contrast monochrome editorial typography with interactive product filtering, size and material inspection, and browser-persisted cart management via useSyncExternalStore and localStorage.",
+    status: "Completed",
+    demoStatus: "live",
+    role: "Frontend Developer",
+    problem:
+      "Local apparel catalog sites often rely on generic e-commerce templates and require backend logins just to browse sizing, materials, and place an inquiry.",
+    keyFrontendDecisions: [
+      "Built a static client-side catalog using Next.js App Router, React 19, TypeScript, Tailwind CSS v4, and Framer Motion without backend or login complexity. Implemented category filtering, live search by name or SKU, a Quick View drawer with size charts and material specs, and a Mini Cart drawer persisted in localStorage via useSyncExternalStore that generates pre-filled WhatsApp order messages.",
+    ],
+    challenges:
+      "Keeping browser-persisted cart state synchronized across components without React hydration mismatches, while keeping masked text reveals and scroll parallax smooth on GPU-composited transform and opacity properties.",
+    result:
+      "A deployed monochrome streetwear catalog and lookbook prototype with sample data, live at kaltschrome.vercel.app, with source code on GitHub.",
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+    ],
+    keyFeatures: [
+      "Editorial hero with masked text reveal, scroll parallax visuals, and hover-pausable marquee",
+      "Interactive product catalog with category filters (ALL, BOXY FIT, HEAVYWEIGHT, CHROME SERIES) and live name/SKU search",
+      "Slide-in Quick View drawer with studio gallery, M-XXL size selector, material specs, and size chart",
+      "Mini Cart drawer persisted in localStorage via useSyncExternalStore with quantity controls and total calculation",
+      "Pre-filled WhatsApp order links for single-item inquiries and multi-item cart checkout",
+    ],
+    liveUrl: "https://kaltschrome.vercel.app/",
+    repoUrl: "https://github.com/defriandev/Kalts-Chrome",
+    fallbackImage: "/images/projects/kalts-chrome.svg",
+    screenshots: [
+      {
+        src: "/images/projects/kalts-chrome-desktop.jpg",
+        alt: "KALT.CHROME dark monochrome editorial hero with bold Heavyweight Graphic Tees headline and two model visuals",
+        caption: "Editorial Hero — Drop 01 Archive (Desktop)",
+        device: "desktop",
+        width: 1024,
+        height: 536,
+      },
+      {
+        src: "/images/projects/kalts-chrome-catalog.jpg",
+        alt: "KALT.CHROME interactive catalog showing category filter tabs, SKU search bar, and four graphic tee product cards",
+        caption: "Interactive Catalog & Category Filters (Desktop)",
+        device: "desktop",
+        width: 1024,
+        height: 536,
+      },
+      {
+        src: "/images/projects/kalts-chrome-lookbook.jpg",
+        alt: "KALT.CHROME Drop 01 lookbook grid displaying numbered look cards with quick view actions",
+        caption: "Drop 01 Lookbook Grid (Desktop)",
+        device: "desktop",
+        width: 1024,
+        height: 536,
+      },
+      {
+        src: "/images/projects/kalts-chrome-about.jpg",
+        alt: "KALT.CHROME brand manifesto section explaining identity, vision, and mission in a three-column monochrome layout",
+        caption: "Brand Manifesto & Identity Pillars (Desktop)",
+        device: "desktop",
+        width: 1024,
+        height: 536,
+      },
+      {
+        src: "/images/projects/kalts-chrome-sizeguide.png",
+        alt: "KALT.CHROME boxy and heavyweight size chart table in centimeters with care instructions and footer links",
+        caption: "Size Guide Table & Footer (Desktop)",
+        device: "desktop",
+        width: 1024,
+        height: 536,
+      },
+    ],
+    featured: true,
+  },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [

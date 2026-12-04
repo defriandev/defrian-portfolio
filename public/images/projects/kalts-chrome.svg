@@ -1,0 +1,57 @@
+<svg width="800" height="450" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="450" fill="#0A0A0A"/>
+  <!-- Top Navbar -->
+  <rect width="800" height="48" fill="#111111"/>
+  <line x1="0" y1="48" x2="800" y2="48" stroke="#222222" stroke-width="1"/>
+  <text x="32" y="29" fill="#FAFAFA" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="2">KALT.CHROME</text>
+  <text x="560" y="28" fill="#A1A1AA" font-family="sans-serif" font-size="10" font-weight="600" letter-spacing="1">CATALOG</text>
+  <text x="630" y="28" fill="#A1A1AA" font-family="sans-serif" font-size="10" font-weight="600" letter-spacing="1">LOOKBOOK</text>
+  <rect x="705" y="14" width="63" height="20" fill="#FAFAFA"/>
+  <text x="716" y="27" fill="#0A0A0A" font-family="sans-serif" font-size="9" font-weight="700">BAG (2)</text>
+
+  <!-- Hero Editorial Block -->
+  <text x="32" y="96" fill="#71717A" font-family="monospace" font-size="10" letter-spacing="2">DROP 01 // MONOCHROME EDITORIAL</text>
+  <text x="32" y="132" fill="#FAFAFA" font-family="sans-serif" font-size="30" font-weight="900" letter-spacing="1">HEAVYWEIGHT STREETWEAR</text>
+  <text x="32" y="156" fill="#A1A1AA" font-family="sans-serif" font-size="12">Boxy &amp; Oversized 230-260gsm Cotton • Metallic Chrome Series</text>
+
+  <!-- Category Filter Bar -->
+  <rect x="32" y="178" width="44" height="22" fill="#FAFAFA"/>
+  <text x="45" y="193" fill="#0A0A0A" font-family="sans-serif" font-size="9" font-weight="700">ALL</text>
+  <rect x="84" y="178" width="66" height="22" stroke="#27272A" fill="#111111"/>
+  <text x="95" y="193" fill="#E4E4E7" font-family="sans-serif" font-size="9" font-weight="600">BOXY FIT</text>
+  <rect x="158" y="178" width="88" height="22" stroke="#27272A" fill="#111111"/>
+  <text x="169" y="193" fill="#E4E4E7" font-family="sans-serif" font-size="9" font-weight="600">HEAVYWEIGHT</text>
+  <rect x="254" y="178" width="96" height="22" stroke="#27272A" fill="#111111"/>
+  <text x="265" y="193" fill="#E4E4E7" font-family="sans-serif" font-size="9" font-weight="600">CHROME SERIES</text>
+
+  <!-- Product Grid (4 cards) -->
+  <rect x="32" y="216" width="172" height="196" fill="#111111" stroke="#222222"/>
+  <rect x="44" y="228" width="148" height="118" fill="#18181B"/>
+  <path d="M92 252 L118 244 L144 252 L156 276 L142 282 L138 268 L138 326 L98 326 L98 268 L94 282 L80 276 Z" fill="#27272A" stroke="#52525B"/>
+  <text x="44" y="366" fill="#FAFAFA" font-family="sans-serif" font-size="11" font-weight="700">KALT CHROME TEE 01</text>
+  <text x="44" y="384" fill="#A1A1AA" font-family="monospace" font-size="10">Rp 249.000 • 260GSM</text>
+  <text x="44" y="400" fill="#71717A" font-family="monospace" font-size="9">M / L / XL / XXL</text>
+
+  <rect x="220" y="216" width="172" height="196" fill="#111111" stroke="#222222"/>
+  <rect x="232" y="228" width="148" height="118" fill="#18181B"/>
+  <path d="M280 252 L306 244 L332 252 L344 276 L330 282 L326 268 L326 326 L286 326 L286 268 L282 282 L268 276 Z" fill="#27272A" stroke="#52525B"/>
+  <rect x="240" y="236" width="54" height="16" fill="#B91C1C"/>
+  <text x="247" y="247" fill="#FAFAFA" font-family="sans-serif" font-size="8" font-weight="700">SOLD OUT</text>
+  <text x="232" y="366" fill="#FAFAFA" font-family="sans-serif" font-size="11" font-weight="700">GOTHIC HEAVY BOXY</text>
+  <text x="232" y="384" fill="#A1A1AA" font-family="monospace" font-size="10">Rp 269.000 • 260GSM</text>
+  <text x="232" y="400" fill="#71717A" font-family="monospace" font-size="9">SOLD OUT</text>
+
+  <rect x="408" y="216" width="172" height="196" fill="#111111" stroke="#222222"/>
+  <rect x="420" y="228" width="148" height="118" fill="#18181B"/>
+  <path d="M468 252 L494 244 L520 252 L532 276 L518 282 L514 268 L514 326 L474 326 L474 268 L470 282 L456 276 Z" fill="#27272A" stroke="#52525B"/>
+  <text x="420" y="366" fill="#FAFAFA" font-family="sans-serif" font-size="11" font-weight="700">CHROME SIGIL WASHED</text>
+  <text x="420" y="384" fill="#A1A1AA" font-family="monospace" font-size="10">Rp 259.000 • 230GSM</text>
+  <text x="420" y="400" fill="#71717A" font-family="monospace" font-size="9">M / L / XL / XXL</text>
+
+  <rect x="596" y="216" width="172" height="196" fill="#111111" stroke="#222222"/>
+  <rect x="608" y="228" width="148" height="118" fill="#18181B"/>
+  <path d="M656 252 L682 244 L708 252 L720 276 L706 282 L702 268 L702 326 L662 326 L662 268 L658 282 L644 276 Z" fill="#27272A" stroke="#52525B"/>
+  <text x="608" y="366" fill="#FAFAFA" font-family="sans-serif" font-size="11" font-weight="700">ACID METAL DROP 01</text>
+  <text x="608" y="384" fill="#A1A1AA" font-family="monospace" font-size="10">Rp 279.000 • 260GSM</text>
+  <text x="608" y="400" fill="#71717A" font-family="monospace" font-size="9">QUICK VIEW &amp; WHATSAPP</text>
+</svg>
