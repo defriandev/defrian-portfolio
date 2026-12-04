@@ -9,13 +9,23 @@ import { Recommendations, ClientWork } from "@/components/sections/OptionalSecti
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/layout/Footer";
 import { PROJECTS, CERTIFICATES } from "@/data/portfolio";
-import { getPrimaryProjectImage, getAvailableCertificates } from "@/lib/assets";
+import {
+  getPrimaryProjectImage,
+  getAvailableCertificates,
+  publicAssetExists,
+} from "@/lib/assets";
 
 export default function Home() {
   const primaryImages = Object.fromEntries(
     PROJECTS.map((project) => [project.slug, getPrimaryProjectImage(project)])
   );
   const availableCertificates = getAvailableCertificates(CERTIFICATES);
+  const profileImageSrc = [
+    "/images/profile.jpg",
+    "/images/profile.jpeg",
+    "/images/profile.png",
+    "/images/profile.webp",
+  ].find((path) => publicAssetExists(path));
 
   return (
     <div className="min-h-screen bg-white text-slate-900 flex flex-col">
@@ -23,7 +33,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Highlights />
-        <About />
+        <About profileImageSrc={profileImageSrc} />
         <Skills />
         <Projects primaryImages={primaryImages} />
         <Experience certificates={availableCertificates} />
