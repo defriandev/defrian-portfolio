@@ -22,6 +22,15 @@ section[id] {
   scroll-margin-top: 5.5rem;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 body {
   background-color: #ffffff;
   color: #0f172a;

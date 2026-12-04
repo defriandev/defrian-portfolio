@@ -28,7 +28,7 @@ export default function Home() {
   ].find((path) => publicAssetExists(path));
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-white text-slate-900 flex flex-col overflow-x-clip">
       <Navbar />
       <main className="flex-1">
         <Hero />

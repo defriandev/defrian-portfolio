@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [75, 80],
+    qualities: [75, 80, 95],
   },
   turbopack: {
     rules: {

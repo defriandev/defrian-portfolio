@@ -36,7 +36,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   return (
     <article
       className={cn(
-        "group relative flex flex-col bg-white border border-slate-200 rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-blue-200/80 hover:shadow-lg hover:shadow-blue-500/5 focus-within:-translate-y-1 focus-within:border-blue-200/80 focus-within:shadow-lg focus-within:shadow-blue-500/5",
+        "group relative flex flex-col h-auto bg-white border border-slate-200 rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-blue-200/80 hover:shadow-lg hover:shadow-blue-500/5 focus-within:-translate-y-1 focus-within:border-blue-200/80 focus-within:shadow-lg focus-within:shadow-blue-500/5",
         className
       )}
     >
@@ -44,7 +44,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       <Link
         href={`/projects/${project.slug}`}
         aria-label={`View ${project.title} case study`}
-        className="block relative aspect-video w-full bg-slate-50 overflow-hidden border-b border-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        className="block relative aspect-[16/10] w-full bg-slate-100/70 p-2 overflow-hidden border-b border-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
       >
         <ProjectImage
           src={imageSrc}
@@ -52,71 +52,76 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           alt={imageAlt}
           width={imageWidth}
           height={imageHeight}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 640px"
-          className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03] group-focus-within:scale-[1.03]"
+          quality={95}
+          sizes="(max-width: 768px) 85vw, 480px"
+          className="w-full h-full object-contain rounded transition-transform duration-300 group-hover:scale-[1.03] group-focus-within:scale-[1.03]"
         />
       </Link>
 
-      {/* Card Header: Frontend Role first, then Status */}
-      <div className="p-6 sm:p-7 flex-1 flex flex-col">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <span className="text-xs text-blue-700 bg-blue-50 border border-blue-200/70 px-2.5 py-1 rounded-full font-semibold">
-            {project.role}
-          </span>
+      {/* Card Body: Role first, full description, tech stack */}
+      <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span className="text-xs text-blue-700 bg-blue-50 border border-blue-200/70 px-2.5 py-0.5 rounded-full font-semibold">
+              {project.role}
+            </span>
 
-          <span
-            className={cn(
-              "inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full border transition-colors",
-              statusStyles[project.status]
-            )}
-          >
             <span
               className={cn(
-                "w-1.5 h-1.5 rounded-full",
-                project.status === "Completed"
-                  ? "bg-emerald-500"
-                  : project.status === "In Progress"
-                    ? "bg-amber-500 animate-pulse"
-                    : "bg-slate-400"
+                "inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium rounded-full border transition-colors",
+                statusStyles[project.status]
               )}
-            />
-            {project.status}
-          </span>
-        </div>
-
-        {/* Title */}
-        <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-          <Link
-            href={`/projects/${project.slug}`}
-            className="focus-visible:outline-none focus-visible:underline"
-          >
-            {project.title}
-          </Link>
-        </h3>
-
-        {/* Tagline */}
-        <p className="mt-1 text-sm font-medium text-slate-600">{project.tagline}</p>
-
-        {/* Description */}
-        <p className="mt-3 text-sm text-slate-600 line-clamp-3 leading-relaxed flex-1">
-          {project.description}
-        </p>
-
-        {/* Tech Stack Chips (Frontend ordered first) */}
-        <div className="mt-6 flex flex-wrap gap-1.5">
-          {project.techStack.map((tech) => (
-            <span
-              key={tech}
-              className="inline-block px-2.5 py-1 text-xs font-medium text-slate-700 bg-slate-100 rounded-md group-hover:bg-slate-200/60 transition-colors"
             >
-              {tech}
+              <span
+                className={cn(
+                  "w-1.5 h-1.5 rounded-full",
+                  project.status === "Completed"
+                    ? "bg-emerald-500"
+                    : project.status === "In Progress"
+                      ? "bg-amber-500 animate-pulse"
+                      : "bg-slate-400"
+                )}
+              />
+              {project.status}
             </span>
-          ))}
+          </div>
+
+          {/* Title */}
+          <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+            <Link
+              href={`/projects/${project.slug}`}
+              className="focus-visible:outline-none focus-visible:underline"
+            >
+              {project.title}
+            </Link>
+          </h3>
+
+          {/* Tagline */}
+          <p className="mt-0.5 text-sm font-medium text-slate-600">{project.tagline}</p>
+
+          {/* Full Description (no line-clamp) */}
+          <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+            {project.description}
+          </p>
         </div>
 
-        <p className="mt-4 text-[11px] text-slate-600">
-          Built with sample data for demonstration
-        </p>
+        <div>
+          {/* Tech Stack Chips (Frontend ordered first) */}
+          <div className="flex flex-wrap gap-1.5">
+            {project.techStack.map((tech) => (
+              <span
+                key={tech}
+                className="inline-block px-2.5 py-1 text-xs font-medium text-slate-700 bg-slate-100 rounded-md group-hover:bg-slate-200/60 transition-colors"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <p className="mt-3 text-[11px] text-slate-600">
+            Built with sample data for demonstration
+          </p>
+        </div>
       </div>
 
       {/* Card Footer with Case Study, GitHub, and conditional Live Demo Links */}
