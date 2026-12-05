@@ -501,6 +501,20 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     technologies: ["React", "Go (API Integration)", "REST API", "Git"],
   },
   {
+    id: "kkn-bbk-8-2026",
+    title: "KKN Group Leader (Ketua Kelompok KKN-BBK 8)",
+    organization: "Belajar Bersama Komunitas, Universitas Airlangga",
+    location: "Desa Nglanduk, Kab. Madiun",
+    period: "Jul 2026 - Aug 2026",
+    type: "organization",
+    description: [
+      "Led a 10-member interdisciplinary student team executing community service programs across four focus areas: health, economy, education, and environment.",
+      "Coordinated program planning, Rp10M budget allocation, and stakeholder collaboration with village officials, Posyandu/PKK cadres, and SDN 01 & SDN 02 Nglanduk.",
+      "Oversaw 9 community initiatives including UMKM Go Digital workshops, financial literacy & anti-illegal-loan education, student mentoring (BERLIAN, SIAGA, LENTERA), and eco-friendly waste/composting programs.",
+    ],
+    technologies: ["Team Leadership", "Program Management", "Stakeholder Coordination"],
+  },
+  {
     id: "pkm-kc-2026",
     title: "PKM Team Leader (Ketua Tim PKM-KC)",
     organization: "Program Kreativitas Mahasiswa, Universitas Airlangga",
