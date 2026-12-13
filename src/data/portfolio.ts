@@ -258,7 +258,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       "POS-KOPIKU is a demonstration POS workspace for a cafe workflow. It features a cashier terminal with category filters and dine-in/take-away order carts, menu item creation with stock and variant options, QR table management, a 4-digit Owner PIN lock, and an owner analytics view showing revenue, COGS (HPP), and gross profit charts.",
     status: "Completed",
-    demoStatus: "coming-soon",
+    demoStatus: "live",
     role: "Frontend Developer",
     problem:
       "Small cafés need a cashier screen that records orders quickly, including menu categories and variants, while keeping revenue, cost (COGS), and gross profit reports away from regular cashier staff.",
@@ -268,7 +268,7 @@ export const PROJECTS: Project[] = [
     challenges:
       "Keeping the menu catalog, stock, variant and table selection, and subtotal calculations consistent on the cashier screen, while separating the cashier view from the owner reports behind a PIN screen.",
     result:
-      "A working POS prototype with sample data: cashier terminal, menu and stock management, table and QR management, PIN lock, and a sales and COGS dashboard covering 12 months.",
+      "A working POS prototype with sample data, deployed at pos-kopiku.vercel.app: cashier terminal, menu and stock management, table and QR management, PIN lock, and a sales and COGS dashboard covering 12 months.",
     // Frontend technologies ordered first
     techStack: [
       "Next.js",
@@ -286,7 +286,7 @@ export const PROJECTS: Project[] = [
       "4-digit Owner PIN lock screen protecting financial reports",
       "Owner analytics dashboard displaying revenue, COGS (HPP), gross profit, and 12-month bar charts",
     ],
-    liveUrl: undefined,
+    liveUrl: "https://pos-kopiku.vercel.app/",
     repoUrl: "https://github.com/defriandev/POS-KOPIKU",
     fallbackImage: "/images/projects/pos-kopiku.svg",
     screenshots: [
