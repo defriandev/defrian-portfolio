@@ -1,0 +1,77 @@
+<svg width="800" height="450" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="450" fill="#F8FAFC"/>
+  <!-- Top Navigation Bar -->
+  <rect x="28" y="20" width="744" height="44" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <circle cx="52" cy="42" r="5" fill="#EF4444"/>
+  <circle cx="69" cy="42" r="5" fill="#F59E0B"/>
+  <circle cx="86" cy="42" r="5" fill="#10B981"/>
+  <text x="116" y="47" font-family="sans-serif" font-size="13" font-weight="700" fill="#09090B">PO. Matahari Trans</text>
+  <text x="275" y="46" font-family="sans-serif" font-size="10" font-weight="500" fill="#71717A">Jadwal &amp; Rute</text>
+  <text x="360" y="46" font-family="sans-serif" font-size="10" font-weight="500" fill="#71717A">Armada</text>
+  <text x="415" y="46" font-family="sans-serif" font-size="10" font-weight="500" fill="#71717A">Fasilitas</text>
+  <text x="475" y="46" font-family="sans-serif" font-size="10" font-weight="500" fill="#71717A">FAQ</text>
+  <rect x="650" y="30" width="106" height="24" rx="6" fill="#09090B"/>
+  <text x="666" y="46" font-family="sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Konfirmasi WA</text>
+
+  <!-- Hero Section -->
+  <rect x="28" y="76" width="744" height="122" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="48" y="94" width="210" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="60" y="108" font-family="sans-serif" font-size="9" font-weight="600" fill="#047857">Pesan Tanpa DP • Berizin Resmi Dishub</text>
+  <text x="48" y="138" font-family="sans-serif" font-size="20" font-weight="700" fill="#09090B">Sewa Bus Pariwisata Antar Kota</text>
+  <text x="48" y="158" font-family="sans-serif" font-size="11" fill="#52525B">Cek jadwal rute, pilih armada 14–50 seat, &amp; konfirmasi langsung ke WhatsApp Admin.</text>
+  <rect x="48" y="170" width="120" height="18" rx="5" fill="#F4F4F5"/>
+  <text x="58" y="183" font-family="sans-serif" font-size="9" font-weight="600" fill="#27272A">Basis: Boyolali / Solo</text>
+  <rect x="176" y="170" width="110" height="18" rx="5" fill="#F4F4F5"/>
+  <text x="186" y="183" font-family="sans-serif" font-size="9" font-weight="600" fill="#27272A">Jetbus 5 &amp; 3+ SHD</text>
+
+  <!-- Quick Schedule & WA Confirmation Form -->
+  <rect x="28" y="210" width="744" height="86" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="48" y="232" font-family="sans-serif" font-size="12" font-weight="700" fill="#09090B">Cek Jadwal &amp; Konfirmasi Pesanan</text>
+  <text x="640" y="232" font-family="sans-serif" font-size="10" font-weight="600" fill="#047857">• Tanpa Pembayaran DP</text>
+  <rect x="48" y="246" width="150" height="34" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="58" y="267" font-family="sans-serif" font-size="10" fill="#334155">Asal: Boyolali / Solo</text>
+  <rect x="208" y="246" width="150" height="34" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="218" y="267" font-family="sans-serif" font-size="10" fill="#334155">Tujuan: Jakarta / Bali</text>
+  <rect x="368" y="246" width="150" height="34" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="378" y="267" font-family="sans-serif" font-size="10" fill="#334155">Big Bus 50 Seat</text>
+  <rect x="528" y="246" width="224" height="34" rx="6" fill="#09090B"/>
+  <text x="574" y="267" font-family="sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Konfirmasi ke WA Admin ↗</text>
+
+  <!-- Fleet Showcase Cards -->
+  <text x="28" y="320" font-family="sans-serif" font-size="12" font-weight="700" fill="#09090B">Katalog Armada</text>
+  <rect x="515" y="305" width="52" height="20" rx="5" fill="#09090B"/>
+  <text x="527" y="319" font-family="sans-serif" font-size="9" font-weight="600" fill="#FFFFFF">Semua</text>
+  <rect x="573" y="305" width="60" height="20" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="584" y="319" font-family="sans-serif" font-size="9" font-weight="500" fill="#52525B">Big Bus</text>
+  <rect x="639" y="305" width="70" height="20" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="648" y="319" font-family="sans-serif" font-size="9" font-weight="500" fill="#52525B">Medium Bus</text>
+  <rect x="715" y="305" width="57" height="20" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="725" y="319" font-family="sans-serif" font-size="9" font-weight="500" fill="#52525B">Minibus</text>
+
+  <!-- Card 1 -->
+  <rect x="28" y="334" width="236" height="96" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="40" y="346" width="212" height="36" rx="5" fill="#F1F5F9"/>
+  <text x="48" y="368" font-family="sans-serif" font-size="10" font-weight="700" fill="#1E293B">Jetbus 5 SHD • Orca</text>
+  <rect x="190" y="354" width="52" height="18" rx="4" fill="#09090B"/>
+  <text x="197" y="366" font-family="sans-serif" font-size="8" font-weight="600" fill="#FFFFFF">50 Seat</text>
+  <text x="40" y="398" font-family="sans-serif" font-size="9" fill="#64748B">Hino RM 280 ABS • Android TV</text>
+  <text x="40" y="416" font-family="sans-serif" font-size="9" font-weight="600" fill="#2563EB">Konfirmasi Unit via WA ↗</text>
+
+  <!-- Card 2 -->
+  <rect x="282" y="334" width="236" height="96" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="294" y="346" width="212" height="36" rx="5" fill="#F1F5F9"/>
+  <text x="302" y="368" font-family="sans-serif" font-size="10" font-weight="700" fill="#1E293B">Medium VIP • Crocodile</text>
+  <rect x="444" y="354" width="52" height="18" rx="4" fill="#09090B"/>
+  <text x="451" y="366" font-family="sans-serif" font-size="8" font-weight="600" fill="#FFFFFF">32 Seat</text>
+  <text x="294" y="398" font-family="sans-serif" font-size="9" fill="#64748B">Leg Rest • Warm White Cabin</text>
+  <text x="294" y="416" font-family="sans-serif" font-size="9" font-weight="600" fill="#2563EB">Konfirmasi Unit via WA ↗</text>
+
+  <!-- Card 3 -->
+  <rect x="536" y="334" width="236" height="96" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="548" y="346" width="212" height="36" rx="5" fill="#F1F5F9"/>
+  <text x="556" y="368" font-family="sans-serif" font-size="10" font-weight="700" fill="#1E293B">Minibus Hiace / Elf Long</text>
+  <rect x="698" y="354" width="52" height="18" rx="4" fill="#09090B"/>
+  <text x="703" y="366" font-family="sans-serif" font-size="8" font-weight="600" fill="#FFFFFF">14–19 Seat</text>
+  <text x="548" y="398" font-family="sans-serif" font-size="9" fill="#64748B">Family &amp; Small Group Charter</text>
+  <text x="548" y="416" font-family="sans-serif" font-size="9" font-weight="600" fill="#2563EB">Konfirmasi Unit via WA ↗</text>
+</svg>

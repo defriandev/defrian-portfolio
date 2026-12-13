@@ -50,6 +50,7 @@ export type SkillCategory = "Frontend" | "Backend & Data" | "Tools";
 export interface SkillItem {
   name: string;
   description: string;
+  icon?: string;
 }
 
 export interface SkillGroup {

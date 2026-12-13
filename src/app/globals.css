@@ -80,6 +80,24 @@ nextjs-portal,
   animation: heroBlobDrift 18s ease-in-out infinite alternate;
 }
 
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll var(--marquee-duration, 32s) linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -87,6 +105,7 @@ nextjs-portal,
 
   .animate-hero-item,
   .animate-hero-blob,
+  .animate-marquee,
   .animate-ping,
   .animate-pulse {
     animation: none !important;

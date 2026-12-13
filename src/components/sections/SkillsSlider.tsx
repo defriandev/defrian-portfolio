@@ -1,18 +1,6 @@
-"use client";
-
-import React, { useState } from "react";
-import { HorizontalSlider } from "@/components/ui/HorizontalSlider";
+import React from "react";
+import Image from "next/image";
 import { SkillGroup } from "@/types";
-import { cn } from "@/lib/utils";
-
-type FilterOption = "All" | "Frontend" | "Backend & Data" | "Tools";
-
-const FILTER_TABS: FilterOption[] = [
-  "All",
-  "Frontend",
-  "Backend & Data",
-  "Tools",
-];
 
 interface SkillsSliderProps {
   groups: SkillGroup[];
@@ -23,77 +11,73 @@ export const SkillsSlider: React.FC<SkillsSliderProps> = ({
   groups,
   header,
 }) => {
-  const [activeFilter, setActiveFilter] = useState<FilterOption>("All");
-
-  const visibleSkills = groups
-    .filter((group) =>
-      activeFilter === "All" ? true : group.category === activeFilter
-    )
-    .flatMap((group) =>
-      group.skills.map((skill) => ({
-        ...skill,
-        category: group.category,
-      }))
-    );
-
-  const filterBar = (
-    <div
-      className="flex flex-wrap items-center gap-2"
-      role="tablist"
-      aria-label="Filter skills by category"
-    >
-      {FILTER_TABS.map((tab) => {
-        const isActive = activeFilter === tab;
-        return (
-          <button
-            key={tab}
-            type="button"
-            role="tab"
-            aria-selected={isActive}
-            onClick={() => setActiveFilter(tab)}
-            className={cn(
-              "px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full border transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600",
-              isActive
-                ? "bg-slate-900 text-white border-slate-900 shadow-2xs"
-                : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900"
-            )}
-          >
-            {tab}
-          </button>
-        );
-      })}
-    </div>
+  const allSkills = groups.flatMap((group) =>
+    group.skills.map((skill) => ({
+      ...skill,
+      category: group.category,
+    }))
   );
 
+  const durationSeconds = Math.max(24, Math.round(allSkills.length * 1.8));
+
   return (
-    <HorizontalSlider
-      header={header}
-      subHeader={filterBar}
-      scrollKey={activeFilter}
-      ariaLabel="Technical skills horizontal slider"
-    >
-      <div className="flex gap-4 items-stretch pr-6">
-        {visibleSkills.map((skill) => (
-          <article
-            key={`${skill.category}-${skill.name}`}
-            className="min-w-[260px] sm:min-w-[280px] max-w-[280px] snap-start shrink-0 p-4 bg-slate-50/70 border border-slate-200/80 rounded-xl hover:-translate-y-0.5 hover:bg-white hover:border-blue-200 hover:shadow-sm transition-all duration-200 flex flex-col justify-between"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <h3 className="text-sm font-bold text-slate-900">
-                  {skill.name}
-                </h3>
-                <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200/60 shrink-0">
-                  {skill.category}
-                </span>
-              </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                {skill.description}
-              </p>
+    <div className="space-y-8">
+      {header}
+
+      {/* Unified Continuous Horizontal Marquee Strip (pauses on hover) */}
+      <div
+        aria-label="Technical skills logo marquee"
+        className="relative overflow-hidden py-2"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-16 bg-gradient-to-r from-white to-transparent z-10"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-16 bg-gradient-to-l from-white to-transparent z-10"
+        />
+
+        <div
+          style={
+            {
+              "--marquee-duration": `${durationSeconds}s`,
+            } as React.CSSProperties
+          }
+          className="flex w-max animate-marquee"
+        >
+          {[0, 1].map((copyIndex) => (
+            <div
+              key={copyIndex}
+              aria-hidden={copyIndex === 1 ? "true" : undefined}
+              className="flex items-center gap-4 sm:gap-5 pr-4 sm:pr-5 shrink-0"
+            >
+              {allSkills.map((skill, idx) => (
+                <div
+                  key={`${copyIndex}-${skill.category}-${skill.name}-${idx}`}
+                  className="flex items-center gap-3.5 px-4 sm:px-5 py-3 bg-slate-50/80 border border-slate-200/80 rounded-xl hover:bg-white hover:border-blue-200 hover:shadow-sm transition-all duration-200 shrink-0"
+                >
+                  {skill.icon && (
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white border border-slate-200/70 p-2 flex items-center justify-center shrink-0 shadow-2xs">
+                      <Image
+                        src={skill.icon}
+                        alt={`${skill.name} logo`}
+                        width={36}
+                        height={36}
+                        unoptimized
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                  )}
+                  <span className="text-sm sm:text-base font-semibold text-slate-900 whitespace-nowrap">
+                    {skill.name}
+                  </span>
+                </div>
+              ))}
             </div>
-          </article>
-        ))}
+          ))}
+        </div>
       </div>
-    </HorizontalSlider>
+    </div>
   );
 };
