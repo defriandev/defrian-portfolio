@@ -20,18 +20,18 @@ export default function Home() {
   );
   const availableCertificates = getAvailableCertificates(CERTIFICATES);
   const profileImageSrc = [
+    "/images/profile.png",
     "/images/profile.jpg",
     "/images/profile.jpeg",
-    "/images/profile.png",
     "/images/profile.webp",
   ].find((path) => publicAssetExists(path));
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col overflow-x-clip">
+    <div className="min-h-screen bg-[#0F1016] text-zinc-100 flex flex-col overflow-x-clip">
       <Navbar />
       <main className="flex-1">
-        <Hero />
-        <About profileImageSrc={profileImageSrc} />
+        <Hero profileImageSrc={profileImageSrc} />
+        <About />
         <Skills />
         <Projects primaryImages={primaryImages} />
         <Experience certificates={availableCertificates} />

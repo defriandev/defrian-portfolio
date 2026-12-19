@@ -8,11 +8,10 @@ import { NavItem } from "@/types";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: "/#home" },
   { label: "About", href: "/#about" },
   { label: "Skills", href: "/#skills" },
   { label: "Projects", href: "/#projects" },
-  { label: "Experience", href: "/#experience" },
+  { label: "Timeline", href: "/#experience" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -30,7 +29,7 @@ export const Navbar: React.FC = () => {
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    const sectionIds = NAV_ITEMS.map((item) => item.href.replace(/^\/?#/, ""));
+    const sectionIds = ["home", ...NAV_ITEMS.map((item) => item.href.replace(/^\/?#/, ""))];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -71,30 +70,31 @@ export const Navbar: React.FC = () => {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         isScrolled
-          ? "bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs py-3.5"
+          ? "bg-[#0F1016]/88 backdrop-blur-md border-b border-[#262938] py-3.5"
           : "bg-transparent py-5"
       )}
     >
-      {/* Thin top scroll-progress bar using transform: scaleX */}
+      {/* Thin top scroll-progress bar */}
       <m.div
         aria-hidden="true"
         style={{ scaleX: scrollYProgress, transformOrigin: "0% 50%" }}
-        className="fixed top-0 left-0 right-0 h-[2px] bg-blue-600 z-50 pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-[#F5A623] z-50 pointer-events-none"
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Logo with CSS micro-interaction */}
+          {/* Minimalist Brand */}
           <Link
             href="/#home"
-            className="group flex items-center gap-1.5 text-lg font-bold tracking-tight text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
+            className="group flex items-center gap-1 text-base sm:text-lg font-bold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] rounded"
           >
-            <span className="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block transition-transform duration-200 group-hover:rotate-90" />
-            <span>Defrian</span>
-            <span className="text-blue-600 font-mono text-sm">.dev</span>
+            <span className="text-[#F5A623] group-hover:text-[#FBBF24] transition-colors">
+              Defrian
+            </span>
+            <span className="text-zinc-300 font-mono text-sm">.dev</span>
           </Link>
 
-          {/* Desktop Navigation with sliding layoutId underline */}
+          {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
             {NAV_ITEMS.map((item) => {
               const sectionId = item.href.replace(/^\/?#/, "");
@@ -104,10 +104,10 @@ export const Navbar: React.FC = () => {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative px-3.5 py-1.5 text-sm font-medium rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600",
+                    "relative px-3.5 py-1.5 text-sm font-medium rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]",
                     isActive
-                      ? "text-blue-600"
-                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/60"
+                      ? "text-[#F5A623]"
+                      : "text-zinc-400 hover:text-zinc-100"
                   )}
                 >
                   {item.label}
@@ -115,7 +115,7 @@ export const Navbar: React.FC = () => {
                     <m.span
                       layoutId="activeNavUnderline"
                       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] as const }}
-                      className="absolute left-3 right-3 -bottom-0.5 h-0.5 rounded-full bg-blue-600"
+                      className="absolute left-3.5 right-3.5 -bottom-0.5 h-0.5 rounded-full bg-[#F5A623]"
                     />
                   )}
                 </Link>
@@ -123,22 +123,11 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* Right Action CTA (Desktop) */}
-          <div className="hidden md:flex items-center gap-3">
-            <Link
-              href="/#contact"
-              className="inline-flex items-center gap-1 text-xs font-semibold px-3.5 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-all shadow-xs active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-            >
-              Get in Touch
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
-          </div>
-
           {/* Mobile Menu Button */}
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 transition-transform active:scale-[0.98] cursor-pointer"
+            className="md:hidden p-2 text-zinc-400 hover:text-zinc-100 hover:bg-[#1C1F2B] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F5A623] transition-transform active:scale-[0.98] cursor-pointer"
             aria-label="Toggle navigation menu"
             aria-expanded={isOpen}
           >
@@ -148,7 +137,7 @@ export const Navbar: React.FC = () => {
 
         {/* Mobile Navigation Dropdown */}
         {isOpen && (
-          <div className="md:hidden mt-3 pt-3 pb-4 px-2 bg-white/95 backdrop-blur-lg border border-slate-200 rounded-xl shadow-lg">
+          <div className="md:hidden mt-3 pt-3 pb-4 px-2 bg-[#161822]/98 backdrop-blur-lg border border-[#262938] rounded-xl shadow-2xl">
             <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
               {NAV_ITEMS.map((item) => {
                 const sectionId = item.href.replace(/^\/?#/, "");
@@ -161,21 +150,21 @@ export const Navbar: React.FC = () => {
                     className={cn(
                       "px-4 py-2.5 text-sm font-medium rounded-lg transition-colors",
                       isActive
-                        ? "text-blue-600 bg-blue-50"
-                        : "text-slate-700 hover:bg-slate-100"
+                        ? "text-[#F5A623] bg-[#F5A623]/10"
+                        : "text-zinc-300 hover:bg-[#1C1F2B] hover:text-white"
                     )}
                   >
                     {item.label}
                   </Link>
                 );
               })}
-              <div className="pt-2 mt-2 border-t border-slate-100 px-2">
+              <div className="pt-2 mt-2 border-t border-[#262938] px-2">
                 <Link
                   href="/#contact"
                   onClick={() => setIsOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-1.5 text-sm font-medium px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors active:scale-[0.98]"
+                  className="w-full inline-flex items-center justify-center gap-1.5 text-sm font-semibold px-4 py-2.5 bg-[#F5A623] text-slate-950 rounded-lg hover:bg-[#FBBF24] transition-colors active:scale-[0.98]"
                 >
-                  Get in Touch
+                  Hire Me
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </div>

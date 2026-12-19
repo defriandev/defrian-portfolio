@@ -31,11 +31,11 @@ export const SkillsSlider: React.FC<SkillsSliderProps> = ({
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-16 bg-gradient-to-r from-white to-transparent z-10"
+          className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#0F1016] to-transparent z-10"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-16 bg-gradient-to-l from-white to-transparent z-10"
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#0F1016] to-transparent z-10"
         />
 
         <div
@@ -55,10 +55,10 @@ export const SkillsSlider: React.FC<SkillsSliderProps> = ({
               {allSkills.map((skill, idx) => (
                 <div
                   key={`${copyIndex}-${skill.category}-${skill.name}-${idx}`}
-                  className="flex items-center gap-3.5 px-4 sm:px-5 py-3 bg-slate-50/80 border border-slate-200/80 rounded-xl hover:bg-white hover:border-blue-200 hover:shadow-sm transition-all duration-200 shrink-0"
+                  className="flex items-center gap-3.5 px-4 sm:px-5 py-3 bg-[#161822] border border-[#262938] rounded-xl hover:bg-[#1C1F2B] hover:border-[#F5A623]/50 transition-all duration-200 shrink-0"
                 >
                   {skill.icon && (
-                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white border border-slate-200/70 p-2 flex items-center justify-center shrink-0 shadow-2xs">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/95 border border-white/10 p-2 flex items-center justify-center shrink-0">
                       <Image
                         src={skill.icon}
                         alt={`${skill.name} logo`}
@@ -69,7 +69,7 @@ export const SkillsSlider: React.FC<SkillsSliderProps> = ({
                       />
                     </div>
                   )}
-                  <span className="text-sm sm:text-base font-semibold text-slate-900 whitespace-nowrap">
+                  <span className="text-sm sm:text-base font-semibold text-zinc-100 whitespace-nowrap">
                     {skill.name}
                   </span>
                 </div>

@@ -34,10 +34,10 @@ export const CertificateShowcase: React.FC<CertificateShowcaseProps> = ({
   }
 
   return (
-    <div className="mt-10 pt-8 border-t border-slate-200/70 overflow-visible">
+    <div className="mt-12 pt-8 border-t border-[#262938] overflow-visible">
       <div className="flex items-center gap-2 mb-4">
-        <Award className="w-4 h-4 text-slate-500" aria-hidden="true" />
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+        <Award className="w-4 h-4 text-[#F5A623]" aria-hidden="true" />
+        <h3 className="text-xs font-mono uppercase tracking-widest text-zinc-400">
           Certificates &amp; Training
         </h3>
       </div>
@@ -50,10 +50,10 @@ export const CertificateShowcase: React.FC<CertificateShowcaseProps> = ({
               type="button"
               onClick={() => setSelectedCert(cert)}
               aria-label={`Preview certificate: ${cert.name}`}
-              className="w-full text-left flex items-center justify-between gap-3 p-3 bg-slate-50/60 border border-slate-200/80 rounded-lg hover:bg-white hover:border-blue-200 hover:shadow-xs transition-all duration-200 cursor-pointer active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="w-full text-left flex items-center justify-between gap-3 p-3 bg-[#161822] border border-[#262938] rounded-xl hover:bg-[#1C1F2B] hover:border-[#F5A623]/50 transition-all duration-200 cursor-pointer active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-16 h-11 shrink-0 rounded border border-slate-200 bg-white overflow-hidden">
+                <div className="w-16 h-11 shrink-0 rounded border border-[#2C3044] bg-white overflow-hidden">
                   <Image
                     src={cert.image}
                     alt={cert.alt}
@@ -65,28 +65,28 @@ export const CertificateShowcase: React.FC<CertificateShowcaseProps> = ({
                   />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs sm:text-sm font-semibold text-slate-800 truncate group-hover:text-blue-600 transition-colors">
+                  <p className="text-xs sm:text-sm font-semibold text-zinc-100 truncate group-hover:text-[#F5A623] transition-colors">
                     {cert.name}
                   </p>
-                  <p className="text-xs text-slate-600 mt-0.5 truncate">
+                  <p className="text-xs text-zinc-400 mt-0.5 truncate">
                     {cert.issuer} • {cert.issuedDate}
                   </p>
                 </div>
               </div>
 
               <Maximize2
-                className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 shrink-0 transition-colors"
+                className="w-3.5 h-3.5 text-zinc-500 group-hover:text-[#F5A623] shrink-0 transition-colors"
                 aria-hidden="true"
               />
             </button>
 
-            {/* Desktop Hover Pop-up Preview (pointer-events-none to prevent flicker) */}
+            {/* Desktop Hover Pop-up Preview */}
             <div
               aria-hidden="true"
               className="hidden md:block pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-3 z-50 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 origin-bottom"
             >
-              <div className="w-[420px] sm:w-[480px] bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden p-2.5">
-                <div className="aspect-[4/3] w-full rounded-lg bg-slate-50 border border-slate-100 overflow-hidden flex items-center justify-center">
+              <div className="w-[420px] sm:w-[480px] bg-[#161822] border border-[#2E3245] rounded-xl shadow-2xl overflow-hidden p-2.5">
+                <div className="aspect-[4/3] w-full rounded-lg bg-[#0B0C11] border border-[#262938] overflow-hidden flex items-center justify-center">
                   <Image
                     src={cert.image}
                     alt={cert.alt}
@@ -98,8 +98,8 @@ export const CertificateShowcase: React.FC<CertificateShowcaseProps> = ({
                   />
                 </div>
                 <div className="px-1.5 pt-2.5 pb-1">
-                  <p className="text-xs font-bold text-slate-900">{cert.name}</p>
-                  <p className="text-[11px] text-slate-600 mt-0.5">
+                  <p className="text-xs font-bold text-zinc-100">{cert.name}</p>
+                  <p className="text-[11px] text-zinc-400 mt-0.5">
                     {cert.issuer} • {cert.issuedDate}
                   </p>
                 </div>
@@ -109,25 +109,25 @@ export const CertificateShowcase: React.FC<CertificateShowcaseProps> = ({
         ))}
       </div>
 
-      {/* Fullscreen Lightbox Modal (Click / Touch / Keyboard) */}
+      {/* Fullscreen Lightbox Modal */}
       {selectedCert && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={selectedCert.name}
           onClick={() => setSelectedCert(null)}
-          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-3xl w-full bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden"
+            className="relative max-w-3xl w-full bg-[#161822] rounded-2xl border border-[#2E3245] shadow-2xl overflow-hidden"
           >
-            <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-200/80">
+            <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[#262938]">
               <div className="min-w-0">
-                <h4 className="text-sm sm:text-base font-bold text-slate-900 truncate">
+                <h4 className="text-sm sm:text-base font-bold text-zinc-100 truncate">
                   {selectedCert.name}
                 </h4>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-zinc-400">
                   {selectedCert.issuer} • {selectedCert.issuedDate}
                   {selectedCert.credentialId
                     ? ` • ID: ${selectedCert.credentialId}`
@@ -138,13 +138,13 @@ export const CertificateShowcase: React.FC<CertificateShowcaseProps> = ({
                 type="button"
                 onClick={() => setSelectedCert(null)}
                 aria-label="Close certificate preview"
-                className="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-[#1C1F2B] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="p-4 sm:p-6 bg-slate-50 flex items-center justify-center max-h-[80vh] overflow-auto">
+            <div className="p-4 sm:p-6 bg-[#0B0C11] flex items-center justify-center max-h-[80vh] overflow-auto">
               <Image
                 src={selectedCert.image}
                 alt={selectedCert.alt}

@@ -21,29 +21,24 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   return (
     <div
       className={cn(
-        "mb-12 md:mb-16",
+        "mb-10 md:mb-14",
         isCentered ? "text-center mx-auto items-center" : "text-left",
         className
       )}
     >
       {badge && (
-        <div
-          className={cn(
-            "inline-flex items-center gap-1.5 px-3 py-1 mb-3 text-xs font-medium tracking-wider uppercase text-blue-700 bg-blue-50 border border-blue-200/60 rounded-full",
-            isCentered ? "mx-auto" : ""
-          )}
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
+        <p className="font-mono text-xs tracking-widest uppercase text-[#F5A623]/90 mb-2">
+          {"// "}
           {badge}
-        </div>
+        </p>
       )}
-      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900">
+      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-zinc-100">
         {title}
       </h2>
       {description && (
         <p
           className={cn(
-            "mt-3 text-base sm:text-lg text-slate-600 leading-relaxed",
+            "mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed",
             isCentered ? "max-w-2xl mx-auto" : "max-w-2xl"
           )}
         >
@@ -53,4 +48,3 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     </div>
   );
 };
-

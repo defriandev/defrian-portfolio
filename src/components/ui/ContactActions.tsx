@@ -48,18 +48,18 @@ export const EmailActions: React.FC = () => {
       <button
         type="button"
         onClick={handleCopyEmail}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition-all active:scale-[0.98] cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-300 bg-[#161822] border border-[#2A2D3D] rounded-lg hover:bg-[#1C1F2B] hover:text-white transition-all active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
         aria-label="Copy email address"
       >
         <span aria-live="polite" className="inline-flex items-center gap-1.5">
           {copied ? (
             <>
-              <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
-              <span className="text-emerald-700 font-semibold">Copied</span>
+              <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+              <span className="text-emerald-400 font-semibold">Copied</span>
             </>
           ) : (
             <>
-              <Copy className="w-3.5 h-3.5 text-slate-600" aria-hidden="true" />
+              <Copy className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
               <span>Copy</span>
             </>
           )}
@@ -69,7 +69,7 @@ export const EmailActions: React.FC = () => {
       <button
         type="button"
         onClick={handleSendEmail}
-        className="inline-flex items-center justify-center gap-1.5 text-xs px-3 py-1.5 font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 shadow-sm transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+        className="inline-flex items-center justify-center gap-1.5 text-xs px-3 py-1.5 font-semibold rounded-lg bg-[#F5A623] text-slate-950 hover:bg-[#FBBF24] shadow-sm transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
       >
         <span>Send Email</span>
         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -83,7 +83,7 @@ export const WhatsAppActionButton: React.FC<{
   className?: string;
 }> = ({
   label = "Message on WhatsApp",
-  className = "inline-flex items-center gap-1 font-semibold underline hover:text-blue-950 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded",
+  className = "inline-flex items-center gap-1 font-semibold text-[#F5A623] underline hover:text-[#FBBF24] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] rounded",
 }) => {
   const handleOpenWhatsApp = () => {
     window.open(getWhatsAppUrl(), "_blank", "noopener,noreferrer");

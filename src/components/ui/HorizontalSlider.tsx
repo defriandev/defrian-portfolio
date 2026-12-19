@@ -78,7 +78,7 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
           disabled={!canScrollLeft}
           aria-label="Scroll previous"
           className={cn(
-            "hidden md:flex w-10 h-10 md:w-11 md:h-11 rounded-full items-center justify-center bg-white/95 backdrop-blur-sm border border-slate-200 text-slate-700 shadow-md hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 absolute left-2 md:-left-5 top-1/2 -translate-y-1/2 z-20",
+            "hidden md:flex w-10 h-10 md:w-11 md:h-11 rounded-full items-center justify-center bg-[#161822]/95 backdrop-blur-sm border border-[#2A2D3D] text-zinc-200 shadow-lg hover:bg-[#F5A623] hover:text-slate-950 hover:border-[#F5A623] transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] absolute left-2 md:-left-5 top-1/2 -translate-y-1/2 z-20",
             !canScrollLeft && "opacity-0 pointer-events-none"
           )}
         >
@@ -103,7 +103,7 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
           disabled={!canScrollRight}
           aria-label="Scroll next"
           className={cn(
-            "hidden md:flex w-10 h-10 md:w-11 md:h-11 rounded-full items-center justify-center bg-white/95 backdrop-blur-sm border border-slate-200 text-slate-700 shadow-md hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 absolute right-2 md:-right-5 top-1/2 -translate-y-1/2 z-20",
+            "hidden md:flex w-10 h-10 md:w-11 md:h-11 rounded-full items-center justify-center bg-[#161822]/95 backdrop-blur-sm border border-[#2A2D3D] text-zinc-200 shadow-lg hover:bg-[#F5A623] hover:text-slate-950 hover:border-[#F5A623] transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] absolute right-2 md:-right-5 top-1/2 -translate-y-1/2 z-20",
             !canScrollRight && "opacity-0 pointer-events-none"
           )}
         >

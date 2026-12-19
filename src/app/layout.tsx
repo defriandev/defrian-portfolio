@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#2563EB",
+  themeColor: "#0F1016",
   width: "device-width",
   initialScale: 1,
 };
@@ -67,7 +67,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="min-h-screen flex flex-col bg-white text-slate-900 antialiased">
+      <body className="min-h-screen flex flex-col bg-[#0F1016] text-zinc-100 antialiased selection:bg-[#F5A623]/25 selection:text-amber-200">
         <noscript>
           <style>{`.motion-reveal { opacity: 1 !important; transform: none !important; }`}</style>
         </noscript>

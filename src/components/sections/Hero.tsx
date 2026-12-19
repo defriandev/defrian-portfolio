@@ -1,134 +1,165 @@
 import React from "react";
-import { ArrowDown, Download, MapPin, GraduationCap } from "lucide-react";
+import Image from "next/image";
+import { User } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
+import { CONTACT_INFO } from "@/data/portfolio";
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+  profileImageSrc?: string;
+}
+
+export const Hero: React.FC<HeroProps> = ({ profileImageSrc }) => {
   return (
     <section
       id="home"
-      className="relative pt-32 pb-20 md:pt-40 md:pb-28 lg:pt-44 lg:pb-32 overflow-hidden"
+      className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden"
     >
-      {/* Subtle CSS-only background gradient drift */}
+      {/* Subtle warm radial glow behind portrait */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 right-0 w-[420px] h-[420px] rounded-full bg-gradient-to-br from-blue-100/50 via-sky-50/40 to-transparent blur-3xl opacity-60 animate-hero-blob -z-10"
+        className="pointer-events-none absolute -top-24 right-0 w-[440px] h-[440px] rounded-full bg-gradient-to-br from-[#F5A623]/10 via-fuchsia-500/5 to-transparent blur-3xl opacity-70 animate-hero-blob -z-10"
       />
+
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start">
-          {/* Status Badge */}
-          <div className="mb-8 animate-hero-item" style={{ animationDelay: "0ms" }}>
-            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-slate-50 border border-slate-200/80 text-xs font-medium text-slate-700 shadow-2xs hover:border-slate-300 transition-colors">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Editorial Intro */}
+          <div className="lg:col-span-7 flex flex-col items-start">
+            {/* Minimal Status Line */}
+            <div
+              className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 mb-6 animate-hero-item"
+              style={{ animationDelay: "0ms" }}
+            >
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
               </span>
-              <span>Open for Internship</span>
+              <span>Open for Internship • Indonesia</span>
             </div>
-          </div>
 
-          {/* Subheading / Name Identity */}
-          <div
-            className="flex items-center gap-2 text-sm md:text-base font-medium text-blue-600 mb-4 tracking-tight animate-hero-item"
-            style={{ animationDelay: "50ms" }}
-          >
-            <span>Defrian Bagus Dewanta Putra</span>
-            <span className="text-slate-300">•</span>
-            <span className="text-slate-600">Frontend Developer</span>
-          </div>
-
-          {/* Main Editorial Headline (LCP element - immediately visible) */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-6">
-            Frontend Developer Building{" "}
-            <span className="text-blue-600 underline decoration-blue-200 decoration-wavy decoration-2 underline-offset-8">
-              Web Applications
-            </span>{" "}
-            with React &amp; Next.js.
-          </h1>
-
-          {/* Description: one-line internship achievement */}
-          <p
-            className="max-w-2xl text-lg sm:text-xl text-slate-600 leading-relaxed font-normal mb-8 animate-hero-item"
-            style={{ animationDelay: "100ms" }}
-          >
-            Built 8+ LMS features in React integrated with Go APIs during my frontend internship.
-          </p>
-
-          {/* Quick Context Chips */}
-          <div
-            className="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs sm:text-sm text-slate-500 mb-10 animate-hero-item"
-            style={{ animationDelay: "140ms" }}
-          >
-            <div className="flex items-center gap-1.5">
-              <GraduationCap className="w-4 h-4 text-slate-400" />
-              <span>D4 Teknik Informatika, Universitas Airlangga</span>
-            </div>
-            <span className="text-slate-300 hidden sm:inline">•</span>
-            <div className="flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-slate-400" />
-              <span>Indonesia</span>
-            </div>
-          </div>
-
-          {/* Action CTAs */}
-          <div
-            className="flex flex-wrap items-center gap-3.5 mb-12 animate-hero-item"
-            style={{ animationDelay: "180ms" }}
-          >
-            <Button
-              href="/#projects"
-              variant="primary"
-              size="lg"
-              icon={<ArrowDown className="w-4 h-4" />}
-              iconPosition="right"
-            >
-              View My Projects
-            </Button>
-            <Button
-              href="/cv/Defrian_Bagus_Dewanta_Putra_CV.pdf"
-              variant="outline"
-              size="lg"
-              icon={<Download className="w-4 h-4" />}
-              iconPosition="left"
-              download
-            >
-              Download CV
-            </Button>
-          </div>
-
-          {/* Social Links & Trust Indicator */}
-          <div
-            className="pt-8 border-t border-slate-200/80 w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 animate-hero-item"
-            style={{ animationDelay: "260ms" }}
-          >
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Connect
+            {/* Personal Headline matching reference cadence */}
+            <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight text-zinc-100 leading-[1.14] mb-4">
+              Hey, I&apos;m{" "}
+              <span className="text-[#F5A623]">Defrian Bagus</span>
+              <span className="block mt-1.5 font-semibold text-2xl sm:text-3xl lg:text-[36px] text-zinc-200">
+                a frontend developer from Surabaya
               </span>
+            </h1>
+
+            {/* Subtitle */}
+            <p
+              className="max-w-xl text-sm sm:text-base text-zinc-400 leading-relaxed mb-5 animate-hero-item"
+              style={{ animationDelay: "80ms" }}
+            >
+              Built 8+ LMS features in React integrated with Go APIs during my frontend internship.
+            </p>
+
+            {/* Monospace Code Line */}
+            <p
+              className="font-mono text-xs sm:text-sm text-zinc-400 mb-8 animate-hero-item"
+              style={{ animationDelay: "130ms" }}
+            >
+              <span className="text-emerald-400 font-semibold">#</span>{" "}
+              i craft interfaces with{" "}
+              <span className="text-zinc-200">react, next.js &amp; typescript</span>
+              <span
+                aria-hidden="true"
+                className="inline-block w-[2px] h-4 bg-fuchsia-400 align-middle ml-1.5 animate-cursor-blink"
+              />
+            </p>
+
+            {/* Clean CTA Pair matching reference */}
+            <div
+              className="flex flex-wrap items-center gap-6 mb-10 animate-hero-item"
+              style={{ animationDelay: "170ms" }}
+            >
+              <Button href="/#contact" variant="primary" size="md" className="px-6 py-2.5">
+                Hire Me
+              </Button>
               <a
-                href="https://github.com/defriandev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-50 hover:bg-slate-100 hover:text-slate-900 border border-slate-200 rounded-lg transition-all duration-150 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                aria-label="GitHub Profile"
+                href="/cv/Defrian_Bagus_Dewanta_Putra_CV.pdf"
+                download
+                className="text-sm font-medium text-fuchsia-400 hover:text-fuchsia-300 underline underline-offset-4 decoration-fuchsia-400/40 hover:decoration-fuchsia-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] rounded"
               >
-                <GithubIcon className="w-3.5 h-3.5" />
-                <span>GitHub</span>
-              </a>
-              <a
-                href="https://linkedin.com/in/defrian"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-50 hover:bg-slate-100 hover:text-blue-600 border border-slate-200 rounded-lg transition-all duration-150 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                aria-label="LinkedIn Profile"
-              >
-                <LinkedinIcon className="w-3.5 h-3.5 text-blue-600" />
-                <span>LinkedIn</span>
+                Download Resume
               </a>
             </div>
 
-            <div className="text-xs text-slate-500 font-mono">
-              Next.js 16 • React 19 • TypeScript
+            {/* Minimal Connect Row */}
+            <div
+              className="pt-6 border-t border-[#262938] w-full flex flex-wrap items-center justify-between gap-4 animate-hero-item"
+              style={{ animationDelay: "220ms" }}
+            >
+              <div className="flex items-center gap-4">
+                <a
+                  href={CONTACT_INFO.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-[#F5A623] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] rounded"
+                  aria-label="GitHub Profile"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                  <span>GitHub</span>
+                </a>
+                <span className="text-zinc-700">/</span>
+                <a
+                  href={CONTACT_INFO.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-[#F5A623] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] rounded"
+                  aria-label="LinkedIn Profile"
+                >
+                  <LinkedinIcon className="w-4 h-4" />
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+
+              <span className="text-xs font-mono text-zinc-500">
+                D4 Teknik Informatika • UNAIR
+              </span>
+            </div>
+          </div>
+
+          {/* Right Column: Seamless Monochrome Portrait Cutout */}
+          <div
+            className="lg:col-span-5 flex justify-center lg:justify-end animate-hero-item"
+            style={{ animationDelay: "120ms" }}
+          >
+            <div className="relative w-64 sm:w-72 lg:w-full max-w-[340px] aspect-[4/5] overflow-hidden">
+              {profileImageSrc ? (
+                <>
+                  {/* Soft studio backlight & subtle rim separation behind cutout */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-2 top-4 bottom-8 rounded-full bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.22)_0%,rgba(245,166,35,0.08)_42%,transparent_74%)] blur-2xl"
+                  />
+                  <Image
+                    src={profileImageSrc}
+                    alt="Defrian Bagus Dewanta Putra"
+                    width={686}
+                    height={1024}
+                    priority
+                    unoptimized
+                    sizes="(max-width: 1024px) 288px, 340px"
+                    className="relative z-10 w-full h-full object-contain object-bottom grayscale contrast-115 brightness-105 drop-shadow-[0_0_18px_rgba(255,255,255,0.18)]"
+                  />
+                  {/* Smooth bottom fade into dark obsidian canvas */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-[#0F1016] via-[#0F1016]/50 to-transparent"
+                  />
+                </>
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#161822]">
+                  <div className="w-14 h-14 rounded-full bg-[#1C1F2B] border border-[#2A2D3D] flex items-center justify-center mb-3">
+                    <User className="w-7 h-7 text-zinc-400" aria-hidden="true" />
+                  </div>
+                  <p className="text-sm font-medium text-zinc-200">
+                    Defrian Bagus Dewanta Putra
+                  </p>
+                  <p className="text-xs text-zinc-500 mt-1">Frontend Developer</p>
+                </div>
+              )}
             </div>
           </div>
         </div>

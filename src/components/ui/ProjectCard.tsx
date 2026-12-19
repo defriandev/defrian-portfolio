@@ -23,9 +23,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   className,
 }) => {
   const statusStyles = {
-    Completed: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    "In Progress": "bg-amber-50 text-amber-700 border-amber-200",
-    Planned: "bg-slate-50 text-slate-600 border-slate-200",
+    Completed: "bg-emerald-500/10 text-emerald-400 border-emerald-500/25",
+    "In Progress": "bg-[#F5A623]/10 text-[#F5A623] border-[#F5A623]/25",
+    Planned: "bg-zinc-800 text-zinc-400 border-zinc-700",
   };
 
   const imageSrc = primaryImage?.src || project.fallbackImage;
@@ -36,7 +36,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   return (
     <article
       className={cn(
-        "group relative flex flex-col h-auto bg-white border border-slate-200 rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-blue-200/80 hover:shadow-lg hover:shadow-blue-500/5 focus-within:-translate-y-1 focus-within:border-blue-200/80 focus-within:shadow-lg focus-within:shadow-blue-500/5",
+        "group relative flex flex-col h-auto bg-[#161822] border border-[#262938] rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[#F5A623]/50 hover:shadow-xl hover:shadow-black/40 focus-within:-translate-y-1 focus-within:border-[#F5A623]/50",
         className
       )}
     >
@@ -44,7 +44,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       <Link
         href={`/projects/${project.slug}`}
         aria-label={`View ${project.title} case study`}
-        className="block relative aspect-[16/10] w-full bg-slate-100/70 p-2 overflow-hidden border-b border-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        className="block relative aspect-[16/10] w-full bg-[#0B0C11] p-2 overflow-hidden border-b border-[#262938] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
       >
         <ProjectImage
           src={imageSrc}
@@ -58,11 +58,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         />
       </Link>
 
-      {/* Card Body: Role first, full description, tech stack */}
+      {/* Card Body */}
       <div className="p-5 flex-1 flex flex-col justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span className="text-xs text-blue-700 bg-blue-50 border border-blue-200/70 px-2.5 py-0.5 rounded-full font-semibold">
+            <span className="text-xs text-[#F5A623] bg-[#F5A623]/10 border border-[#F5A623]/25 px-2.5 py-0.5 rounded-full font-semibold">
               {project.role}
             </span>
 
@@ -76,10 +76,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 className={cn(
                   "w-1.5 h-1.5 rounded-full",
                   project.status === "Completed"
-                    ? "bg-emerald-500"
+                    ? "bg-emerald-400"
                     : project.status === "In Progress"
-                      ? "bg-amber-500 animate-pulse"
-                      : "bg-slate-400"
+                      ? "bg-[#F5A623] animate-pulse"
+                      : "bg-zinc-400"
                 )}
               />
               {project.status}
@@ -87,7 +87,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
 
           {/* Title */}
-          <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+          <h3 className="text-lg font-bold text-zinc-100 group-hover:text-[#F5A623] transition-colors">
             <Link
               href={`/projects/${project.slug}`}
               className="focus-visible:outline-none focus-visible:underline"
@@ -97,38 +97,38 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </h3>
 
           {/* Tagline */}
-          <p className="mt-0.5 text-sm font-medium text-slate-600">{project.tagline}</p>
+          <p className="mt-0.5 text-sm font-medium text-zinc-300">{project.tagline}</p>
 
-          {/* Full Description (no line-clamp) */}
-          <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+          {/* Full Description */}
+          <p className="mt-2.5 text-sm text-zinc-400 leading-relaxed">
             {project.description}
           </p>
         </div>
 
         <div>
-          {/* Tech Stack Chips (Frontend ordered first) */}
+          {/* Tech Stack Chips */}
           <div className="flex flex-wrap gap-1.5">
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="inline-block px-2.5 py-1 text-xs font-medium text-slate-700 bg-slate-100 rounded-md group-hover:bg-slate-200/60 transition-colors"
+                className="inline-block px-2.5 py-1 text-xs font-medium text-zinc-300 bg-[#1E2130] border border-[#2C3044] rounded-md transition-colors"
               >
                 {tech}
               </span>
             ))}
           </div>
 
-          <p className="mt-3 text-[11px] text-slate-600">
+          <p className="mt-3 text-[11px] text-zinc-500">
             Built with sample data for demonstration
           </p>
         </div>
       </div>
 
-      {/* Card Footer with Case Study, GitHub, and conditional Live Demo Links */}
-      <div className="px-6 py-4 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between gap-2 z-10">
+      {/* Card Footer */}
+      <div className="px-6 py-4 bg-[#12141D] border-t border-[#262938] flex items-center justify-between gap-2 z-10">
         <Link
           href={`/projects/${project.slug}`}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[#F5A623] hover:text-[#FBBF24] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] rounded"
         >
           <span>View Case Study</span>
           <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1 group-focus-within:translate-x-1" aria-hidden="true" />
@@ -141,14 +141,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Live demo for ${project.title}`}
-              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200/80 rounded-md transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-slate-950 bg-[#F5A623] hover:bg-[#FBBF24] rounded-md transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
             >
               <span>Live Demo</span>
               <ExternalLink className="w-3 h-3" aria-hidden="true" />
             </a>
           ) : (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium text-slate-600 bg-slate-100 border border-slate-200/80 rounded-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium text-zinc-400 bg-[#1C1F2B] border border-[#2A2D3D] rounded-md">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F5A623] animate-pulse" aria-hidden="true" />
               Demo coming soon
             </span>
           )}
@@ -158,7 +158,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`GitHub repository for ${project.title}`}
-              className="p-1.5 text-slate-600 hover:text-slate-900 transition-all rounded-md hover:bg-slate-200/60 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="p-1.5 text-zinc-400 hover:text-white transition-all rounded-md hover:bg-[#1C1F2B] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
             >
               <GithubIcon className="w-4 h-4" />
             </a>

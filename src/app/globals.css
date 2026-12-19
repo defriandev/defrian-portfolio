@@ -1,27 +1,35 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --background-subtle: #f8fafc;
-  --background-muted: #f1f5f9;
-  --foreground: #0f172a;
-  --foreground-muted: #64748b;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-light: #eff6ff;
-  --border: #e2e8f0;
-  --border-subtle: #f1f5f9;
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #0F1016;
+    color: #F4F4F5;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 }
 
-section[id] {
-  scroll-margin-top: 5.5rem;
+/* Custom utility classes for editorial spacing and crisp typography */
+.section-container {
+  @apply max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28;
 }
 
+.card-hover {
+  @apply transition-all duration-300 hover:-translate-y-1 hover:border-[#F5A623]/40 hover:shadow-lg;
+}
+
+/* Hide scrollbars cleanly on horizontal slider tracks */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -31,17 +39,9 @@ section[id] {
   display: none;
 }
 
-body {
-  background-color: #ffffff;
-  color: #0f172a;
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Subtle focus ring styling for accessibility */
-*:focus-visible {
-  outline: 2px solid #2563eb;
+/* Global accessible focus ring baseline */
+:focus-visible {
+  outline: 2px solid #F5A623;
   outline-offset: 2px;
 }
 
@@ -72,12 +72,25 @@ nextjs-portal,
   }
 }
 
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
 .animate-hero-item {
   animation: heroSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-hero-blob {
   animation: heroBlobDrift 18s ease-in-out infinite alternate;
+}
+
+.animate-cursor-blink {
+  animation: cursorBlink 1.1s steps(1, end) infinite;
 }
 
 @keyframes marqueeScroll {
@@ -106,6 +119,7 @@ nextjs-portal,
   .animate-hero-item,
   .animate-hero-blob,
   .animate-marquee,
+  .animate-cursor-blink,
   .animate-ping,
   .animate-pulse {
     animation: none !important;
