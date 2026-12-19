@@ -625,6 +625,17 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
 
 export const CERTIFICATES: CertificateItem[] = [
   {
+    id: "cert-kuanta-magang",
+    name: "Program Magang Mandiri (Hasil: Sangat Baik)",
+    issuer: "Kuanta Indonesia",
+    issuedDate: "15 Nov 2026",
+    credentialId: "30/MM/XI/2026",
+    image: "/images/certs/kuanta-magang-mandiri.png",
+    alt: "Kuanta Indonesia Magang Mandiri certificate awarded to Defrian Bagus Dewanta Putra with Sangat Baik result",
+    width: 2400,
+    height: 1662,
+  },
+  {
     id: "cert-ibm-cloud",
     name: "Dasar-Dasar Komputasi Awan (Cloud Computing Fundamentals)",
     issuer: "IBM SkillsBuild",
