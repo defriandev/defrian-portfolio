@@ -102,13 +102,43 @@ nextjs-portal,
   }
 }
 
+@keyframes marqueeScrollReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes studioBreath {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
 .animate-marquee {
   animation: marqueeScroll var(--marquee-duration, 32s) linear infinite;
   will-change: transform;
 }
 
-.animate-marquee:hover {
+.animate-marquee-reverse {
+  animation: marqueeScrollReverse var(--marquee-duration, 32s) linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover,
+.animate-marquee-reverse:hover {
   animation-play-state: paused;
+}
+
+.animate-studio-breath {
+  animation: studioBreath 6.5s ease-in-out infinite alternate;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -119,6 +149,8 @@ nextjs-portal,
   .animate-hero-item,
   .animate-hero-blob,
   .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-studio-breath,
   .animate-cursor-blink,
   .animate-ping,
   .animate-pulse {

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { User } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
+import { HeroCodeLine } from "@/components/sections/HeroCodeLine";
 import { CONTACT_INFO } from "@/data/portfolio";
 
 interface HeroProps {
@@ -25,19 +26,15 @@ export const Hero: React.FC<HeroProps> = ({ profileImageSrc }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Editorial Intro */}
           <div className="lg:col-span-7 flex flex-col items-start">
-            {/* Minimal Status Line */}
-            <div
-              className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 mb-6 animate-hero-item"
+            {/* Clean Monospace Availability Line (no pulsing dot pill) */}
+            <p
+              className="text-xs font-mono tracking-wider uppercase text-emerald-400/90 mb-5 animate-hero-item"
               style={{ animationDelay: "0ms" }}
             >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-              </span>
-              <span>Open for Internship • Indonesia</span>
-            </div>
+              Open for Internship • Surabaya, Indonesia
+            </p>
 
-            {/* Personal Headline matching reference cadence */}
+            {/* Personal Headline */}
             <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight text-zinc-100 leading-[1.14] mb-4">
               Hey, I&apos;m{" "}
               <span className="text-[#F5A623]">Defrian Bagus</span>
@@ -54,21 +51,10 @@ export const Hero: React.FC<HeroProps> = ({ profileImageSrc }) => {
               Built 8+ LMS features in React integrated with Go APIs during my frontend internship.
             </p>
 
-            {/* Monospace Code Line */}
-            <p
-              className="font-mono text-xs sm:text-sm text-zinc-400 mb-8 animate-hero-item"
-              style={{ animationDelay: "130ms" }}
-            >
-              <span className="text-emerald-400 font-semibold">#</span>{" "}
-              i craft interfaces with{" "}
-              <span className="text-zinc-200">react, next.js &amp; typescript</span>
-              <span
-                aria-hidden="true"
-                className="inline-block w-[2px] h-4 bg-fuchsia-400 align-middle ml-1.5 animate-cursor-blink"
-              />
-            </p>
+            {/* Monospace Code Line (Typewriter Cycle) */}
+            <HeroCodeLine />
 
-            {/* Clean CTA Pair matching reference */}
+            {/* Clean CTA Pair */}
             <div
               className="flex flex-wrap items-center gap-6 mb-10 animate-hero-item"
               style={{ animationDelay: "170ms" }}
@@ -128,10 +114,10 @@ export const Hero: React.FC<HeroProps> = ({ profileImageSrc }) => {
             <div className="relative w-64 sm:w-72 lg:w-full max-w-[340px] aspect-[4/5] overflow-hidden">
               {profileImageSrc ? (
                 <>
-                  {/* Soft studio backlight & subtle rim separation behind cutout */}
+                  {/* Soft studio backlight & subtle breathing rim separation behind cutout */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-2 top-4 bottom-8 rounded-full bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.22)_0%,rgba(245,166,35,0.08)_42%,transparent_74%)] blur-2xl"
+                    className="pointer-events-none absolute inset-x-2 top-4 bottom-8 rounded-full bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.22)_0%,rgba(245,166,35,0.08)_42%,transparent_74%)] blur-2xl animate-studio-breath"
                   />
                   <Image
                     src={profileImageSrc}

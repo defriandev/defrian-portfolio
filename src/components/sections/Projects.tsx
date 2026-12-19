@@ -50,25 +50,16 @@ export const Projects: React.FC<ProjectsProps> = ({ primaryImages }) => {
           </div>
         </HorizontalSlider>
 
-        {/* Repository & Live Demo note */}
-        <Reveal delay={0.1}>
-          <div className="mt-10 p-4 bg-[#161822] border border-[#262938] rounded-xl text-xs sm:text-sm text-zinc-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-[#F5A623] shrink-0" />
-              <span>
-                Source repositories are available on GitHub; live demos are linked where deployed.
-              </span>
-            </div>
-            <a
-              href={CONTACT_INFO.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#F5A623] hover:text-[#FBBF24] font-medium shrink-0 inline-flex items-center gap-1 hover:translate-x-0.5 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] rounded"
-            >
-              Explore all repositories on GitHub &rarr;
-            </a>
-          </div>
-        </Reveal>
+        <div className="mt-8 flex justify-end">
+          <a
+            href={CONTACT_INFO.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs sm:text-sm font-mono text-zinc-400 hover:text-[#F5A623] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] rounded"
+          >
+            All repositories on GitHub &rarr;
+          </a>
+        </div>
       </div>
     </section>
   );

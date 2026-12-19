@@ -21,13 +21,10 @@ export const Skills: React.FC = () => {
           }
         />
 
-        {/* Working Style line */}
-        <Reveal delay={0.1}>
-          <div className="mt-8 p-4 bg-[#161822]/80 border border-[#262938] rounded-xl text-xs sm:text-sm text-zinc-400">
-            <span className="font-semibold text-[#F5A623]">Working Style:</span>{" "}
-            Team leadership, cross-team coordination with backend/QA/PM, and cross-layer bug investigation.
-          </div>
-        </Reveal>
+        <p className="mt-6 text-xs sm:text-sm text-zinc-500">
+          <span className="font-mono text-[#F5A623]">Working style:</span>{" "}
+          Team leadership, cross-team coordination with backend/QA/PM, and cross-layer bug investigation.
+        </p>
       </div>
     </section>
   );

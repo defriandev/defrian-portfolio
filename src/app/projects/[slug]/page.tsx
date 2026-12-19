@@ -1,17 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ExternalLink,
-  CheckCircle2,
-  Layers,
-  UserCheck,
-  Target,
-  Wrench,
-  Trophy,
-  Link2,
-} from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { PROJECTS, getProjectBySlug } from "@/data/portfolio";
 import { getAvailableScreenshots } from "@/lib/assets";
 import { Navbar } from "@/components/layout/Navbar";
@@ -80,10 +70,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     (decision) => hasRealText(decision)
   );
 
-  const statusStyles = {
-    Completed: "bg-emerald-500/10 text-emerald-400 border-emerald-500/25",
-    "In Progress": "bg-[#F5A623]/10 text-[#F5A623] border-[#F5A623]/25",
-    Planned: "bg-zinc-800 text-zinc-400 border-zinc-700",
+  const statusColor = {
+    Completed: "text-emerald-400",
+    "In Progress": "text-[#F5A623]",
+    Planned: "text-zinc-500",
   };
 
   return (
@@ -105,25 +95,16 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </div>
           </ScrollReveal>
 
-          {/* Project Header */}
+          {/* Project Header (clean monospace metadata instead of pill badges) */}
           <ScrollReveal delay={0.1} duration={0.5}>
             <header className="mb-10 pb-8 border-b border-[#262938]">
-              <div className="flex flex-wrap items-center gap-3 mb-4">
-                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#F5A623]/10 text-[#F5A623] border border-[#F5A623]/25">
-                  {project.role}
-                </span>
-
-                <span
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ${statusStyles[project.status]}`}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-current" />
-                  {project.status}
-                </span>
-
-                <span className="text-xs text-zinc-500 font-medium">
-                  Built with sample data for demonstration
-                </span>
-              </div>
+              <p className="text-xs font-mono uppercase tracking-wider mb-4 text-zinc-500">
+                <span className="text-[#F5A623]">{project.role}</span>
+                <span className="mx-2 text-zinc-700">•</span>
+                <span className={statusColor[project.status]}>{project.status}</span>
+                <span className="mx-2 text-zinc-700">•</span>
+                <span>Sample data demo</span>
+              </p>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-100 mb-4">
                 {project.title}
@@ -148,8 +129,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                     Live Demo
                   </Button>
                 ) : (
-                  <span className="inline-flex items-center px-3.5 py-2 text-xs font-medium text-zinc-400 bg-[#161822] border border-[#262938] rounded-lg">
-                    Demo coming soon
+                  <span className="text-xs font-mono text-zinc-500 px-3 py-2 border border-[#262938] rounded-lg">
+                    Preview only
                   </span>
                 )}
 
@@ -207,11 +188,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <div className="lg:col-span-8 space-y-8">
               <ScrollReveal delay={0.14}>
                 <section>
-                  <h2 className="text-xl font-bold text-zinc-100 mb-3 flex items-center gap-2">
-                    <UserCheck className="w-5 h-5 text-[#F5A623]" />
+                  <h2 className="text-xl font-bold text-zinc-100 mb-3">
                     Role &amp; Overview
                   </h2>
-                  <p className="text-sm font-semibold text-[#F5A623] mb-2">
+                  <p className="text-sm font-mono text-[#F5A623] mb-2">
                     {project.role}
                   </p>
                   <p className="text-zinc-300 leading-relaxed text-base">
@@ -223,8 +203,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               {hasRealText(project.problem) && (
                 <ScrollReveal delay={0.16}>
                   <section className="p-5 bg-[#161822] border border-[#262938] rounded-xl">
-                    <h2 className="text-lg font-bold text-zinc-100 mb-2 flex items-center gap-2">
-                      <Target className="w-5 h-5 text-[#F5A623]" />
+                    <h2 className="text-lg font-bold text-zinc-100 mb-2">
                       Problem
                     </h2>
                     <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
@@ -237,8 +216,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               {realFrontendDecisions.length > 0 && (
                 <ScrollReveal delay={0.18}>
                   <section>
-                    <h2 className="text-xl font-bold text-zinc-100 mb-4 flex items-center gap-2">
-                      <Layers className="w-5 h-5 text-[#F5A623]" />
+                    <h2 className="text-xl font-bold text-zinc-100 mb-4">
                       Key Frontend Decisions
                     </h2>
                     <ul className="space-y-2.5 list-disc list-outside ml-5 text-sm text-zinc-300">
@@ -253,20 +231,19 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               {project.keyFeatures.length > 0 && (
                 <ScrollReveal delay={0.19}>
                   <section>
-                    <h2 className="text-xl font-bold text-zinc-100 mb-4 flex items-center gap-2">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                    <h2 className="text-xl font-bold text-zinc-100 mb-4">
                       Implemented Features
                     </h2>
-                    <div className="space-y-3">
+                    <div className="divide-y divide-[#262938] border-y border-[#262938]">
                       {project.keyFeatures.map((feature, idx) => (
                         <div
                           key={idx}
-                          className="flex items-start gap-3 p-3.5 bg-[#161822] border border-[#262938] rounded-xl hover:border-[#F5A623]/40 transition-colors"
+                          className="flex items-start gap-3.5 py-3.5"
                         >
-                          <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
-                            {idx + 1}
+                          <span className="text-xs font-mono text-[#F5A623] shrink-0 mt-0.5">
+                            {String(idx + 1).padStart(2, "0")}.
                           </span>
-                          <span className="text-sm text-zinc-200 font-medium leading-normal">
+                          <span className="text-sm text-zinc-200 leading-relaxed">
                             {feature}
                           </span>
                         </div>
@@ -279,8 +256,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               {hasRealText(project.challenges) && (
                 <ScrollReveal delay={0.2}>
                   <section className="p-5 bg-[#161822] border border-[#262938] rounded-xl">
-                    <h2 className="text-lg font-bold text-zinc-100 mb-2 flex items-center gap-2">
-                      <Wrench className="w-5 h-5 text-zinc-300" />
+                    <h2 className="text-lg font-bold text-zinc-100 mb-2">
                       Challenges
                     </h2>
                     <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
@@ -293,8 +269,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               {hasRealText(project.result) && (
                 <ScrollReveal delay={0.22}>
                   <section className="p-5 bg-[#161822] border border-[#262938] rounded-xl">
-                    <h2 className="text-lg font-bold text-zinc-100 mb-2 flex items-center gap-2">
-                      <Trophy className="w-5 h-5 text-[#F5A623]" />
+                    <h2 className="text-lg font-bold text-zinc-100 mb-2">
                       Result
                     </h2>
                     <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
@@ -340,7 +315,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                         {project.techStack.map((tech) => (
                           <span
                             key={tech}
-                            className="px-2.5 py-1 text-xs font-medium text-zinc-300 bg-[#1E2130] border border-[#2C3044] rounded-md"
+                            className="px-2 py-0.5 text-[11px] font-mono text-zinc-300 bg-[#0F1016] border border-[#262938] rounded"
                           >
                             {tech}
                           </span>
@@ -349,8 +324,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                     </div>
 
                     <div className="pt-3 border-t border-[#262938]">
-                      <span className="text-xs text-zinc-500 font-medium flex items-center gap-1.5 mb-2">
-                        <Link2 className="w-3.5 h-3.5" />
+                      <span className="text-xs text-zinc-500 font-medium block mb-2">
                         Links
                       </span>
                       <div className="flex flex-col gap-2">
@@ -365,8 +339,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
                         ) : (
-                          <span className="inline-flex items-center px-3 py-2 text-xs font-medium text-zinc-400 bg-[#0F1016] border border-[#262938] rounded-lg">
-                            Demo coming soon
+                          <span className="inline-flex items-center px-3 py-2 text-xs font-mono text-zinc-500 bg-[#0F1016] border border-[#262938] rounded-lg">
+                            Preview only
                           </span>
                         )}
                         {project.repoUrl && (

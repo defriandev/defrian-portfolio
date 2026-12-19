@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { Award, X, Maximize2 } from "lucide-react";
+import { X } from "lucide-react";
 import { CertificateItem } from "@/types";
 
 interface CertificateShowcaseProps {
@@ -35,12 +35,9 @@ export const CertificateShowcase: React.FC<CertificateShowcaseProps> = ({
 
   return (
     <div className="mt-12 pt-8 border-t border-[#262938] overflow-visible">
-      <div className="flex items-center gap-2 mb-4">
-        <Award className="w-4 h-4 text-[#F5A623]" aria-hidden="true" />
-        <h3 className="text-xs font-mono uppercase tracking-widest text-zinc-400">
-          Certificates &amp; Training
-        </h3>
-      </div>
+      <h3 className="text-xs font-mono uppercase tracking-widest text-zinc-400 mb-4">
+        Certificates &amp; Training
+      </h3>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-visible">
         {certificates.map((cert) => (
@@ -74,10 +71,9 @@ export const CertificateShowcase: React.FC<CertificateShowcaseProps> = ({
                 </div>
               </div>
 
-              <Maximize2
-                className="w-3.5 h-3.5 text-zinc-500 group-hover:text-[#F5A623] shrink-0 transition-colors"
-                aria-hidden="true"
-              />
+              <span className="text-[11px] font-mono text-zinc-500 group-hover:text-[#F5A623] shrink-0 transition-colors">
+                View
+              </span>
             </button>
 
             {/* Desktop Hover Pop-up Preview */}
