@@ -1,9 +1,11 @@
+import React, { Suspense } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
 import { Skills } from "@/components/sections/Skills";
-import { Projects } from "@/components/sections/Projects";
+import { About } from "@/components/sections/About";
 import { Experience } from "@/components/sections/Experience";
+import { Projects } from "@/components/sections/Projects";
+import { GitHubActivity } from "@/components/sections/GitHubActivity";
 import { Recommendations, ClientWork } from "@/components/sections/OptionalSections";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/layout/Footer";
@@ -13,6 +15,13 @@ import {
   getAvailableCertificates,
   publicAssetExists,
 } from "@/lib/assets";
+import { getGitHubActivity } from "@/lib/github";
+
+async function GitHubActivityLoader() {
+  const yearsData = await getGitHubActivity("defriandev", [2026, 2025, 2024]);
+  if (yearsData.length === 0) return null;
+  return <GitHubActivity yearsData={yearsData} />;
+}
 
 export default function Home() {
   const primaryImages = Object.fromEntries(
@@ -31,10 +40,13 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero profileImageSrc={profileImageSrc} />
-        <About />
         <Skills />
-        <Projects primaryImages={primaryImages} />
+        <About profileImageSrc={profileImageSrc} />
         <Experience certificates={availableCertificates} />
+        <Projects primaryImages={primaryImages} />
+        <Suspense fallback={null}>
+          <GitHubActivityLoader />
+        </Suspense>
         <ClientWork />
         <Recommendations />
         <Contact />

@@ -1,155 +1,306 @@
-import React from "react";
+"use client";
+
+import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { User } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
-import { HeroCodeLine } from "@/components/sections/HeroCodeLine";
-import { CONTACT_INFO } from "@/data/portfolio";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import {
+  AnimatePresence,
+  m,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { LangFade } from "@/components/motion/LangFade";
+import { useLanguage } from "@/context/LanguageContext";
+import { UI_COPY } from "@/data/translations";
+import { cn } from "@/lib/utils";
 
 interface HeroProps {
   profileImageSrc?: string;
 }
 
+const SWATCHES = [
+  { id: "amber", color: "bg-[#F5A623]", text: "text-[#F5A623]", stroke: "#F5A623" },
+  { id: "zinc", color: "bg-zinc-200", text: "text-zinc-200", stroke: "#E4E4E7" },
+  { id: "emerald", color: "bg-emerald-400", text: "text-emerald-400", stroke: "#34D399" },
+  { id: "fuchsia", color: "bg-fuchsia-400", text: "text-fuchsia-400", stroke: "#E879F9" },
+];
+
+const EASE_SILK = [0.16, 1, 0.3, 1] as const;
+const SPRING_SNAPPY = { type: "spring", stiffness: 500, damping: 30, mass: 0.7 } as const;
+
 export const Hero: React.FC<HeroProps> = ({ profileImageSrc }) => {
+  const shouldReduceMotion = useReducedMotion();
+  const { lang } = useLanguage();
+  const copy = UI_COPY[lang].hero;
+
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const glowY = useTransform(scrollYProgress, [0, 1], [0, 70]);
+  const glowScale = useTransform(scrollYProgress, [0, 1], [1, 1.16]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 26]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.35]);
+
+  const [logicMode, setLogicMode] = useState<"logic" | "state">("logic");
+  const [swatchIndex, setSwatchIndex] = useState(0);
+
+  const activeSwatch = SWATCHES[swatchIndex];
+
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden"
+      className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden"
     >
-      {/* Subtle warm radial glow behind portrait */}
-      <div
+      {/* Scroll-linked subtle top radial ambient glow */}
+      <m.div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 w-[440px] h-[440px] rounded-full bg-gradient-to-br from-[#F5A623]/10 via-fuchsia-500/5 to-transparent blur-3xl opacity-70 animate-hero-blob -z-10"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[360px] rounded-full blur-3xl -z-10 transition-colors duration-700"
+        style={{
+          y: shouldReduceMotion ? 0 : glowY,
+          scale: shouldReduceMotion ? 1 : glowScale,
+          background: `radial-gradient(circle at 50% 35%, ${activeSwatch.stroke}1c, transparent 70%)`,
+        }}
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Editorial Intro */}
-          <div className="lg:col-span-7 flex flex-col items-start">
-            {/* Clean Monospace Availability Line (no pulsing dot pill) */}
-            <p
-              className="text-xs font-mono tracking-wider uppercase text-emerald-400/90 mb-5 animate-hero-item"
-              style={{ animationDelay: "0ms" }}
-            >
-              Open for Internship • Surabaya, Indonesia
-            </p>
-
-            {/* Personal Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight text-zinc-100 leading-[1.14] mb-4">
-              Hey, I&apos;m{" "}
-              <span className="text-[#F5A623]">Defrian Bagus</span>
-              <span className="block mt-1.5 font-semibold text-2xl sm:text-3xl lg:text-[36px] text-zinc-200">
-                a frontend developer from Surabaya
-              </span>
-            </h1>
-
-            {/* Subtitle */}
-            <p
-              className="max-w-xl text-sm sm:text-base text-zinc-400 leading-relaxed mb-5 animate-hero-item"
-              style={{ animationDelay: "80ms" }}
-            >
-              Built 8+ LMS features in React integrated with Go APIs during my frontend internship.
-            </p>
-
-            {/* Monospace Code Line (Typewriter Cycle) */}
-            <HeroCodeLine />
-
-            {/* Clean CTA Pair */}
-            <div
-              className="flex flex-wrap items-center gap-6 mb-10 animate-hero-item"
-              style={{ animationDelay: "170ms" }}
-            >
-              <Button href="/#contact" variant="primary" size="md" className="px-6 py-2.5">
-                Hire Me
-              </Button>
-              <a
-                href="/cv/Defrian_Bagus_Dewanta_Putra_CV.pdf"
-                download
-                className="text-sm font-medium text-fuchsia-400 hover:text-fuchsia-300 underline underline-offset-4 decoration-fuchsia-400/40 hover:decoration-fuchsia-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] rounded"
-              >
-                Download Resume
-              </a>
-            </div>
-
-            {/* Minimal Connect Row */}
-            <div
-              className="pt-6 border-t border-[#262938] w-full flex flex-wrap items-center justify-between gap-4 animate-hero-item"
-              style={{ animationDelay: "220ms" }}
-            >
-              <div className="flex items-center gap-4">
-                <a
-                  href={CONTACT_INFO.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-[#F5A623] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] rounded"
-                  aria-label="GitHub Profile"
-                >
-                  <GithubIcon className="w-4 h-4" />
-                  <span>GitHub</span>
-                </a>
-                <span className="text-zinc-700">/</span>
-                <a
-                  href={CONTACT_INFO.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-[#F5A623] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] rounded"
-                  aria-label="LinkedIn Profile"
-                >
-                  <LinkedinIcon className="w-4 h-4" />
-                  <span>LinkedIn</span>
-                </a>
-              </div>
-
-              <span className="text-xs font-mono text-zinc-500">
-                D4 Teknik Informatika • UNAIR
-              </span>
-            </div>
-          </div>
-
-          {/* Right Column: Seamless Monochrome Portrait Cutout */}
-          <div
-            className="lg:col-span-5 flex justify-center lg:justify-end animate-hero-item"
-            style={{ animationDelay: "120ms" }}
+      <m.div
+        style={
+          shouldReduceMotion
+            ? undefined
+            : { y: contentY, opacity: contentOpacity }
+        }
+        className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
+      >
+        {/* Centered Editorial Headline */}
+        <h1 className="text-3xl sm:text-5xl md:text-[56px] font-bold tracking-tight text-zinc-100 leading-[1.22]">
+          <m.span
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: EASE_SILK }}
+            className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2"
           >
-            <div className="relative w-64 sm:w-72 lg:w-full max-w-[340px] aspect-[4/5] overflow-hidden">
-              {profileImageSrc ? (
-                <>
-                  {/* Soft studio backlight & subtle breathing rim separation behind cutout */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-2 top-4 bottom-8 rounded-full bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.22)_0%,rgba(245,166,35,0.08)_42%,transparent_74%)] blur-2xl animate-studio-breath"
-                  />
-                  <Image
-                    src={profileImageSrc}
-                    alt="Defrian Bagus Dewanta Putra"
-                    width={686}
-                    height={1024}
-                    priority
-                    unoptimized
-                    sizes="(max-width: 1024px) 288px, 340px"
-                    className="relative z-10 w-full h-full object-contain object-bottom grayscale contrast-115 brightness-105 drop-shadow-[0_0_18px_rgba(255,255,255,0.18)]"
-                  />
-                  {/* Smooth bottom fade into dark obsidian canvas */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-[#0F1016] via-[#0F1016]/50 to-transparent"
-                  />
-                </>
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#161822]">
-                  <div className="w-14 h-14 rounded-full bg-[#1C1F2B] border border-[#2A2D3D] flex items-center justify-center mb-3">
-                    <User className="w-7 h-7 text-zinc-400" aria-hidden="true" />
-                  </div>
-                  <p className="text-sm font-medium text-zinc-200">
-                    Defrian Bagus Dewanta Putra
-                  </p>
-                  <p className="text-xs text-zinc-500 mt-1">Frontend Developer</p>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
+            <span className="relative inline-block">
+              {copy.hi}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 80 12"
+                className="absolute -bottom-1 left-0 w-full h-3 overflow-visible"
+              >
+                <m.path
+                  d="M2 8 Q 40 2 78 7"
+                  fill="none"
+                  stroke={activeSwatch.stroke}
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 0.65, delay: 0.2, ease: EASE_SILK }}
+                  className="transition-colors duration-300"
+                />
+              </svg>
+            </span>
+
+            <span>{copy.im}</span>
+
+            {profileImageSrc && (
+              <m.span
+                initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.7 }}
+                animate={{ opacity: 1, scale: 1 }}
+                whileHover={shouldReduceMotion ? undefined : { scale: 1.08, rotate: -3 }}
+                transition={{ ...SPRING_SNAPPY, delay: 0.12 }}
+                className="relative inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#161822] border border-[#2A2D3D] overflow-hidden align-middle shadow-lg -my-2 cursor-default"
+              >
+                <Image
+                  src={profileImageSrc}
+                  alt="Defrian Bagus avatar"
+                  width={96}
+                  height={96}
+                  priority
+                  unoptimized
+                  className="w-full h-full object-cover object-top grayscale contrast-125"
+                />
+              </m.span>
+            )}
+
+            <span className="relative inline-block">
+              Defrian.
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 180 12"
+                className="absolute -bottom-1 left-0 w-full h-3 overflow-visible"
+              >
+                <m.path
+                  d="M3 8 Q 90 1 177 8"
+                  fill="none"
+                  stroke={activeSwatch.stroke}
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 0.75, delay: 0.32, ease: EASE_SILK }}
+                  className="transition-colors duration-300"
+                />
+              </svg>
+            </span>
+          </m.span>
+
+          {/* Line 2: Spring logic/state toggle */}
+          <m.span
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.1, ease: EASE_SILK }}
+            className="mt-3 sm:mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2"
+          >
+            <span>{copy.buildPrefix}</span>
+            <span className="inline-flex min-w-[3.4ch] justify-center overflow-hidden">
+              <AnimatePresence mode="wait">
+                <m.span
+                  key={`${lang}-${logicMode}`}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -14 }}
+                  transition={{ duration: 0.2, ease: EASE_SILK }}
+                  className={cn("inline-block transition-colors duration-300", activeSwatch.text)}
+                >
+                  {logicMode === "logic" ? copy.logic : copy.state}
+                </m.span>
+              </AnimatePresence>
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                setLogicMode((prev) => (prev === "logic" ? "state" : "logic"))
+              }
+              aria-label="Toggle between logic and state"
+              className="inline-flex items-center w-14 sm:w-16 h-8 sm:h-9 rounded-full bg-[#161822] border border-[#2A2D3D] p-1 cursor-pointer transition-colors hover:border-[#F5A623]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
+            >
+              <m.span
+                layout
+                transition={SPRING_SNAPPY}
+                className={cn(
+                  "w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-zinc-100 text-slate-950 font-mono text-[11px] font-bold flex items-center justify-center shadow-sm",
+                  logicMode === "state" ? "ml-auto" : "mr-auto"
+                )}
+              >
+                {logicMode === "logic" ? "{}" : "<>"}
+              </m.span>
+            </button>
+          </m.span>
+
+          {/* Line 3: Spring UI palette dots */}
+          <m.span
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.18, ease: EASE_SILK }}
+            className="mt-2 sm:mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-2"
+          >
+            <span>{copy.toUi}</span>
+            <span
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#161822] border border-[#262938]"
+              role="group"
+              aria-label="Switch highlight color"
+            >
+              {SWATCHES.map((swatch, idx) => {
+                const isSelected = idx === swatchIndex;
+                return (
+                  <button
+                    key={swatch.id}
+                    type="button"
+                    onClick={() => setSwatchIndex(idx)}
+                    aria-label={`Use ${swatch.id} highlight`}
+                    className="relative flex items-center justify-center w-5 h-5 cursor-pointer"
+                  >
+                    {isSelected && (
+                      <m.span
+                        layoutId="heroSwatchRing"
+                        transition={SPRING_SNAPPY}
+                        className="absolute -inset-1 rounded-full border-2 border-white/60"
+                      />
+                    )}
+                    <span
+                      className={cn(
+                        "w-4 h-4 rounded-full transition-opacity",
+                        swatch.color,
+                        isSelected ? "opacity-100" : "opacity-50 hover:opacity-90"
+                      )}
+                    />
+                  </button>
+                );
+              })}
+            </span>
+          </m.span>
+        </h1>
+
+        {/* Playful Strikethrough Subline with LangFade */}
+        <LangFade className="mt-8 space-y-2.5">
+          <p className="text-sm sm:text-base text-zinc-400">
+            {copy.startedOut}{" "}
+            <span className="line-through text-zinc-500">{copy.strikeText}</span>{" "}
+            <span className={cn("italic font-medium transition-colors duration-300", activeSwatch.text)}>
+              {copy.nowText}
+            </span>{" "}
+            {copy.soYeah}{" "}
+            <span className="relative inline-block text-lg sm:text-xl font-bold text-zinc-100">
+              {copy.roleEnding}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 110 10"
+                className="absolute -bottom-1 left-0 w-full h-2.5 overflow-visible"
+              >
+                <m.path
+                  d="M2 7 Q 55 1 108 6"
+                  fill="none"
+                  stroke={activeSwatch.stroke}
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                  initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 0.6, delay: 0.2, ease: EASE_SILK }}
+                  className="transition-colors duration-300"
+                />
+              </svg>
+            </span>
+          </p>
+
+          <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl mx-auto">
+            {copy.proofLine}
+          </p>
+        </LangFade>
+
+        {/* Magnetic Conversational CTA Row */}
+        <LangFade className="mt-9 flex flex-wrap items-center justify-center gap-3 text-base sm:text-lg font-semibold text-zinc-200">
+          <span>{copy.wanna}</span>
+          <Magnetic>
+            <m.div whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }} transition={SPRING_SNAPPY}>
+              <Link
+                href="/#projects"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-[#F5A623] text-slate-950 hover:bg-[#FBBF24] transition-colors shadow-lg shadow-amber-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
+              >
+                <span>{copy.seeWork}</span>
+                <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </m.div>
+          </Magnetic>
+          <span>{copy.firstOrJust}</span>
+          <Magnetic>
+            <m.div whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }} transition={SPRING_SNAPPY}>
+              <Link
+                href="/#contact"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-[#161822] text-zinc-100 border border-[#2A2D3D] hover:border-[#F5A623]/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
+              >
+                <span>{copy.letsTalk}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#F5A623]" aria-hidden="true" />
+              </Link>
+            </m.div>
+          </Magnetic>
+        </LangFade>
+      </m.div>
     </section>
   );
 };

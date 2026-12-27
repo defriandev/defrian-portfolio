@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { CertificateItem } from "@/types";
+import { useLanguage } from "@/context/LanguageContext";
+import { UI_COPY } from "@/data/translations";
 
 interface CertificateShowcaseProps {
   certificates: CertificateItem[];
@@ -12,6 +14,8 @@ interface CertificateShowcaseProps {
 export const CertificateShowcase: React.FC<CertificateShowcaseProps> = ({
   certificates,
 }) => {
+  const { lang } = useLanguage();
+  const copy = UI_COPY[lang].experience;
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(
     null
   );
@@ -36,7 +40,7 @@ export const CertificateShowcase: React.FC<CertificateShowcaseProps> = ({
   return (
     <div className="mt-12 pt-8 border-t border-[#262938] overflow-visible">
       <h3 className="text-xs font-mono uppercase tracking-widest text-zinc-400 mb-4">
-        Certificates &amp; Training
+        {copy.certificatesHeading}
       </h3>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-visible">
@@ -72,7 +76,7 @@ export const CertificateShowcase: React.FC<CertificateShowcaseProps> = ({
               </div>
 
               <span className="text-[11px] font-mono text-zinc-500 group-hover:text-[#F5A623] shrink-0 transition-colors">
-                View
+                {copy.viewCert}
               </span>
             </button>
 

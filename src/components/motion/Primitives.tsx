@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { m, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
-const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 interface RevealProps {
   children: React.ReactNode;
@@ -18,8 +18,8 @@ export const Reveal: React.FC<RevealProps> = ({
   children,
   className,
   delay = 0,
-  duration = 0.45,
-  yOffset = 16,
+  duration = 0.55,
+  yOffset = 20,
 }) => {
   const shouldReduceMotion = useReducedMotion();
 
@@ -31,7 +31,7 @@ export const Reveal: React.FC<RevealProps> = ({
     <m.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, margin: "-40px" }}
       transition={{
         duration,
         delay,

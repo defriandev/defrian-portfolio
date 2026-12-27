@@ -1,10 +1,17 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { CONTACT_INFO } from "@/data/portfolio";
+import { useLanguage } from "@/context/LanguageContext";
+import { UI_COPY } from "@/data/translations";
 
 export const Footer: React.FC = () => {
+  const { lang } = useLanguage();
+  const copy = UI_COPY[lang];
+
   return (
     <footer className="bg-[#0B0C11] border-t border-[#262938] py-12">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -18,19 +25,29 @@ export const Footer: React.FC = () => {
               <span className="text-[#F5A623]">Defrian</span>
               <span className="text-zinc-300 font-mono text-xs">.dev</span>
             </Link>
-            <p className="text-xs text-zinc-400 mt-1">
-              Defrian Bagus Dewanta Putra • Frontend Developer (Open for Internship)
-            </p>
+            <p className="text-xs text-zinc-400 mt-1">{copy.footer.subtitle}</p>
           </div>
 
           {/* Quick Section Links */}
           <nav className="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-zinc-400">
-            <Link href="/#home" className="hover:text-[#F5A623] transition-colors">Home</Link>
-            <Link href="/#about" className="hover:text-[#F5A623] transition-colors">About</Link>
-            <Link href="/#skills" className="hover:text-[#F5A623] transition-colors">Skills</Link>
-            <Link href="/#projects" className="hover:text-[#F5A623] transition-colors">Projects</Link>
-            <Link href="/#experience" className="hover:text-[#F5A623] transition-colors">Timeline</Link>
-            <Link href="/#contact" className="hover:text-[#F5A623] transition-colors">Contact</Link>
+            <Link href="/#home" className="hover:text-[#F5A623] transition-colors">
+              {copy.footer.home}
+            </Link>
+            <Link href="/#skills" className="hover:text-[#F5A623] transition-colors">
+              {copy.nav.stack}
+            </Link>
+            <Link href="/#about" className="hover:text-[#F5A623] transition-colors">
+              {copy.nav.about}
+            </Link>
+            <Link href="/#experience" className="hover:text-[#F5A623] transition-colors">
+              {copy.nav.experience}
+            </Link>
+            <Link href="/#projects" className="hover:text-[#F5A623] transition-colors">
+              {copy.nav.projects}
+            </Link>
+            <Link href="/#contact" className="hover:text-[#F5A623] transition-colors">
+              {copy.nav.contact}
+            </Link>
           </nav>
 
           {/* Socials & Back to Top */}
@@ -65,9 +82,9 @@ export const Footer: React.FC = () => {
 
         {/* Copyright notice */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-2">
-          <p>© 2026 Defrian Bagus Dewanta Putra. All rights reserved.</p>
+          <p>{copy.footer.rights}</p>
           <p className="font-mono text-[11px] text-zinc-500">
-            Built with Next.js &amp; Tailwind CSS
+            {copy.footer.builtWith}
           </p>
         </div>
       </div>
