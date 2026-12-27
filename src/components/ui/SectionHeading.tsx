@@ -27,18 +27,18 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       )}
     >
       {badge && (
-        <p className="font-mono text-xs tracking-widest uppercase text-[#F5A623]/90 mb-2">
+        <p className="font-mono text-xs tracking-widest uppercase text-[var(--accent-text)] mb-2">
           {"// "}
           {badge}
         </p>
       )}
-      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-zinc-100">
+      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[var(--text-1)]">
         {title}
       </h2>
       {description && (
         <p
           className={cn(
-            "mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed",
+            "mt-3 text-sm sm:text-base text-[var(--text-3)] leading-relaxed",
             isCentered ? "max-w-2xl mx-auto" : "max-w-2xl"
           )}
         >

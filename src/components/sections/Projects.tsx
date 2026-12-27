@@ -26,23 +26,23 @@ export const Projects: React.FC<ProjectsProps> = ({ primaryImages }) => {
   const copy = UI_COPY[lang].projects;
 
   return (
-    <section id="projects" className="py-20 md:py-28 bg-[#0B0C11] border-t border-[#262938]/80">
+    <section id="projects" className="py-20 md:py-28 bg-[var(--bg-secondary)] border-t border-[var(--border-main)]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 md:mb-12">
             <LangFade>
-              <p className="font-mono text-xs tracking-wider text-[#F5A623] mb-2">
+              <p className="font-mono text-xs tracking-wider text-[var(--accent-text)] mb-2">
                 {copy.eyebrow}
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-100">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-1)]">
                 {copy.title}
               </h2>
-              <p className="mt-2.5 text-sm sm:text-base text-zinc-400">
+              <p className="mt-2.5 text-sm sm:text-base text-[var(--text-3)]">
                 {copy.description}
               </p>
             </LangFade>
 
-            <div className="flex items-center gap-4 shrink-0 text-xs font-mono text-zinc-500">
+            <div className="flex items-center gap-4 shrink-0 text-xs font-mono text-[var(--text-4)]">
               <span>
                 {String(PROJECTS.length).padStart(2, "0")} {copy.countLabel}
               </span>
@@ -50,7 +50,7 @@ export const Projects: React.FC<ProjectsProps> = ({ primaryImages }) => {
                 href={CONTACT_INFO.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-300 hover:text-[#F5A623] transition-colors"
+                className="text-[var(--text-2)] hover:text-[var(--accent-text)] transition-colors"
               >
                 GitHub &rarr;
               </a>

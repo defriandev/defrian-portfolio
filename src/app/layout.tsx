@@ -4,6 +4,7 @@ import { SITE_URL } from "@/lib/site";
 import { CONTACT_INFO } from "@/data/portfolio";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -68,7 +69,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#0F1016] text-zinc-100 antialiased selection:bg-[#F5A623]/25 selection:text-amber-200">
+      <body className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-1)] antialiased selection:bg-[#F5A623]/25 selection:text-[var(--accent-text)]">
         <noscript>
           <style>{`.motion-reveal { opacity: 1 !important; transform: none !important; }`}</style>
         </noscript>
@@ -76,9 +77,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <LanguageProvider>
-          <MotionProvider>{children}</MotionProvider>
-        </LanguageProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            <MotionProvider>{children}</MotionProvider>
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

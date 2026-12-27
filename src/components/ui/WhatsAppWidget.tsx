@@ -42,36 +42,36 @@ export const WhatsAppWidget: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#161822] border border-[#2A2D3D] rounded-2xl shadow-2xl overflow-hidden">
+    <div className="bg-[var(--surface-1)] border border-[var(--border-strong)] rounded-2xl shadow-2xl overflow-hidden">
       {/* Chat Header */}
-      <div className="px-5 py-3.5 bg-[#12141D] border-b border-[#262938] flex items-center justify-between">
+      <div className="px-5 py-3.5 bg-[var(--surface-2)] border-b border-[var(--border-main)] flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-[#0F1016] border border-[#2A2D3D] overflow-hidden shrink-0">
+          <div className="w-8 h-8 rounded-full bg-[var(--surface-chip)] border border-[#F5A623]/30 overflow-hidden shrink-0">
             <Image
-              src="/images/profile.png"
+              src="/images/hero-avatar.png"
               alt="Defrian avatar"
               width={48}
               height={48}
               unoptimized
-              className="w-full h-full object-cover object-top grayscale contrast-125"
+              className="w-full h-full object-cover object-top"
             />
           </div>
           <div>
-            <p className="text-sm font-semibold text-zinc-100 leading-none">
+            <p className="text-sm font-semibold text-[var(--text-1)] leading-none">
               Defrian
             </p>
-            <p className="text-[11px] text-emerald-400 mt-1 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
+            <p className="text-[11px] text-emerald-500 mt-1 flex items-center gap-1.5 font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />
               <span>{copy.chatStatus}</span>
             </p>
           </div>
         </div>
 
-        <span className="text-xs font-mono text-zinc-500">WhatsApp</span>
+        <span className="text-xs font-mono text-[var(--text-4)]">WhatsApp</span>
       </div>
 
       {/* Preview Chat Bubbles */}
-      <div className="p-5 space-y-3 bg-[#0F1016]/55 border-b border-[#262938]">
+      <div className="p-5 space-y-3 bg-[var(--bg-primary)] border-b border-[var(--border-main)]">
         <m.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 10, scale: 0.96 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -79,9 +79,9 @@ export const WhatsAppWidget: React.FC = () => {
           transition={{ ...SPRING_CHAT, delay: 0.08 }}
           className="flex justify-end"
         >
-          <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-zinc-100 text-slate-900 px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-sm">
+          <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-[var(--bubble-visitor-bg)] text-[var(--bubble-visitor-text)] px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-sm">
             <p>{copy.bubbleVisitor}</p>
-            <span className="block text-[10px] text-zinc-500 text-right mt-1">
+            <span className="block text-[10px] opacity-70 text-right mt-1">
               09:12
             </span>
           </div>
@@ -94,9 +94,9 @@ export const WhatsAppWidget: React.FC = () => {
           transition={{ ...SPRING_CHAT, delay: 0.22 }}
           className="flex justify-start"
         >
-          <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[#1E2130] border border-[#2C3044] text-zinc-200 px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed">
+          <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[var(--surface-chip)] border border-[var(--border-chip)] text-[var(--text-2)] px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed">
             <p>{copy.bubbleReply}</p>
-            <span className="block text-[10px] text-zinc-500 mt-1">09:14</span>
+            <span className="block text-[10px] text-[var(--text-4)] mt-1">09:14</span>
           </div>
         </m.div>
       </div>
@@ -117,8 +117,8 @@ export const WhatsAppWidget: React.FC = () => {
                 className={cn(
                   "px-3 py-1 rounded-full text-xs font-medium border transition-colors cursor-pointer",
                   isSelected
-                    ? "bg-[#F5A623]/15 text-[#F5A623] border-[#F5A623]/60"
-                    : "bg-[#0F1016] text-zinc-300 border-[#262938] hover:border-[#F5A623]/50"
+                    ? "bg-[#F5A623]/15 text-[var(--accent-text)] border-[#F5A623]/60"
+                    : "bg-[var(--surface-chip)] text-[var(--text-2)] border-[var(--border-chip)] hover:border-[#F5A623]/50"
                 )}
               >
                 {topic.label}
@@ -127,7 +127,7 @@ export const WhatsAppWidget: React.FC = () => {
           })}
         </div>
 
-        <div className="rounded-xl bg-[#0F1016] border border-[#262938] focus-within:border-[#F5A623]/60 transition-colors p-3">
+        <div className="rounded-xl bg-[var(--surface-2)] border border-[var(--border-main)] focus-within:border-[#F5A623]/60 transition-colors p-3">
           <textarea
             rows={2}
             value={message}
@@ -135,11 +135,11 @@ export const WhatsAppWidget: React.FC = () => {
             onKeyDown={handleKeyDown}
             placeholder={copy.placeholder}
             aria-label="Message for Defrian on WhatsApp"
-            className="w-full bg-transparent text-xs sm:text-sm text-zinc-100 placeholder:text-zinc-500 resize-none focus:outline-none"
+            className="w-full bg-transparent text-xs sm:text-sm text-[var(--text-1)] placeholder:text-[var(--text-4)] resize-none focus:outline-none"
           />
 
-          <div className="mt-2 pt-2 border-t border-[#1E202C] flex items-center justify-between gap-2">
-            <span className="text-[11px] font-mono text-zinc-500">
+          <div className="mt-2 pt-2 border-t border-[var(--border-main)] flex items-center justify-between gap-2">
+            <span className="text-[11px] font-mono text-[var(--text-4)]">
               {copy.enterHint}
             </span>
 

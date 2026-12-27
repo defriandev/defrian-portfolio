@@ -5,6 +5,60 @@
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
+:root {
+  --bg-primary: #0F1016;
+  --bg-secondary: #0B0C11;
+  --bg-closing: #08090D;
+  --surface-1: #161822;
+  --surface-2: #12141D;
+  --surface-3: #1C1F2B;
+  --surface-chip: #1E2130;
+  --surface-muted: #1D202E;
+  --border-main: #262938;
+  --border-strong: #2A2D3D;
+  --border-chip: #2C3044;
+  --text-1: #F4F4F5;
+  --text-2: #E4E4E7;
+  --text-3: #A1A1AA;
+  --text-4: #71717A;
+  --accent: #F5A623;
+  --accent-text: #F5A623;
+  --dot-grid: rgba(255, 255, 255, 0.16);
+  --nav-pill-bg: rgba(22, 24, 34, 0.9);
+  --bubble-visitor-bg: #F4F4F5;
+  --bubble-visitor-text: #0F172A;
+  --speech-bg: #F4F4F5;
+  --speech-text: #020617;
+  --gantt-empty: #1D202E;
+}
+
+html[data-theme="light"] {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8FAFC;
+  --bg-closing: #F1F5F9;
+  --surface-1: #FFFFFF;
+  --surface-2: #F8FAFC;
+  --surface-3: #F1F5F9;
+  --surface-chip: #F1F5F9;
+  --surface-muted: #E2E8F0;
+  --border-main: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --border-chip: #CBD5E1;
+  --text-1: #0F172A;
+  --text-2: #1E293B;
+  --text-3: #475569;
+  --text-4: #64748B;
+  --accent: #F5A623;
+  --accent-text: #D97706;
+  --dot-grid: rgba(15, 23, 42, 0.14);
+  --nav-pill-bg: rgba(255, 255, 255, 0.92);
+  --bubble-visitor-bg: #0F172A;
+  --bubble-visitor-text: #F8FAFC;
+  --speech-bg: #0F172A;
+  --speech-text: #FFFFFF;
+  --gantt-empty: #E2E8F0;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -12,21 +66,19 @@
   }
 
   body {
-    background-color: #0F1016;
-    color: #F4F4F5;
+    background-color: var(--bg-primary);
+    color: var(--text-1);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
   }
 }
 
 /* Custom utility classes for editorial spacing and crisp typography */
 .section-container {
   @apply max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28;
-}
-
-.card-hover {
-  @apply transition-all duration-300 hover:-translate-y-1 hover:border-[#F5A623]/40 hover:shadow-lg;
 }
 
 /* Hide scrollbars cleanly on horizontal slider tracks */

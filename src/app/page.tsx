@@ -34,12 +34,15 @@ export default function Home() {
     "/images/profile.jpeg",
     "/images/profile.webp",
   ].find((path) => publicAssetExists(path));
+  const heroAvatarSrc =
+    ["/images/hero-avatar.png"].find((path) => publicAssetExists(path)) ??
+    profileImageSrc;
 
   return (
-    <div className="min-h-screen bg-[#0F1016] text-zinc-100 flex flex-col overflow-x-clip">
+    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-1)] flex flex-col overflow-x-clip transition-colors duration-300">
       <Navbar />
       <main className="flex-1">
-        <Hero profileImageSrc={profileImageSrc} />
+        <Hero profileImageSrc={heroAvatarSrc} />
         <Skills />
         <About profileImageSrc={profileImageSrc} />
         <Experience certificates={availableCertificates} />

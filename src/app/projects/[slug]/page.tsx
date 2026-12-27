@@ -55,7 +55,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const availableScreenshots = getAvailableScreenshots(project);
 
   return (
-    <div className="min-h-screen bg-[#0F1016] text-zinc-100 flex flex-col">
+    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-1)] flex flex-col">
       <Navbar />
       <main className="flex-1 pt-28 pb-20 md:pt-36 md:pb-28">
         <ProjectDetailView

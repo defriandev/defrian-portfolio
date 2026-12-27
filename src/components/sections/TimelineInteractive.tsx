@@ -128,27 +128,27 @@ export const TimelineInteractive: React.FC<TimelineInteractiveProps> = ({
   const barToneClasses = {
     amber:
       "bg-[#F5A623] text-slate-950 font-semibold border border-[#F5A623] shadow-sm shadow-amber-500/20",
-    dark: "bg-[#222536] text-zinc-100 border border-[#32364C] hover:border-[#F5A623]/60",
+    dark: "bg-[var(--surface-3)] text-[var(--text-1)] border border-[var(--border-strong)] hover:border-[#F5A623]/60",
     muted:
-      "bg-[#1B1E2B] text-zinc-200 border border-[#2C3044] hover:border-[#F5A623]/60",
+      "bg-[var(--surface-chip)] text-[var(--text-2)] border border-[var(--border-chip)] hover:border-[#F5A623]/60",
     outline:
-      "bg-transparent text-zinc-300 border border-[#3A3E54] hover:border-[#F5A623]/60",
+      "bg-transparent text-[var(--text-2)] border border-[var(--border-strong)] hover:border-[#F5A623]/60",
   };
 
   return (
     <div className="space-y-6">
       {/* Gantt Matrix Card */}
-      <div className="bg-[#161822] border border-[#262938] rounded-2xl overflow-hidden">
+      <div className="bg-[var(--surface-1)] border border-[var(--border-main)] rounded-2xl overflow-hidden">
         <div className="overflow-x-auto no-scrollbar">
           <div className="min-w-[680px] p-5 sm:p-6">
             {/* Time Axis Header */}
-            <div className="grid grid-cols-12 items-center pb-3 border-b border-[#262938] text-[11px] font-mono text-zinc-500">
+            <div className="grid grid-cols-12 items-center pb-3 border-b border-[var(--border-main)] text-[11px] font-mono text-[var(--text-4)]">
               <div className="col-span-4">{copy.orgRoleHeader}</div>
               <div className="col-span-8 relative flex justify-between items-center pr-2">
                 <span>2024</span>
                 <span>2025</span>
                 <span>2026</span>
-                <span className="text-[#F5A623] font-semibold">{copy.today}</span>
+                <span className="text-[var(--accent-text)] font-semibold">{copy.today}</span>
               </div>
             </div>
 
@@ -164,19 +164,19 @@ export const TimelineInteractive: React.FC<TimelineInteractiveProps> = ({
                 }
               }}
               className={cn(
-                "grid grid-cols-12 items-center py-3.5 border-b border-[#262938]/80 cursor-pointer transition-colors rounded-lg px-1 -mx-1",
-                selectedId === "edu-unair" ? "bg-[#F5A623]/[0.06]" : "hover:bg-[#1C1F2B]/50"
+                "grid grid-cols-12 items-center py-3.5 border-b border-[var(--border-main)] cursor-pointer transition-colors rounded-lg px-1 -mx-1",
+                selectedId === "edu-unair" ? "bg-[#F5A623]/[0.08]" : "hover:bg-[var(--surface-2)]"
               )}
             >
               <div className="col-span-4 flex items-center gap-2.5 pr-3">
-                <span className="w-7 h-7 rounded-lg bg-[#0F1016] border border-[#262938] text-[10px] font-mono font-bold text-[#F5A623] flex items-center justify-center shrink-0">
+                <span className="w-7 h-7 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-main)] text-[10px] font-mono font-bold text-[var(--accent-text)] flex items-center justify-center shrink-0">
                   UA
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-zinc-300 truncate">
+                  <p className="text-xs font-semibold text-[var(--text-2)] truncate">
                     {copy.education}
                   </p>
-                  <p className="text-[11px] text-zinc-500 font-mono">2023–2027</p>
+                  <p className="text-[11px] text-[var(--text-4)] font-mono">2023–2027</p>
                 </div>
               </div>
               <div className="col-span-8 relative">
@@ -189,8 +189,8 @@ export const TimelineInteractive: React.FC<TimelineInteractiveProps> = ({
                   className={cn(
                     "w-full px-3 py-1.5 rounded-lg text-xs font-medium border truncate transition-colors",
                     selectedId === "edu-unair"
-                      ? "bg-[#F5A623]/15 border-[#F5A623]/60 text-[#F5A623]"
-                      : "bg-[#0F1016]/80 border-[#262938] text-zinc-300"
+                      ? "bg-[#F5A623]/15 border-[#F5A623]/60 text-[var(--accent-text)]"
+                      : "bg-[var(--bg-primary)] border-[var(--border-main)] text-[var(--text-2)]"
                   )}
                 >
                   {copy.educationDegree}
@@ -199,14 +199,14 @@ export const TimelineInteractive: React.FC<TimelineInteractiveProps> = ({
             </div>
 
             {/* Experience & Organization Rows */}
-            <div className="relative divide-y divide-[#262938]/70">
+            <div className="relative divide-y divide-[var(--border-main)]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-y-0 left-[33.3333%] right-0 grid grid-cols-3"
               >
-                <div className="border-l border-dashed border-[#262938]" />
-                <div className="border-l border-dashed border-[#262938]" />
-                <div className="border-l border-dashed border-[#262938] border-r-2 border-r-[#F5A623]/70" />
+                <div className="border-l border-dashed border-[var(--border-main)]" />
+                <div className="border-l border-dashed border-[var(--border-main)]" />
+                <div className="border-l border-dashed border-[var(--border-main)] border-r-2 border-r-[#F5A623]/70" />
               </div>
 
               {GANTT_ROWS.map((row, rowIdx) => (
@@ -215,14 +215,14 @@ export const TimelineInteractive: React.FC<TimelineInteractiveProps> = ({
                   className="grid grid-cols-12 items-center py-4 relative z-10"
                 >
                   <div className="col-span-4 flex items-center gap-3 pr-3">
-                    <span className="w-8 h-8 rounded-lg bg-[#0F1016] border border-[#262938] text-[11px] font-mono font-bold text-zinc-200 flex items-center justify-center shrink-0">
+                    <span className="w-8 h-8 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-main)] text-[11px] font-mono font-bold text-[var(--text-2)] flex items-center justify-center shrink-0">
                       {row.monogram}
                     </span>
                     <div className="min-w-0">
-                      <p className="text-xs sm:text-sm font-semibold text-zinc-100 truncate">
+                      <p className="text-xs sm:text-sm font-semibold text-[var(--text-1)] truncate">
                         {row.orgLabel}
                       </p>
-                      <p className="text-[11px] text-zinc-500">
+                      <p className="text-[11px] text-[var(--text-4)]">
                         {row.plural ? copy.rolePlural : copy.roleSingle}
                       </p>
                     </div>
@@ -264,7 +264,7 @@ export const TimelineInteractive: React.FC<TimelineInteractiveProps> = ({
                             barToneClasses[bar.tone],
                             isSelected &&
                               bar.tone !== "amber" &&
-                              "ring-1 ring-[#F5A623] border-[#F5A623] text-white"
+                              "ring-1 ring-[#F5A623] border-[#F5A623] text-[var(--text-1)]"
                           )}
                         >
                           <span className="truncate">
@@ -288,7 +288,7 @@ export const TimelineInteractive: React.FC<TimelineInteractiveProps> = ({
 
         {/* Selected Role Detail Drawer */}
         {localized && (
-          <div className="border-t border-[#262938] bg-[#12141D] p-5 sm:p-7">
+          <div className="border-t border-[var(--border-main)] bg-[var(--surface-2)] p-5 sm:p-7">
             <AnimatePresence mode="wait">
               <m.div
                 key={`${lang}-${localized.id}`}
@@ -299,31 +299,31 @@ export const TimelineInteractive: React.FC<TimelineInteractiveProps> = ({
               >
                 <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-4">
                   <div>
-                    <h3 className="text-base sm:text-lg font-bold text-zinc-100">
+                    <h3 className="text-base sm:text-lg font-bold text-[var(--text-1)]">
                       {localized.title}
                     </h3>
-                    <p className="text-xs sm:text-sm font-medium text-[#F5A623]">
+                    <p className="text-xs sm:text-sm font-medium text-[var(--accent-text)]">
                       {localized.organization}
                       {localized.location ? ` • ${localized.location}` : ""}
                     </p>
                   </div>
-                  <span className="text-xs font-mono text-zinc-400 shrink-0">
+                  <span className="text-xs font-mono text-[var(--text-3)] shrink-0">
                     {localized.period}
                   </span>
                 </div>
 
-                <ul className="space-y-2 text-xs sm:text-sm text-zinc-300 leading-relaxed list-disc list-outside ml-4">
+                <ul className="space-y-2 text-xs sm:text-sm text-[var(--text-2)] leading-relaxed list-disc list-outside ml-4">
                   {localized.description.map((desc, idx) => (
                     <li key={idx}>{desc}</li>
                   ))}
                 </ul>
 
                 {localized.technologies && localized.technologies.length > 0 && (
-                  <div className="mt-4 pt-3 border-t border-[#262938]/80 flex flex-wrap gap-1.5">
+                  <div className="mt-4 pt-3 border-t border-[var(--border-main)] flex flex-wrap gap-1.5">
                     {localized.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="text-[11px] font-mono px-2 py-0.5 bg-[#0F1016] border border-[#262938] rounded text-zinc-300"
+                        className="text-[11px] font-mono px-2 py-0.5 bg-[var(--surface-chip)] border border-[var(--border-chip)] rounded text-[var(--text-2)]"
                       >
                         {tech}
                       </span>

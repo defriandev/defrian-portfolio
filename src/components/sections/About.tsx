@@ -47,7 +47,6 @@ export const About: React.FC<AboutProps> = ({ profileImageSrc }) => {
   const smoothX = useSpring(normX, DEPTH_SPRING);
   const smoothY = useSpring(normY, DEPTH_SPRING);
 
-  // Two-plane depth parallax: foreground portrait moves with pointer, grid moves opposite
   const portraitX = useTransform(smoothX, [-0.5, 0.5], [-5, 5]);
   const portraitY = useTransform(smoothY, [-0.5, 0.5], [-4, 4]);
   const gridX = useTransform(smoothX, [-0.5, 0.5], [3, -3]);
@@ -81,25 +80,25 @@ export const About: React.FC<AboutProps> = ({ profileImageSrc }) => {
   return (
     <section
       id="about"
-      className="py-20 md:py-28 bg-[#0B0C11] border-t border-[#262938]/80"
+      className="py-20 md:py-28 bg-[var(--bg-secondary)] border-t border-[var(--border-main)] transition-colors duration-300"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          {/* Left Column: Cutout Portrait + Diagonal Wave Pixel Grid + Depth Parallax */}
+          {/* Left Column */}
           <Reveal className="lg:col-span-5 flex flex-col items-center">
             <div className="relative w-full max-w-[330px] pt-10">
               <div className="absolute top-0 left-0 z-20 flex flex-col items-start pointer-events-none select-none">
                 <LangFade>
-                  <p className="font-mono text-[11px] leading-snug text-zinc-400 -rotate-6">
+                  <p className="font-mono text-[11px] leading-snug text-[var(--text-3)] -rotate-6">
                     {copy.noteTop}
                     <br />
-                    <span className="text-[#F5A623]">{copy.noteBottom}</span>
+                    <span className="text-[var(--accent-text)]">{copy.noteBottom}</span>
                   </p>
                 </LangFade>
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 64 44"
-                  className="w-12 h-9 text-zinc-400 ml-5 mt-0.5 overflow-visible"
+                  className="w-12 h-9 text-[var(--text-3)] ml-5 mt-0.5 overflow-visible"
                 >
                   <m.path
                     d="M8 2 C 6 22, 22 34, 52 34"
@@ -134,13 +133,12 @@ export const About: React.FC<AboutProps> = ({ profileImageSrc }) => {
                 onPointerLeave={handlePointerLeave}
                 whileHover={shouldReduceMotion ? undefined : { y: -4 }}
                 transition={{ type: "spring", stiffness: 300, damping: 24 }}
-                className="relative rounded-2xl bg-[#161822] border border-[#262938] hover:border-[#F5A623]/40 pt-8 px-4 pb-0 overflow-hidden shadow-2xl transition-colors duration-300"
+                className="relative rounded-2xl bg-[var(--surface-1)] border border-[var(--border-main)] hover:border-[#F5A623]/40 pt-8 px-4 pb-0 overflow-hidden shadow-xl transition-colors duration-300"
               >
-                {/* Staggered Commit-Wave Pixel Grid Backdrop */}
                 <m.div
                   aria-hidden="true"
                   style={shouldReduceMotion ? undefined : { x: gridX, y: gridY }}
-                  className="absolute inset-0 p-3 grid grid-cols-12 gap-1.5 opacity-50 pointer-events-none"
+                  className="absolute inset-0 p-3 grid grid-cols-12 gap-1.5 opacity-55 pointer-events-none"
                 >
                   {PIXEL_PATTERN.map((level, idx) => {
                     const col = idx % 12;
@@ -162,12 +160,12 @@ export const About: React.FC<AboutProps> = ({ profileImageSrc }) => {
                         }}
                         className={
                           level === 3
-                            ? "rounded-[3px] bg-[#F5A623]/45 aspect-square"
+                            ? "rounded-[3px] bg-[#F5A623]/55 aspect-square"
                             : level === 2
-                              ? "rounded-[3px] bg-[#F5A623]/22 aspect-square"
+                              ? "rounded-[3px] bg-[#F5A623]/30 aspect-square"
                               : level === 1
-                                ? "rounded-[3px] bg-[#F5A623]/10 aspect-square"
-                                : "rounded-[3px] bg-[#1D202E] aspect-square"
+                                ? "rounded-[3px] bg-[#F5A623]/14 aspect-square"
+                                : "rounded-[3px] bg-[var(--surface-muted)] aspect-square"
                         }
                       />
                     );
@@ -176,7 +174,7 @@ export const About: React.FC<AboutProps> = ({ profileImageSrc }) => {
 
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0C11] via-transparent to-[#161822]/40 z-10"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--bg-secondary)]/85 via-transparent to-transparent z-10"
                 />
 
                 {profileImageSrc ? (
@@ -195,32 +193,32 @@ export const About: React.FC<AboutProps> = ({ profileImageSrc }) => {
                       height={1024}
                       unoptimized
                       sizes="(max-width: 1024px) 320px, 330px"
-                      className="w-full h-full object-contain object-bottom grayscale contrast-115 brightness-105 drop-shadow-[0_0_20px_rgba(255,255,255,0.16)]"
+                      className="w-full h-full object-contain object-bottom drop-shadow-[0_8px_18px_rgba(0,0,0,0.28)]"
                     />
                   </m.div>
                 ) : (
                   <div className="relative z-10 aspect-[4/5] flex flex-col items-center justify-center text-center">
-                    <User className="w-10 h-10 text-zinc-500 mb-2" />
-                    <span className="text-xs text-zinc-400">Defrian Bagus</span>
+                    <User className="w-10 h-10 text-[var(--text-4)] mb-2" />
+                    <span className="text-xs text-[var(--text-3)]">Defrian Bagus</span>
                   </div>
                 )}
               </m.div>
             </div>
           </Reveal>
 
-          {/* Right Column: Editorial Narrative with LangFade */}
+          {/* Right Column */}
           <Reveal delay={0.08} className="lg:col-span-7">
             <LangFade>
-              <p className="font-mono text-xs tracking-wider text-[#F5A623] mb-2">
+              <p className="font-mono text-xs tracking-wider text-[var(--accent-text)] mb-2">
                 {copy.eyebrow}
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-100 leading-tight mb-6">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-1)] leading-tight mb-6">
                 {copy.titleLine1}
                 <br />
                 {copy.titleLine2}
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[var(--text-3)] leading-relaxed">
                 {copy.paragraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}
@@ -228,8 +226,8 @@ export const About: React.FC<AboutProps> = ({ profileImageSrc }) => {
             </LangFade>
 
             {/* Find me on row */}
-            <div className="mt-8 pt-6 border-t border-[#262938] flex flex-wrap items-center gap-3">
-              <span className="text-xs font-mono text-zinc-500 mr-1">
+            <div className="mt-8 pt-6 border-t border-[var(--border-main)] flex flex-wrap items-center gap-3">
+              <span className="text-xs font-mono text-[var(--text-4)] mr-1">
                 {copy.findMeOn}
               </span>
 
@@ -240,7 +238,7 @@ export const About: React.FC<AboutProps> = ({ profileImageSrc }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="w-9 h-9 rounded-lg bg-[#161822] border border-[#262938] hover:border-[#F5A623]/60 text-zinc-300 hover:text-[#F5A623] flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-lg bg-[var(--surface-1)] border border-[var(--border-main)] hover:border-[#F5A623]/60 text-[var(--text-2)] hover:text-[var(--accent-text)] flex items-center justify-center transition-colors"
               >
                 <GithubIcon className="w-4 h-4" />
               </m.a>
@@ -252,7 +250,7 @@ export const About: React.FC<AboutProps> = ({ profileImageSrc }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="w-9 h-9 rounded-lg bg-[#161822] border border-[#262938] hover:border-[#F5A623]/60 text-zinc-300 hover:text-[#F5A623] flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-lg bg-[var(--surface-1)] border border-[var(--border-main)] hover:border-[#F5A623]/60 text-[var(--text-2)] hover:text-[var(--accent-text)] flex items-center justify-center transition-colors"
               >
                 <LinkedinIcon className="w-4 h-4" />
               </m.a>
@@ -262,14 +260,14 @@ export const About: React.FC<AboutProps> = ({ profileImageSrc }) => {
                 whileHover={shouldReduceMotion ? undefined : { y: -2 }}
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#161822] border border-[#262938] hover:border-[#F5A623]/60 text-xs font-mono text-zinc-300 hover:text-[#F5A623] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--surface-1)] border border-[var(--border-main)] hover:border-[#F5A623]/60 text-xs font-mono text-[var(--text-2)] hover:text-[var(--accent-text)] transition-colors cursor-pointer"
               >
                 <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{copiedEmail ? copy.emailCopied : CONTACT_INFO.githubHandle}</span>
                 {copiedEmail ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                  <Check className="w-3.5 h-3.5 text-emerald-500" aria-hidden="true" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5 text-zinc-500" aria-hidden="true" />
+                  <Copy className="w-3.5 h-3.5 text-[var(--text-4)]" aria-hidden="true" />
                 )}
               </m.button>
             </div>

@@ -3,15 +3,15 @@ import { Button } from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#0F1016] text-zinc-100 flex flex-col items-center justify-center px-4">
+    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-1)] flex flex-col items-center justify-center px-4">
       <div className="max-w-md w-full text-center">
-        <p className="font-mono text-xs tracking-widest uppercase text-[#F5A623] mb-3">
+        <p className="font-mono text-xs tracking-widest uppercase text-[var(--accent-text)] mb-3">
           {"// 404 Error"}
         </p>
-        <h1 className="text-4xl font-bold tracking-tight text-zinc-100 mb-3">
+        <h1 className="text-4xl font-bold tracking-tight text-[var(--text-1)] mb-3">
           Page Not Found
         </h1>
-        <p className="text-zinc-400 text-sm sm:text-base mb-8 leading-relaxed">
+        <p className="text-[var(--text-3)] text-sm sm:text-base mb-8 leading-relaxed">
           The page or project case study you are looking for doesn&apos;t exist or may have been moved.
         </p>
         <Button

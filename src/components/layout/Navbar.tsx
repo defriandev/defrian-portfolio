@@ -2,10 +2,11 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, Download } from "lucide-react";
+import { Menu, X, Download, Sun, Moon } from "lucide-react";
 import { AnimatePresence, m, useScroll, useReducedMotion } from "motion/react";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { useLanguage } from "@/context/LanguageContext";
+import { useTheme } from "@/context/ThemeContext";
 import { UI_COPY } from "@/data/translations";
 import { cn } from "@/lib/utils";
 
@@ -14,6 +15,7 @@ const SPRING_NAV = { type: "spring", stiffness: 420, damping: 32, mass: 0.8 } as
 export const Navbar: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
   const { lang, setLang } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const copy = UI_COPY[lang].nav;
 
   const [isOpen, setIsOpen] = useState(false);
@@ -77,7 +79,7 @@ export const Navbar: React.FC = () => {
     <div
       role="group"
       aria-label="Language switcher"
-      className="inline-flex items-center rounded-full bg-[#0F1016] border border-[#262938] p-0.5 text-[11px] font-mono"
+      className="inline-flex items-center rounded-full bg-[var(--surface-2)] border border-[var(--border-main)] p-0.5 text-[11px] font-mono"
     >
       {(["id", "en"] as const).map((code) => {
         const active = lang === code;
@@ -89,14 +91,16 @@ export const Navbar: React.FC = () => {
             aria-pressed={active}
             className={cn(
               "relative px-2 py-1 rounded-full uppercase transition-colors cursor-pointer",
-              active ? "text-slate-950 font-bold" : "text-zinc-400 hover:text-zinc-100"
+              active
+                ? "text-[var(--bg-primary)] font-bold"
+                : "text-[var(--text-3)] hover:text-[var(--text-1)]"
             )}
           >
             {active && (
               <m.span
                 layoutId="navLangPill"
                 transition={shouldReduceMotion ? { duration: 0 } : SPRING_NAV}
-                className="absolute inset-0 rounded-full bg-zinc-100 -z-0"
+                className="absolute inset-0 rounded-full bg-[var(--text-1)] -z-0"
               />
             )}
             <span className="relative z-10">{code}</span>
@@ -104,6 +108,25 @@ export const Navbar: React.FC = () => {
         );
       })}
     </div>
+  );
+
+  const themeToggle = (
+    <m.button
+      type="button"
+      onClick={toggleTheme}
+      whileHover={shouldReduceMotion ? undefined : { scale: 1.06 }}
+      whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
+      transition={SPRING_NAV}
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      title={theme === "dark" ? "Mode Siang (Light)" : "Mode Malam (Dark)"}
+      className="w-8 h-8 rounded-full bg-[var(--surface-2)] border border-[var(--border-main)] hover:border-[#F5A623]/60 text-[var(--text-2)] hover:text-[var(--accent-text)] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
+    >
+      {theme === "dark" ? (
+        <Sun className="w-3.5 h-3.5" aria-hidden="true" />
+      ) : (
+        <Moon className="w-3.5 h-3.5" aria-hidden="true" />
+      )}
+    </m.button>
   );
 
   return (
@@ -125,14 +148,15 @@ export const Navbar: React.FC = () => {
           className={cn(
             "pointer-events-auto flex items-center justify-between transition-[background-color,border-color,box-shadow,padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] rounded-full",
             isScrolled
-              ? "bg-[#161822]/90 backdrop-blur-md border border-[#2A2D3D] shadow-2xl shadow-black/50 px-4 sm:px-5 py-2"
+              ? "backdrop-blur-md border border-[var(--border-strong)] shadow-xl shadow-black/15 px-4 sm:px-5 py-2"
               : "bg-transparent border border-transparent px-1 py-1"
           )}
+          style={isScrolled ? { backgroundColor: "var(--nav-pill-bg)" } : undefined}
         >
           {/* Minimal Brand with Amber Dot */}
           <Link
             href="/#home"
-            className="group inline-flex items-center gap-1 text-base font-bold tracking-tight text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] rounded-full px-1 shrink-0"
+            className="group inline-flex items-center gap-1 text-base font-bold tracking-tight text-[var(--text-1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] rounded-full px-1 shrink-0"
           >
             <span>{isScrolled ? "db" : "defrianbagus"}</span>
             <span className="w-1.5 h-1.5 rounded-full bg-[#F5A623] inline-block transition-transform duration-300 group-hover:scale-150" />
@@ -149,8 +173,8 @@ export const Navbar: React.FC = () => {
                   className={cn(
                     "relative px-3 py-1.5 text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]",
                     isActive
-                      ? "text-[#F5A623]"
-                      : "text-zinc-400 hover:text-zinc-100"
+                      ? "text-[var(--accent-text)]"
+                      : "text-[var(--text-3)] hover:text-[var(--text-1)]"
                   )}
                 >
                   {item.label}
@@ -166,9 +190,10 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* Right Language Switcher + Pill CTA */}
+          {/* Right Language + Theme Toggle + Pill CTA */}
           <div className="hidden md:flex items-center gap-2 shrink-0">
             {langSwitcher}
+            {themeToggle}
             <Magnetic>
               <m.a
                 href="/cv/Defrian_Bagus_Dewanta_Putra_CV.pdf"
@@ -183,13 +208,14 @@ export const Navbar: React.FC = () => {
             </Magnetic>
           </div>
 
-          {/* Mobile Controls: Lang Toggle + Menu Button */}
-          <div className="flex md:hidden items-center gap-2">
+          {/* Mobile Controls */}
+          <div className="flex md:hidden items-center gap-1.5">
             {langSwitcher}
+            {themeToggle}
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 text-zinc-400 hover:text-zinc-100 hover:bg-[#1C1F2B] rounded-full focus:outline-none focus:ring-2 focus:ring-[#F5A623] transition-transform active:scale-[0.95] cursor-pointer"
+              className="p-2 text-[var(--text-3)] hover:text-[var(--text-1)] hover:bg-[var(--surface-3)] rounded-full focus:outline-none focus:ring-2 focus:ring-[#F5A623] transition-transform active:scale-[0.95] cursor-pointer"
               aria-label="Toggle navigation menu"
               aria-expanded={isOpen}
             >
@@ -206,7 +232,7 @@ export const Navbar: React.FC = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.97 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="pointer-events-auto md:hidden mt-3 pt-3 pb-4 px-2 bg-[#161822]/98 backdrop-blur-lg border border-[#2A2D3D] rounded-2xl shadow-2xl"
+              className="pointer-events-auto md:hidden mt-3 pt-3 pb-4 px-2 bg-[var(--surface-1)]/98 backdrop-blur-lg border border-[var(--border-strong)] rounded-2xl shadow-2xl"
             >
               <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
                 {navItems.map((item) => {
@@ -219,15 +245,15 @@ export const Navbar: React.FC = () => {
                       className={cn(
                         "px-4 py-2.5 text-sm font-medium rounded-xl transition-colors",
                         isActive
-                          ? "text-[#F5A623] bg-[#F5A623]/10"
-                          : "text-zinc-300 hover:bg-[#1C1F2B] hover:text-white"
+                          ? "text-[var(--accent-text)] bg-[#F5A623]/12"
+                          : "text-[var(--text-2)] hover:bg-[var(--surface-3)]"
                       )}
                     >
                       {item.label}
                     </Link>
                   );
                 })}
-                <div className="pt-2 mt-2 border-t border-[#262938] px-2">
+                <div className="pt-2 mt-2 border-t border-[var(--border-main)] px-2">
                   <a
                     href="/cv/Defrian_Bagus_Dewanta_Putra_CV.pdf"
                     download

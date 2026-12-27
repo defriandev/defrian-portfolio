@@ -140,16 +140,16 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ yearsData }) => 
   return (
     <section
       id="activity"
-      className="py-20 md:py-28 bg-[#0F1016] border-t border-[#262938]/80"
+      className="py-20 md:py-28 bg-[var(--bg-primary)] border-t border-[var(--border-main)]"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-10">
             <LangFade>
-              <p className="font-mono text-xs tracking-wider text-[#F5A623] mb-2">
+              <p className="font-mono text-xs tracking-wider text-[var(--accent-text)] mb-2">
                 {copy.eyebrow}
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-100 leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-1)] leading-tight">
                 {copy.titleLine1}
                 <br />
                 {copy.titleLine2}
@@ -161,7 +161,7 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ yearsData }) => 
               <div
                 role="tablist"
                 aria-label="Select GitHub contribution year"
-                className="inline-flex items-center rounded-xl bg-[#161822] border border-[#262938] p-1 gap-1"
+                className="inline-flex items-center rounded-xl bg-[var(--surface-1)] border border-[var(--border-main)] p-1 gap-1"
               >
                 {yearsData.map((y) => {
                   const isActive = y.year === activeData.year;
@@ -179,7 +179,7 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ yearsData }) => 
                         "relative px-3 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer",
                         isActive
                           ? "text-slate-950 font-bold"
-                          : "text-zinc-400 hover:text-zinc-100"
+                          : "text-[var(--text-3)] hover:text-[var(--text-1)]"
                       )}
                     >
                       {isActive && (
@@ -198,10 +198,10 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ yearsData }) => 
               </div>
 
               <div className="md:text-right">
-                <p className="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-100 font-mono leading-none">
+                <p className="text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-1)] font-mono leading-none">
                   {activeData.total}
                 </p>
-                <p className="text-xs text-zinc-400 mt-1.5 font-mono">
+                <p className="text-xs text-[var(--text-3)] mt-1.5 font-mono">
                   {copy.contributionsIn} {activeData.year}
                 </p>
               </div>
@@ -211,18 +211,18 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ yearsData }) => 
 
         {/* Main 3D Oblique Contribution Graph Card */}
         <Reveal delay={0.08}>
-          <div className="bg-[#161822] border border-[#262938] rounded-2xl p-4 sm:p-6 overflow-hidden">
+          <div className="bg-[var(--surface-1)] border border-[var(--border-main)] rounded-2xl p-4 sm:p-6 overflow-hidden">
             {/* Top Meta Row: Streak + Active Day Callout */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
               <div className="inline-flex items-center gap-2">
                 {activeData.longestStreak.days > 0 && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5A623]/10 border border-[#F5A623]/30 text-xs font-mono text-[#F5A623]">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5A623]/10 border border-[#F5A623]/30 text-xs font-mono text-[var(--accent-text)]">
                     <Flame className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>
                       {activeData.longestStreak.days}
                       {copy.streakSuffix}
                     </span>
-                    <span className="text-zinc-400 hidden sm:inline">
+                    <span className="text-[var(--text-3)] hidden sm:inline">
                       ({formatShortDate(activeData.longestStreak.startDate, lang)} –{" "}
                       {formatShortDate(activeData.longestStreak.endDate, lang)})
                     </span>
@@ -231,12 +231,12 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ yearsData }) => 
               </div>
 
               {focusedDay && (
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0F1016] border border-[#2A2D3D] text-xs font-mono">
-                  <span className="text-zinc-200 font-semibold">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--surface-chip)] border border-[var(--border-chip)] text-xs font-mono">
+                  <span className="text-[var(--text-1)] font-semibold">
                     {formatTooltipDate(focusedDay.date, lang)}
                   </span>
-                  <span className="text-zinc-600">•</span>
-                  <span className="text-[#F5A623]">
+                  <span className="text-[var(--text-4)]">•</span>
+                  <span className="text-[var(--accent-text)]">
                     {focusedDay.count === 0
                       ? copy.noContributions
                       : `${focusedDay.count} ${
@@ -271,7 +271,8 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ yearsData }) => 
                         x={pos.x - 14}
                         y={pos.y + 8}
                         textAnchor="end"
-                        className="fill-zinc-500 text-[10px] font-mono"
+                        fill="var(--text-4)"
+                        className="text-[10px] font-mono"
                       >
                         {d.label}
                       </text>
@@ -291,8 +292,8 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ yearsData }) => 
                         <polygon
                           key={day.date}
                           points={basePts}
-                          fill={isFocused ? "#2E3245" : "#1D202E"}
-                          stroke="#141620"
+                          fill={isFocused ? "var(--border-strong)" : "var(--gantt-empty)"}
+                          stroke="var(--surface-1)"
                           strokeWidth={0.8}
                           onMouseEnter={() => setHoveredDay(day)}
                           onClick={() => setHoveredDay(day)}
@@ -317,21 +318,21 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ yearsData }) => 
                         <polygon
                           points={frontPts}
                           fill={colors.front}
-                          stroke={isFocused ? "#FFFBEB" : "#0F1016"}
+                          stroke={isFocused ? "var(--text-1)" : "var(--bg-primary)"}
                           strokeWidth={isFocused ? 0.9 : 0.4}
                         />
                         {/* Right side face */}
                         <polygon
                           points={sidePts}
                           fill={colors.side}
-                          stroke={isFocused ? "#FFFBEB" : "#0F1016"}
+                          stroke={isFocused ? "var(--text-1)" : "var(--bg-primary)"}
                           strokeWidth={isFocused ? 0.9 : 0.4}
                         />
                         {/* Top face */}
                         <polygon
                           points={topPts}
                           fill={colors.top}
-                          stroke={isFocused ? "#FFFBEB" : "#0F1016"}
+                          stroke={isFocused ? "var(--text-1)" : "var(--bg-primary)"}
                           strokeWidth={isFocused ? 1 : 0.4}
                         />
                         {/* Active pin marker */}
@@ -342,14 +343,14 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ yearsData }) => 
                               y1={y + barSkewY / 2 - h}
                               x2={x + barW / 2 + barSkewX / 2}
                               y2={y + barSkewY / 2 - h - 18}
-                              stroke="#FDE047"
+                              stroke="var(--accent-text)"
                               strokeWidth={1.2}
                             />
                             <circle
                               cx={x + barW / 2 + barSkewX / 2}
                               cy={y + barSkewY / 2 - h - 20}
                               r={2.8}
-                              fill="#FDE047"
+                              fill="var(--accent-text)"
                             />
                           </g>
                         )}
@@ -365,7 +366,8 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ yearsData }) => 
                         key={mItem.label}
                         x={pos.x}
                         y={pos.y + 24}
-                        className="fill-zinc-500 text-[10px] font-mono"
+                        fill="var(--text-4)"
+                        className="text-[10px] font-mono"
                       >
                         {mItem.label}
                       </text>
@@ -376,7 +378,7 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ yearsData }) => 
             </div>
 
             {/* Footer Attribution */}
-            <div className="mt-3 pt-3 border-t border-[#262938]/80 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-500">
+            <div className="mt-3 pt-3 border-t border-[var(--border-main)] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-4)]">
               <span>
                 {activeData.source === "graphql"
                   ? copy.graphqlSource
@@ -386,7 +388,7 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ yearsData }) => 
                 href={CONTACT_INFO.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-400 hover:text-[#F5A623] transition-colors"
+                className="text-[var(--text-3)] hover:text-[var(--accent-text)] transition-colors"
               >
                 github.com/{CONTACT_INFO.githubHandle.replace("@", "")} &rarr;
               </a>

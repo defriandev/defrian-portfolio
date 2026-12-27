@@ -73,7 +73,7 @@ export const ProjectGalleryCarousel: React.FC<ProjectGalleryCarouselProps> = ({
       aria-label={`${projectTitle} screenshots`}
     >
       <div
-        className="relative aspect-video w-full rounded-2xl overflow-hidden border border-[#262938] shadow-xl bg-[#0B0C11] group"
+        className="relative aspect-video w-full rounded-2xl overflow-hidden border border-[var(--border-main)] shadow-xl bg-[var(--bg-secondary)] group"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
@@ -95,7 +95,7 @@ export const ProjectGalleryCarousel: React.FC<ProjectGalleryCarouselProps> = ({
               type="button"
               onClick={() => goTo(activeIndex - 1)}
               aria-label="Previous screenshot"
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#161822]/90 hover:bg-[#F5A623] border border-[#2A2D3D] hover:border-[#F5A623] text-zinc-200 hover:text-slate-950 shadow-lg flex items-center justify-center transition-all cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[var(--surface-1)]/90 hover:bg-[#F5A623] border border-[var(--border-strong)] hover:border-[#F5A623] text-[var(--text-2)] hover:text-slate-950 shadow-lg flex items-center justify-center transition-all cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -104,7 +104,7 @@ export const ProjectGalleryCarousel: React.FC<ProjectGalleryCarouselProps> = ({
               type="button"
               onClick={() => goTo(activeIndex + 1)}
               aria-label="Next screenshot"
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#161822]/90 hover:bg-[#F5A623] border border-[#2A2D3D] hover:border-[#F5A623] text-zinc-200 hover:text-slate-950 shadow-lg flex items-center justify-center transition-all cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[var(--surface-1)]/90 hover:bg-[#F5A623] border border-[var(--border-strong)] hover:border-[#F5A623] text-[var(--text-2)] hover:text-slate-950 shadow-lg flex items-center justify-center transition-all cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -114,7 +114,7 @@ export const ProjectGalleryCarousel: React.FC<ProjectGalleryCarouselProps> = ({
 
       {total > 1 && (
         <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
-          <p className="text-xs text-zinc-400 font-medium">
+          <p className="text-xs text-[var(--text-3)] font-medium">
             {current.caption || current.alt}
           </p>
 
@@ -132,12 +132,12 @@ export const ProjectGalleryCarousel: React.FC<ProjectGalleryCarouselProps> = ({
                     "h-2 rounded-full transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]",
                     idx === activeIndex
                       ? "w-6 bg-[#F5A623]"
-                      : "w-2 bg-zinc-700 hover:bg-zinc-500"
+                      : "w-2 bg-[var(--border-strong)] hover:bg-[var(--text-3)]"
                   )}
                 />
               ))}
             </div>
-            <span className="text-xs font-mono text-zinc-400">
+            <span className="text-xs font-mono text-[var(--text-3)]">
               {activeIndex + 1} / {total}
             </span>
           </div>

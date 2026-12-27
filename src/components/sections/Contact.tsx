@@ -42,7 +42,7 @@ export const Contact: React.FC = () => {
   return (
     <section
       id="contact"
-      className="relative py-20 md:py-28 bg-[#08090D] border-t border-[#262938]/80 overflow-hidden"
+      className="relative py-20 md:py-28 bg-[var(--bg-closing)] border-t border-[var(--border-main)] overflow-hidden"
     >
       <div
         aria-hidden="true"
@@ -54,15 +54,15 @@ export const Contact: React.FC = () => {
           {/* Left Column */}
           <Reveal className="lg:col-span-6">
             <LangFade>
-              <p className="font-mono text-xs tracking-wider text-[#F5A623] mb-2">
+              <p className="font-mono text-xs tracking-wider text-[var(--accent-text)] mb-2">
                 {copy.eyebrow}
               </p>
-              <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-100 leading-[1.08] mb-4">
+              <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-1)] leading-[1.08] mb-4">
                 {copy.titleLine1}
                 <br />
                 {copy.titleLine2}
               </h2>
-              <p className="text-sm sm:text-base text-zinc-400 leading-relaxed mb-8 max-w-md">
+              <p className="text-sm sm:text-base text-[var(--text-3)] leading-relaxed mb-8 max-w-md">
                 {copy.description}
               </p>
             </LangFade>
@@ -75,17 +75,17 @@ export const Contact: React.FC = () => {
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                 transition={SPRING_CARD}
                 onClick={handleOpenWhatsApp}
-                className="text-left p-4 rounded-xl bg-[#161822] border border-[#F5A623]/45 hover:border-[#F5A623] transition-colors group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
+                className="text-left p-4 rounded-xl bg-[var(--surface-1)] border border-[#F5A623]/45 hover:border-[#F5A623] transition-colors group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <MessageCircle className="w-5 h-5 text-[#F5A623]" aria-hidden="true" />
-                  <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-[#F5A623] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
+                  <MessageCircle className="w-5 h-5 text-[var(--accent-text)]" aria-hidden="true" />
+                  <ArrowUpRight className="w-4 h-4 text-[var(--text-4)] group-hover:text-[var(--accent-text)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
                 </div>
-                <p className="text-sm font-bold text-zinc-100">WhatsApp</p>
-                <p className="text-xs font-mono text-zinc-400 mt-0.5">
+                <p className="text-sm font-bold text-[var(--text-1)]">WhatsApp</p>
+                <p className="text-xs font-mono text-[var(--text-3)] mt-0.5">
                   {CONTACT_INFO.whatsappDisplay}
                 </p>
-                <p className="text-[11px] font-mono text-[#F5A623] mt-1">
+                <p className="text-[11px] font-mono text-[var(--accent-text)] mt-1">
                   {copy.waSub}
                 </p>
               </m.button>
@@ -96,21 +96,21 @@ export const Contact: React.FC = () => {
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                 transition={SPRING_CARD}
                 onClick={handleEmailClick}
-                className="text-left p-4 rounded-xl bg-[#161822] border border-[#262938] hover:border-[#F5A623]/60 transition-colors group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
+                className="text-left p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border-main)] hover:border-[#F5A623]/60 transition-colors group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
               >
                 <div className="flex items-center justify-between mb-3">
                   {copiedEmail ? (
-                    <Check className="w-5 h-5 text-emerald-400" aria-hidden="true" />
+                    <Check className="w-5 h-5 text-emerald-500" aria-hidden="true" />
                   ) : (
-                    <Mail className="w-5 h-5 text-zinc-300 group-hover:text-[#F5A623] transition-colors" aria-hidden="true" />
+                    <Mail className="w-5 h-5 text-[var(--text-2)] group-hover:text-[var(--accent-text)] transition-colors" aria-hidden="true" />
                   )}
-                  <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-[#F5A623] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
+                  <ArrowUpRight className="w-4 h-4 text-[var(--text-4)] group-hover:text-[var(--accent-text)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
                 </div>
-                <p className="text-sm font-bold text-zinc-100">Email</p>
-                <p className="text-xs font-mono text-zinc-400 mt-0.5 truncate">
+                <p className="text-sm font-bold text-[var(--text-1)]">Email</p>
+                <p className="text-xs font-mono text-[var(--text-3)] mt-0.5 truncate">
                   {copiedEmail ? copy.emailSubCopied : "defrianbagus1@gmail.com"}
                 </p>
-                <p className="text-[11px] font-mono text-zinc-500 mt-1">
+                <p className="text-[11px] font-mono text-[var(--text-4)] mt-1">
                   {copy.emailSubDefault}
                 </p>
               </m.button>
@@ -122,15 +122,15 @@ export const Contact: React.FC = () => {
                 href={CONTACT_INFO.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 rounded-xl bg-[#161822] border border-[#262938] hover:border-[#F5A623]/60 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
+                className="p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border-main)] hover:border-[#F5A623]/60 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <LinkedinIcon className="w-5 h-5 text-zinc-300 group-hover:text-[#F5A623] transition-colors" />
-                  <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-[#F5A623] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
+                  <LinkedinIcon className="w-5 h-5 text-[var(--text-2)] group-hover:text-[var(--accent-text)] transition-colors" />
+                  <ArrowUpRight className="w-4 h-4 text-[var(--text-4)] group-hover:text-[var(--accent-text)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
                 </div>
-                <p className="text-sm font-bold text-zinc-100">LinkedIn</p>
-                <p className="text-xs font-mono text-zinc-400 mt-0.5">in/defrian</p>
-                <p className="text-[11px] font-mono text-zinc-500 mt-1">
+                <p className="text-sm font-bold text-[var(--text-1)]">LinkedIn</p>
+                <p className="text-xs font-mono text-[var(--text-3)] mt-0.5">in/defrian</p>
+                <p className="text-[11px] font-mono text-[var(--text-4)] mt-1">
                   {copy.linkedinSub}
                 </p>
               </m.a>
@@ -142,17 +142,17 @@ export const Contact: React.FC = () => {
                 href={CONTACT_INFO.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 rounded-xl bg-[#161822] border border-[#262938] hover:border-[#F5A623]/60 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
+                className="p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border-main)] hover:border-[#F5A623]/60 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <GithubIcon className="w-5 h-5 text-zinc-300 group-hover:text-[#F5A623] transition-colors" />
-                  <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-[#F5A623] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
+                  <GithubIcon className="w-5 h-5 text-[var(--text-2)] group-hover:text-[var(--accent-text)] transition-colors" />
+                  <ArrowUpRight className="w-4 h-4 text-[var(--text-4)] group-hover:text-[var(--accent-text)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
                 </div>
-                <p className="text-sm font-bold text-zinc-100">GitHub</p>
-                <p className="text-xs font-mono text-zinc-400 mt-0.5">
+                <p className="text-sm font-bold text-[var(--text-1)]">GitHub</p>
+                <p className="text-xs font-mono text-[var(--text-3)] mt-0.5">
                   {CONTACT_INFO.githubHandle}
                 </p>
-                <p className="text-[11px] font-mono text-zinc-500 mt-1">
+                <p className="text-[11px] font-mono text-[var(--text-4)] mt-1">
                   {copy.githubSub}
                 </p>
               </m.a>

@@ -83,8 +83,8 @@ export const ProjectAccordion: React.FC<ProjectAccordionProps> = ({
             className={cn(
               "rounded-2xl border transition-colors duration-300 overflow-hidden",
               isOpen
-                ? "bg-[#161822] border-[#F5A623]/45 shadow-xl shadow-black/25"
-                : "bg-[#161822]/75 border-[#262938] hover:border-[#3A3E54]"
+                ? "bg-[var(--surface-1)] border-[#F5A623]/45 shadow-xl shadow-black/10"
+                : "bg-[var(--surface-1)] border-[var(--border-main)] hover:border-[var(--border-strong)]"
             )}
           >
             {/* Accordion Header Row */}
@@ -98,7 +98,7 @@ export const ProjectAccordion: React.FC<ProjectAccordionProps> = ({
                 <span
                   className={cn(
                     "font-mono text-xs sm:text-sm shrink-0 transition-colors",
-                    isOpen ? "text-[#F5A623] font-semibold" : "text-zinc-500"
+                    isOpen ? "text-[var(--accent-text)] font-semibold" : "text-[var(--text-4)]"
                   )}
                 >
                   {String(idx + 1).padStart(2, "0")}
@@ -110,26 +110,26 @@ export const ProjectAccordion: React.FC<ProjectAccordionProps> = ({
 
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base sm:text-lg font-bold text-zinc-100 truncate">
+                    <h3 className="text-base sm:text-lg font-bold text-[var(--text-1)] truncate">
                       {localized.title}
                     </h3>
-                    <span className="text-[11px] font-mono text-zinc-400 bg-[#0F1016] border border-[#262938] px-2 py-0.5 rounded">
+                    <span className="text-[11px] font-mono text-[var(--text-3)] bg-[var(--surface-chip)] border border-[var(--border-chip)] px-2 py-0.5 rounded">
                       {localized.role}
                     </span>
                     {localized.demoStatus === "live" && (
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-500 font-semibold">
                         Live
                       </span>
                     )}
                   </div>
-                  <p className="text-xs sm:text-sm text-zinc-400 truncate mt-0.5">
+                  <p className="text-xs sm:text-sm text-[var(--text-3)] truncate mt-0.5">
                     {localized.tagline}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-4 shrink-0">
-                <span className="hidden md:inline-block font-mono text-xs text-zinc-500">
+                <span className="hidden md:inline-block font-mono text-xs text-[var(--text-4)]">
                   {localized.techStack.slice(0, 3).join(" · ")}
                 </span>
 
@@ -141,7 +141,7 @@ export const ProjectAccordion: React.FC<ProjectAccordionProps> = ({
                     "w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-200",
                     isOpen
                       ? "bg-[#F5A623] text-slate-950"
-                      : "bg-[#0F1016] border border-[#2A2D3D] text-zinc-300"
+                      : "bg-[var(--surface-chip)] border border-[var(--border-strong)] text-[var(--text-2)]"
                   )}
                 >
                   <Plus className="w-4 h-4" />
@@ -162,7 +162,7 @@ export const ProjectAccordion: React.FC<ProjectAccordionProps> = ({
                   }}
                   className="overflow-hidden"
                 >
-                  <div className="px-4 sm:px-6 pb-6 pt-2 border-t border-[#262938]/80">
+                  <div className="px-4 sm:px-6 pb-6 pt-2 border-t border-[var(--border-main)]">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 pt-4 items-start">
                       {/* Left: Studio Mockup Cover */}
                       <m.div
@@ -183,7 +183,7 @@ export const ProjectAccordion: React.FC<ProjectAccordionProps> = ({
                         <div className="relative space-y-4">
                           <div
                             aria-hidden="true"
-                            className="absolute left-3 top-3 bottom-3 w-px bg-[#262938]"
+                            className="absolute left-3 top-3 bottom-3 w-px bg-[var(--border-main)]"
                           />
 
                           {steps.map((step, stepIdx) => (
@@ -203,16 +203,16 @@ export const ProjectAccordion: React.FC<ProjectAccordionProps> = ({
                                   "relative z-10 w-6 h-6 rounded-full text-[11px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5",
                                   step.active
                                     ? "bg-[#F5A623] text-slate-950"
-                                    : "bg-[#0F1016] border border-[#2E3245] text-zinc-400"
+                                    : "bg-[var(--surface-chip)] border border-[var(--border-strong)] text-[var(--text-3)]"
                                 )}
                               >
                                 {step.num}
                               </span>
                               <div className="min-w-0">
-                                <p className="text-xs font-mono text-zinc-400 mb-1">
+                                <p className="text-xs font-mono text-[var(--text-3)] mb-1">
                                   {step.label}
                                 </p>
-                                <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed">
+                                <p className="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed">
                                   {step.text}
                                 </p>
                               </div>
@@ -221,20 +221,20 @@ export const ProjectAccordion: React.FC<ProjectAccordionProps> = ({
                         </div>
 
                         {/* Role & Stack Summary */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#262938]">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[var(--border-main)]">
                           <div>
-                            <p className="text-[11px] font-mono text-zinc-500 mb-0.5">
+                            <p className="text-[11px] font-mono text-[var(--text-4)] mb-0.5">
                               {copy.roleLabel}
                             </p>
-                            <p className="text-xs sm:text-sm font-semibold text-zinc-200">
+                            <p className="text-xs sm:text-sm font-semibold text-[var(--text-1)]">
                               {localized.role}
                             </p>
                           </div>
                           <div>
-                            <p className="text-[11px] font-mono text-zinc-500 mb-0.5">
+                            <p className="text-[11px] font-mono text-[var(--text-4)] mb-0.5">
                               {copy.stackLabel}
                             </p>
-                            <p className="text-xs sm:text-sm font-medium text-zinc-300">
+                            <p className="text-xs sm:text-sm font-medium text-[var(--text-2)]">
                               {localized.techStack.join(", ")}
                             </p>
                           </div>
@@ -260,7 +260,7 @@ export const ProjectAccordion: React.FC<ProjectAccordionProps> = ({
                           <m.div whileHover={shouldReduceMotion ? undefined : { y: -2 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }} transition={SPRING_UI}>
                             <Link
                               href={`/projects/${localized.slug}`}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-zinc-200 bg-[#0F1016] border border-[#2A2D3D] hover:border-[#F5A623]/60 hover:text-[#F5A623] rounded-lg transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[var(--text-2)] bg-[var(--surface-chip)] border border-[var(--border-strong)] hover:border-[#F5A623]/60 hover:text-[var(--accent-text)] rounded-lg transition-colors"
                             >
                               <span>{copy.fullCaseStudy}</span>
                               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -275,7 +275,7 @@ export const ProjectAccordion: React.FC<ProjectAccordionProps> = ({
                               href={localized.repoUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-zinc-300 bg-[#0F1016] border border-[#262938] hover:border-zinc-500 hover:text-white rounded-lg transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[var(--text-2)] bg-[var(--surface-chip)] border border-[var(--border-chip)] hover:border-[var(--border-strong)] hover:text-[var(--text-1)] rounded-lg transition-colors"
                             >
                               <GithubIcon className="w-3.5 h-3.5" />
                               <span>{copy.sourceCode}</span>

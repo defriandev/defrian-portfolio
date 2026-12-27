@@ -30,16 +30,16 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    "inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F1016] disabled:opacity-50 disabled:pointer-events-none cursor-pointer active:scale-[0.98] will-change-transform";
+    "inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] disabled:opacity-50 disabled:pointer-events-none cursor-pointer active:scale-[0.98] will-change-transform";
 
   const variants = {
     primary:
       "bg-[#F5A623] text-slate-950 hover:bg-[#FBBF24] active:bg-[#D97706] shadow-sm shadow-amber-500/15",
     secondary:
-      "bg-[#1C1F2B] text-zinc-100 hover:bg-[#25293A] border border-[#2D3144]",
+      "bg-[var(--surface-3)] text-[var(--text-1)] hover:opacity-90 border border-[var(--border-strong)]",
     outline:
-      "bg-[#161822] text-zinc-100 border border-[#2A2D3D] hover:border-[#F5A623]/60 hover:text-white",
-    ghost: "text-zinc-400 hover:text-zinc-100 hover:bg-[#1C1F2B]",
+      "bg-[var(--surface-1)] text-[var(--text-1)] border border-[var(--border-strong)] hover:border-[#F5A623]/60",
+    ghost: "text-[var(--text-3)] hover:text-[var(--text-1)] hover:bg-[var(--surface-3)]",
   };
 
   const sizes = {

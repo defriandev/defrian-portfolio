@@ -35,18 +35,18 @@ export const SkillsSlider: React.FC<SkillsSliderProps> = ({ groups }) => {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-      {/* Left Column: Heading + Scroll-Linked Isometric Layer Stack */}
+      {/* Left Column */}
       <div className="lg:col-span-5">
         <LangFade>
-          <p className="font-mono text-xs tracking-wider text-[#F5A623] mb-2">
+          <p className="font-mono text-xs tracking-wider text-[var(--accent-text)] mb-2">
             {copy.eyebrow}
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-100 leading-tight">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-1)] leading-tight">
             {copy.titleLine1}
             <br />
             {copy.titleLine2}
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed max-w-md">
+          <p className="mt-4 text-sm sm:text-base text-[var(--text-3)] leading-relaxed max-w-md">
             {copy.description}
           </p>
         </LangFade>
@@ -83,15 +83,15 @@ export const SkillsSlider: React.FC<SkillsSliderProps> = ({ groups }) => {
                 >
                   <polygon
                     points={`90,${y - 26} 166,${y} 90,${y + 26} 14,${y}`}
-                    fill={isActive ? "rgba(245, 166, 35, 0.25)" : "rgba(22, 24, 34, 0.94)"}
-                    stroke={isActive ? "#F5A623" : "#2A2D3D"}
+                    fill={isActive ? "rgba(245, 166, 35, 0.22)" : "var(--surface-1)"}
+                    stroke={isActive ? "#F5A623" : "var(--border-strong)"}
                     strokeWidth={isActive ? 2 : 1.2}
                     className="transition-colors duration-300"
                   />
                   {isActive && (
                     <polygon
                       points={`90,${y - 18} 146,${y} 90,${y + 18} 34,${y}`}
-                      fill="rgba(245, 166, 35, 0.3)"
+                      fill="rgba(245, 166, 35, 0.28)"
                       className="pointer-events-none"
                     />
                   )}
@@ -100,7 +100,7 @@ export const SkillsSlider: React.FC<SkillsSliderProps> = ({ groups }) => {
             })}
           </svg>
 
-          {/* Layer Legend + Gliding Dashed Connector Line */}
+          {/* Layer Legend */}
           <div className="flex-1 space-y-4">
             {groups.map((group) => {
               const isActive = group.category === activeCategory;
@@ -115,12 +115,14 @@ export const SkillsSlider: React.FC<SkillsSliderProps> = ({ groups }) => {
                   onClick={() => setActiveCategory(group.category)}
                   className={cn(
                     "relative w-full flex items-center gap-2 text-left font-mono text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] rounded py-1",
-                    isActive ? "text-zinc-100 font-semibold" : "text-zinc-500 hover:text-zinc-300"
+                    isActive
+                      ? "text-[var(--text-1)] font-semibold"
+                      : "text-[var(--text-4)] hover:text-[var(--text-2)]"
                   )}
                 >
                   <span className="whitespace-nowrap">
-                    {layerLabel} <span className="text-zinc-600">·</span>{" "}
-                    <span className={isActive ? "text-[#F5A623]" : "text-zinc-500"}>
+                    {layerLabel} <span className="opacity-50">·</span>{" "}
+                    <span className={isActive ? "text-[var(--accent-text)]" : "text-[var(--text-4)]"}>
                       {group.skills.length}
                     </span>
                   </span>
@@ -142,8 +144,8 @@ export const SkillsSlider: React.FC<SkillsSliderProps> = ({ groups }) => {
         </m.div>
       </div>
 
-      {/* Right Column: Gliding Highlight Stack Rows */}
-      <div className="lg:col-span-7 divide-y divide-[#262938] border-y border-[#262938]">
+      {/* Right Column: Stack Rows */}
+      <div className="lg:col-span-7 divide-y divide-[var(--border-main)] border-y border-[var(--border-main)]">
         {groups.map((group) => {
           const isActive = group.category === activeCategory;
           const catLabel = copy.categories[group.category] ?? group.category;
@@ -159,7 +161,7 @@ export const SkillsSlider: React.FC<SkillsSliderProps> = ({ groups }) => {
                   layoutId="stackActiveRow"
                   transition={shouldReduceMotion ? { duration: 0 } : SPRING_STACK}
                   aria-hidden="true"
-                  className="absolute inset-0 bg-[#F5A623]/[0.07] border-l-2 border-l-[#F5A623] pointer-events-none"
+                  className="absolute inset-0 bg-[#F5A623]/[0.09] border-l-2 border-l-[#F5A623] pointer-events-none"
                 />
               )}
 
@@ -167,7 +169,7 @@ export const SkillsSlider: React.FC<SkillsSliderProps> = ({ groups }) => {
                 <h3
                   className={cn(
                     "font-mono text-xs sm:text-sm font-semibold transition-colors duration-200",
-                    isActive ? "text-[#F5A623]" : "text-zinc-400"
+                    isActive ? "text-[var(--accent-text)]" : "text-[var(--text-4)]"
                   )}
                 >
                   {catLabel}
@@ -183,7 +185,7 @@ export const SkillsSlider: React.FC<SkillsSliderProps> = ({ groups }) => {
                     className="inline-flex items-center gap-2 group/item"
                   >
                     {skill.icon && (
-                      <div className="w-6 h-6 rounded-md bg-white/95 p-1 flex items-center justify-center shrink-0">
+                      <div className="w-6 h-6 rounded-md bg-white border border-slate-200/80 p-1 flex items-center justify-center shrink-0 shadow-2xs">
                         <Image
                           src={skill.icon}
                           alt={`${skill.name} logo`}
@@ -194,7 +196,7 @@ export const SkillsSlider: React.FC<SkillsSliderProps> = ({ groups }) => {
                         />
                       </div>
                     )}
-                    <span className="text-sm font-medium text-zinc-200 group-hover/item:text-white transition-colors whitespace-nowrap">
+                    <span className="text-sm font-medium text-[var(--text-2)] group-hover/item:text-[var(--text-1)] transition-colors whitespace-nowrap">
                       {skill.name}
                     </span>
                   </m.div>
