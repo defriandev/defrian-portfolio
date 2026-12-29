@@ -33,6 +33,7 @@ const TECH_ICON_MAP: Record<string, string> = {
   TypeScript: "/images/skills/typescript.svg",
   "Tailwind CSS": "/images/skills/tailwindcss.svg",
   "Framer Motion": "/images/skills/framer-motion.svg",
+  Motion: "/images/skills/framer-motion.svg",
   Vite: "/images/skills/vite.svg",
   "React Router": "/images/skills/react-router.svg",
   Zustand: "/images/skills/zustand.svg",
@@ -60,6 +61,16 @@ const COVER_THEME: Record<
     glow: "radial-gradient(circle at 75% 30%, rgba(228, 228, 231, 0.22), rgba(245, 166, 35, 0.14) 45%, transparent 75%)",
     badge: "Monochrome Drop 01",
     dot: "bg-zinc-200",
+  },
+  "pabrika-one": {
+    glow: "radial-gradient(circle at 75% 30%, rgba(37, 99, 235, 0.28), rgba(245, 166, 35, 0.14) 45%, transparent 75%)",
+    badge: "ERP • 6-Stage Flow",
+    dot: "bg-blue-400",
+  },
+  "arka-arsitektur": {
+    glow: "radial-gradient(circle at 75% 30%, rgba(234, 88, 12, 0.26), rgba(245, 166, 35, 0.14) 45%, transparent 75%)",
+    badge: "7 Projects • 4-Step Brief",
+    dot: "bg-orange-400",
   },
   "po-matahari-trans": {
     glow: "radial-gradient(circle at 75% 30%, rgba(249, 115, 22, 0.26), rgba(245, 166, 35, 0.14) 45%, transparent 75%)",
@@ -301,7 +312,7 @@ export const ProjectCover: React.FC<ProjectCoverProps> = ({
                   width={mainW}
                   height={mainH}
                   quality={95}
-                  sizes="(max-width: 1024px) 60vw, 360px"
+                  sizes="(max-width: 1024px) 90vw, 760px"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -329,7 +340,7 @@ export const ProjectCover: React.FC<ProjectCoverProps> = ({
                   width={secondaryShot.width}
                   height={secondaryShot.height}
                   quality={95}
-                  sizes="180px"
+                  sizes="(max-width: 1024px) 50vw, 420px"
                   className="w-full h-full object-cover object-top"
                 />
               </div>

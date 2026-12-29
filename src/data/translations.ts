@@ -569,6 +569,54 @@ export const PROJECT_ID_OVERRIDES: Record<string, LocalizedProjectCopy> = {
       "Tautan pemesanan produk langsung ke WhatsApp",
     ],
   },
+  "pabrika-one": {
+    tagline: "Landing Page Solusi ERP Manufaktur & Pratinjau Modul Interaktif",
+    description:
+      "Platform web pengenalan ERP operasional untuk perusahaan manufaktur dan distribusi skala menengah di Jawa Timur (50–300 karyawan), menampilkan alur inventori multi-gudang, Bill of Materials (BOM), work order, hingga akuntansi.",
+    longDescription:
+      "PabrikaOne adalah aplikasi Next.js yang memvisualisasikan alur sistem ERP terpadu untuk sektor manufaktur, distribusi, dan jasa. Pengunjung dapat menelusuri simulasi alur kerja 6 tahap dari pesanan sales (SO-2041) hingga faktur pajak dan laporan bulanan, mengeksplorasi 7 tab modul ERP, membuka halaman solusi spesifik (/manufaktur, /distribusi, /jasa), serta menjadwalkan demo.",
+    problem:
+      "Banyak pabrik dan perusahaan distribusi skala menengah masih mencatat stok bahan baku, work order, HPP, dan laporan keuangan di spreadsheet terpisah, sehingga sulit membayangkan bagaimana satu sistem ERP menyatukan seluruh bagian.",
+    keyFrontendDecisions: [
+      "Membangun stepper proses 6 tahap interaktif (Pesanan, Bahan baku, Produksi, Pengiriman, Faktur, Laporan) dan eksplorer 7 modul ERP menggunakan Next.js App Router, React, TypeScript, dan Tailwind CSS.",
+      "Menyusun halaman solusi khusus industri (/manufaktur, /distribusi, /jasa) lengkap dengan diagram alur BOM, kontrol stok multi-gudang, serta formulir jadwal demo dengan validasi Zod.",
+    ],
+    challenges:
+      "Menerjemahkan alur domain ERP yang kompleks—seperti Bill of Materials, progres work order, ekspor faktur pajak, dan mutasi bank—menjadi pratinjau visual interaktif yang ringkas dan mudah dipahami calon klien.",
+    result:
+      "Website showcase ERP Next.js multi-halaman yang sudah live di pabrika-one.vercel.app lengkap dengan source code di GitHub.",
+    keyFeatures: [
+      "Pratinjau tabel Daftar Perintah Kerja interaktif (SO-2041 / WO-1042) langsung di hero",
+      "Garis proses 6 tahap dari meja sales, bahan baku, produksi, hingga laporan keuangan",
+      "Eksplorer 7 modul ERP bertahap dengan simulasi tabel Bill of Materials (BOM)",
+      "Halaman khusus solusi industri (/manufaktur, /distribusi, /jasa) dengan diagram alur sistem",
+      "Formulir jadwal demo bervalidasi Zod, persetujuan UU PDP, serta integrasi tautan WhatsApp",
+    ],
+  },
+  "arka-arsitektur": {
+    tagline: "Website Profil & Portofolio Studio Arsitektur & Desain Interior Tropis",
+    description:
+      "Website studio arsitektur dan desain interior tropis untuk wilayah Sidoarjo dan Surabaya, dilengkapi video hero, filter 7 proyek portofolio, halaman detail proyek dinamis, serta wizard konsultasi 4 langkah.",
+    longDescription:
+      "Arka Ruang Studio adalah website profil berbasis Next.js App Router yang dirancang untuk firma arsitektur iklim tropis. Menggabungkan tipografi editorial yang hangat dan video latar dengan kontrol jeda, grid portofolio berfilter kategori, halaman studi kasus dinamis /proyek/[slug], alur kerja 6 tahap, dan formulir pengajuan konsultasi 4 langkah dengan validasi Zod.",
+    problem:
+      "Website studio arsitektur sering kali tampil statis sehingga belum menyampaikan atmosfer ruang sekaligus kejelasan tahapan kerja studio dari survei lahan hingga serah terima.",
+    keyFrontendDecisions: [
+      "Merancang antarmuka editorial dengan Next.js, TypeScript, Tailwind CSS, dan Motion mencakup kontrol jeda video latar hero, rute dinamis /proyek/[slug], serta filter portofolio (Semua, Residensial, Interior, Komersial, Renovasi & Masterplan).",
+      "Membangun wizard konsultasi awal 4 langkah (jenis klien, layanan, jadwal/lokasi, dan kontak) memakai Radix UI, React Day Picker, serta validasi Zod.",
+    ],
+    challenges:
+      "Menyeimbangkan tampilan foto arsitektur layar penuh dan pemutaran video latar agar tetap ringan, responsif, dan menjaga keterbacaan tipografi maupun aksesibilitas form multi-langkah.",
+    result:
+      "Website studio arsitektur live di arka-arsitektur.vercel.app lengkap dengan halaman detail proyek dan source code di GitHub.",
+    keyFeatures: [
+      "Hero arsitektur full-bleed dengan tombol jeda video dan sorotan proyek unggulan",
+      "Galeri 7 proyek dengan filter kategori Residensial, Interior, Komersial, dan Renovasi & Masterplan",
+      "Halaman detail proyek dinamis (/proyek/[slug]) menampilkan brief ruang, lokasi, dan galeri",
+      "Timeline interaktif 6 tahap proses kerja studio dari konsultasi awal hingga serah terima",
+      "Wizard penjadwalan konsultasi 4 langkah berbasis Radix UI, React Day Picker, dan Zod",
+    ],
+  },
   "po-matahari-trans": {
     tagline: "Landing Page Sewa Bus Pariwisata Antar Kota & Booking WhatsApp",
     description:
