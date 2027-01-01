@@ -32,6 +32,7 @@ const TECH_ICON_MAP: Record<string, string> = {
   "Next.js": "/images/skills/nextjs.svg",
   TypeScript: "/images/skills/typescript.svg",
   "Tailwind CSS": "/images/skills/tailwindcss.svg",
+  JavaScript: "/images/skills/javascript.svg",
   "Framer Motion": "/images/skills/framer-motion.svg",
   Motion: "/images/skills/framer-motion.svg",
   Vite: "/images/skills/vite.svg",
@@ -71,6 +72,11 @@ const COVER_THEME: Record<
     glow: "radial-gradient(circle at 75% 30%, rgba(234, 88, 12, 0.26), rgba(245, 166, 35, 0.14) 45%, transparent 75%)",
     badge: "7 Projects • 4-Step Brief",
     dot: "bg-orange-400",
+  },
+  kasara: {
+    glow: "radial-gradient(circle at 75% 30%, rgba(37, 99, 235, 0.28), rgba(16, 185, 129, 0.16) 45%, transparent 75%)",
+    badge: "PWA • AI Receipt Scan",
+    dot: "bg-sky-400",
   },
   "po-matahari-trans": {
     glow: "radial-gradient(circle at 75% 30%, rgba(249, 115, 22, 0.26), rgba(245, 166, 35, 0.14) 45%, transparent 75%)",

@@ -617,6 +617,30 @@ export const PROJECT_ID_OVERRIDES: Record<string, LocalizedProjectCopy> = {
       "Wizard penjadwalan konsultasi 4 langkah berbasis Radix UI, React Day Picker, dan Zod",
     ],
   },
+  "kasara": {
+    tagline: "PWA Manajemen Keuangan Pribadi & AI Receipt Scanner",
+    description:
+      "Aplikasi web mobile-first (PWA) untuk mencatat dan memantau arus kas pribadi dalam IDR (WIB), dilengkapi Supabase Auth & Postgres RLS, target budget kategori, ekspor CSV, PIN keamanan 6 digit, dan pemindai struk AI.",
+    longDescription:
+      "KASARA adalah Progressive Web App (PWA) manajemen keuangan pribadi berbasis React, Vite, React Router, dan Supabase. Dirancang khusus untuk mata uang Rupiah (IDR) dan zona waktu Asia/Jakarta, mencakup ringkasan kas bulanan, target budget kategori, pencarian riwayat transaksi + ekspor CSV, proteksi PIN 6 digit, serta fitur AI Receipt Scanner berbasis Edge Function dan Claude AI.",
+    problem:
+      "Mencatat pengeluaran harian dalam Rupiah sering terasa merepotkan jika seluruh item belanja harus diketik manual di HP dan detail struk keburu hilang.",
+    keyFrontendDecisions: [
+      "Membangun PWA mobile-first berbasis React + Vite + React Router dengan 4 navigasi utama (Home, Scan, History, Settings), format Rupiah (IDR), dan zona waktu Asia/Jakarta.",
+      "Mengintegrasikan Supabase Auth (Login, Register, Lupa Password), PostgreSQL dengan Row-Level Security (RLS) & RPC ringkasan bulanan, kunci PIN keamanan 6 digit, ekspor CSV, dan Edge Function AI Receipt Scanner dengan kuota harian.",
+    ],
+    challenges:
+      "Memastikan kompresi foto struk di sisi klien tetap di bawah 5 MB sebelum dikirim ke Edge Function AI Receipt Scanner, serta memproses gambar secara sementara tanpa penyimpanan permanen.",
+    result:
+      "Aplikasi PWA keuangan pribadi live di kasara-three.vercel.app terhubung ke Supabase Live, dengan kode sumber di GitHub.",
+    keyFeatures: [
+      "Alur autentikasi Supabase Auth lengkap: Login (/login), Daftar Akun (/register), dan Lupa Password",
+      "Dashboard ringkasan kas bulanan menampilkan sisa dana, persentase pemakaian, total pemasukan & pengeluaran",
+      "AI Receipt Scanner (/scan) dengan kompresi otomatis (JPEG/PNG/WEBP ≤ 5 MB) & kuota 10/10 per hari",
+      "Riwayat transaksi (/history) dengan pencarian instan, filter tipe/tanggal/kategori, dan tombol Ekspor CSV",
+      "Target budget bulanan, grafik batang pengeluaran per kategori, serta PIN keamanan 6 digit untuk ubah password",
+    ],
+  },
   "po-matahari-trans": {
     tagline: "Landing Page Sewa Bus Pariwisata Antar Kota & Booking WhatsApp",
     description:
