@@ -608,7 +608,7 @@ export const PROJECT_ID_OVERRIDES: Record<string, LocalizedProjectCopy> = {
     challenges:
       "Menyeimbangkan tampilan foto arsitektur layar penuh dan pemutaran video latar agar tetap ringan, responsif, dan menjaga keterbacaan tipografi maupun aksesibilitas form multi-langkah.",
     result:
-      "Website studio arsitektur live di arka-arsitektur.vercel.app lengkap dengan halaman detail proyek dan source code di GitHub.",
+      "Website studio arsitektur live di arka-arsitektur-comprof.vercel.app lengkap dengan halaman detail proyek dan source code di GitHub.",
     keyFeatures: [
       "Hero arsitektur full-bleed dengan tombol jeda video dan sorotan proyek unggulan",
       "Galeri 7 proyek dengan filter kategori Residensial, Interior, Komersial, dan Renovasi & Masterplan",
