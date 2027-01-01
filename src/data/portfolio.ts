@@ -526,6 +526,73 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
+    slug: "po-matahari-trans",
+    title: "PO. Matahari Trans",
+    tagline: "Intercity Charter Bus Landing Page & WhatsApp Booking",
+    description:
+      "A tourism bus charter web application for PO. Matahari Trans featuring interactive fleet category filtering, intercity schedule & route lookup, and formatted WhatsApp booking confirmation without upfront DP.",
+    longDescription:
+      "Built for PT Matahari Bersinar Abadi Indonesia (PO. Matahari Trans) based in Boyolali/Solo, this Next.js application serves as a digital booking hub for corporate outings, school study tours, and family charters. Visitors can check intercity routes, filter bus units from 14 to 50 seats, inspect interior/safety specifications, and send structured booking inquiries directly to WhatsApp Admin.",
+    status: "Completed",
+    demoStatus: "coming-soon",
+    role: "Frontend Developer",
+    problem:
+      "Prospective group charter customers often struggle to check fleet capacities, interior facilities, and intercity route availability before contacting an operator, causing repetitive manual Q&A for admins.",
+    keyFrontendDecisions: [
+      "Built a Quick Schedule & Route Confirmation widget that collects origin, destination, departure date, duration, fleet type, and passenger count, then formats a structured WhatsApp inquiry URL via a dedicated message builder.",
+      "Implemented an interactive Fleet Showcase with category filter tabs (Semua Armada, Big Bus 50 Seat, Medium Bus 32–35 Seat, Minibus 14–19 Seat) and per-unit WhatsApp confirmation actions.",
+      "Organized modular data files (fleet, routes, testimonials, FAQ) and responsive sections including safety standards, booking steps, and a mobile drawer navbar.",
+    ],
+    challenges:
+      "Designing a frictionless booking flow that eliminates upfront payment steps while ensuring admins receive complete route, date, and unit details in every WhatsApp message.",
+    result:
+      "A complete multi-section Next.js 16 & Tailwind CSS landing page with interactive fleet filtering and automated WhatsApp confirmation links; source code is hosted on GitHub.",
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Lucide React",
+    ],
+    keyFeatures: [
+      "Interactive Quick Schedule & Route Confirmation form generating pre-filled WhatsApp messages",
+      "Filterable Fleet Showcase covering Big Bus (50 Seat), Medium Bus (32–35 Seat), and Minibus (14–19 Seat)",
+      "Intercity route schedule cards with travel estimates and direct route confirmation links",
+      "Interior facilities, safety standards (Hino RM 280 ABS, APAR, emergency exits), and FAQ accordion",
+      "Responsive sticky navbar with mobile drawer and direct WhatsApp Admin CTA",
+    ],
+    liveUrl: undefined,
+    repoUrl: "https://github.com/defriandev/PO-MatahariTrans",
+    fallbackImage: "/images/projects/po-matahari-trans.svg",
+    screenshots: [
+      {
+        src: "/images/projects/po-matahari-trans-desktop.jpg",
+        alt: "PO. Matahari Trans hero section with Grey Bus Signature visual and Cek Jadwal & Konfirmasi Pesanan widget",
+        caption: "Hero & Quick Schedule WhatsApp Confirmation (Desktop)",
+        device: "desktop",
+        width: 1024,
+        height: 535,
+      },
+      {
+        src: "/images/projects/po-matahari-trans-routes.jpg",
+        alt: "PO. Matahari Trans intercity routes from Boyolali and Solo with region filter tabs and WhatsApp confirmation buttons",
+        caption: "Intercity Routes & Region Filter (Desktop)",
+        device: "desktop",
+        width: 1024,
+        height: 540,
+      },
+      {
+        src: "/images/projects/po-matahari-trans-features.png",
+        alt: "PO. Matahari Trans service standards grid highlighting modern fleet, no-DP booking, cabin entertainment, and safety",
+        caption: "Service Standards & Key Advantages (Desktop)",
+        device: "desktop",
+        width: 1024,
+        height: 536,
+      },
+    ],
+    featured: true,
+  },
+  {
     slug: "salon-crm",
     title: "AestheticCRM",
     tagline: "Beauty Clinic & Salon Booking Concept Platform",
@@ -689,73 +756,6 @@ export const PROJECTS: Project[] = [
         device: "desktop",
         width: 1024,
         height: 540,
-      },
-    ],
-    featured: true,
-  },
-  {
-    slug: "po-matahari-trans",
-    title: "PO. Matahari Trans",
-    tagline: "Intercity Charter Bus Landing Page & WhatsApp Booking",
-    description:
-      "A tourism bus charter web application for PO. Matahari Trans featuring interactive fleet category filtering, intercity schedule & route lookup, and formatted WhatsApp booking confirmation without upfront DP.",
-    longDescription:
-      "Built for PT Matahari Bersinar Abadi Indonesia (PO. Matahari Trans) based in Boyolali/Solo, this Next.js application serves as a digital booking hub for corporate outings, school study tours, and family charters. Visitors can check intercity routes, filter bus units from 14 to 50 seats, inspect interior/safety specifications, and send structured booking inquiries directly to WhatsApp Admin.",
-    status: "Completed",
-    demoStatus: "coming-soon",
-    role: "Frontend Developer",
-    problem:
-      "Prospective group charter customers often struggle to check fleet capacities, interior facilities, and intercity route availability before contacting an operator, causing repetitive manual Q&A for admins.",
-    keyFrontendDecisions: [
-      "Built a Quick Schedule & Route Confirmation widget that collects origin, destination, departure date, duration, fleet type, and passenger count, then formats a structured WhatsApp inquiry URL via a dedicated message builder.",
-      "Implemented an interactive Fleet Showcase with category filter tabs (Semua Armada, Big Bus 50 Seat, Medium Bus 32–35 Seat, Minibus 14–19 Seat) and per-unit WhatsApp confirmation actions.",
-      "Organized modular data files (fleet, routes, testimonials, FAQ) and responsive sections including safety standards, booking steps, and a mobile drawer navbar.",
-    ],
-    challenges:
-      "Designing a frictionless booking flow that eliminates upfront payment steps while ensuring admins receive complete route, date, and unit details in every WhatsApp message.",
-    result:
-      "A complete multi-section Next.js 16 & Tailwind CSS landing page with interactive fleet filtering and automated WhatsApp confirmation links; source code is hosted on GitHub.",
-    techStack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Lucide React",
-    ],
-    keyFeatures: [
-      "Interactive Quick Schedule & Route Confirmation form generating pre-filled WhatsApp messages",
-      "Filterable Fleet Showcase covering Big Bus (50 Seat), Medium Bus (32–35 Seat), and Minibus (14–19 Seat)",
-      "Intercity route schedule cards with travel estimates and direct route confirmation links",
-      "Interior facilities, safety standards (Hino RM 280 ABS, APAR, emergency exits), and FAQ accordion",
-      "Responsive sticky navbar with mobile drawer and direct WhatsApp Admin CTA",
-    ],
-    liveUrl: undefined,
-    repoUrl: "https://github.com/defriandev/PO-MatahariTrans",
-    fallbackImage: "/images/projects/po-matahari-trans.svg",
-    screenshots: [
-      {
-        src: "/images/projects/po-matahari-trans-desktop.jpg",
-        alt: "PO. Matahari Trans hero section with Grey Bus Signature visual and Cek Jadwal & Konfirmasi Pesanan widget",
-        caption: "Hero & Quick Schedule WhatsApp Confirmation (Desktop)",
-        device: "desktop",
-        width: 1024,
-        height: 535,
-      },
-      {
-        src: "/images/projects/po-matahari-trans-routes.jpg",
-        alt: "PO. Matahari Trans intercity routes from Boyolali and Solo with region filter tabs and WhatsApp confirmation buttons",
-        caption: "Intercity Routes & Region Filter (Desktop)",
-        device: "desktop",
-        width: 1024,
-        height: 540,
-      },
-      {
-        src: "/images/projects/po-matahari-trans-features.png",
-        alt: "PO. Matahari Trans service standards grid highlighting modern fleet, no-DP booking, cabin entertainment, and safety",
-        caption: "Service Standards & Key Advantages (Desktop)",
-        device: "desktop",
-        width: 1024,
-        height: 536,
       },
     ],
     featured: true,
